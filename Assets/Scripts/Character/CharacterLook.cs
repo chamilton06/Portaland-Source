@@ -17,8 +17,6 @@ public class CharacterLook
     public string characterName = "";
     public StartingClass startingClass = StartingClass.Wanderer;
     public Keepsake keepsake = Keepsake.None;
-    [Tooltip("Set once the class and keepsake items have been given, so respawning doesn't give them again.")]
-    public bool startingItemsGiven;
 
     [Header("Body")]
     public BodyType body = BodyType.Male;

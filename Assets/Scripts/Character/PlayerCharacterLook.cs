@@ -8,7 +8,8 @@ using UnityEngine;
 // Builds the player's character from the look saved in the character creator. Goes on the
 // Player. When the scene starts it swaps the default character model for the chosen body, shows
 // the chosen look, points the animation scripts at the new model, sets health and stamina for
-// the chosen class and puts the class weapon in the player's hand. On a new game it also gives the class and keepsake items, once. If
+// the chosen class and puts the class weapon in the player's hand and on hotbar 1. It also
+// gives the class and keepsake items every time the scene loads (see Start for why). If
 // nothing has been saved yet, the default character is left as it is.
 // AI-generated snippet. I needed help getting the loading order right.
 // Run this first so the other player scripts find the new model in Awake.
@@ -31,6 +32,7 @@ public class PlayerCharacterLook : MonoBehaviour
     public Item wardleaf;
 
     private CharacterLook look;
+    private Weapon classWeapon;   // Put on hotbar 1 once the inventory is ready (see Start).
 
     private void Awake()
     {
@@ -46,11 +48,10 @@ public class PlayerCharacterLook : MonoBehaviour
             stats.maxStamina = origin.stamina;
         }
 
-        // Start holding the class weapon. PlayerCombat equips this in its Start. The Wanderer
-        // keeps whatever the scene gives the player.
+        // Start holding the class weapon (Ranger: axe, Knight and Wanderer: sword). PlayerCombat
+        // equips this in its Start, and our Start puts it on hotbar 1 a frame later.
         PlayerCombat combat = GetComponent<PlayerCombat>();
-        Weapon classWeapon = look.startingClass == StartingClass.Knight ? sword as Weapon
-            : look.startingClass == StartingClass.Ranger ? axe as Weapon : null;
+        classWeapon = Find(Origins.ClassWeapon(look.startingClass)) as Weapon;
         if (combat != null && classWeapon != null) combat.equippedWeapon = classWeapon;
 
         PlayerLocomotionAnimation locomotion = GetComponent<PlayerLocomotionAnimation>();
@@ -94,40 +95,56 @@ public class PlayerCharacterLook : MonoBehaviour
 
     // AI-generated snippet. I needed help waiting for the inventory to be ready.
     // Wait a frame for its Start, then give the class and keepsake items.
-    // Remember they've been given so respawning doesn't give them again.
     // Prompt used:
     // Help me give the class and keepsake items after inventory initialisation
     // without giving them again every time the player respawns
+    //
+    // The items are now given EVERY time the scene loads, not just once per new game.
+    // Why: there's no save system yet. When the player dies the scene reloads and the
+    // inventory starts empty again, so giving the items only once left the player with no
+    // weapon or potions after their first death. Giving them on every load also works like the
+    // Estus Flask in Dark Souls, where your healing refills when you die.
+    // When we add saving, change this back to giving the items once on a new game (when Begin
+    // is pressed in the character creator) and let the save restore the inventory after that.
+    // The class weapon is also put on hotbar 1 and selected, so the weapon in the player's
+    // hand always matches the hotbar (Cole spotted the Ranger holding an axe that wasn't on it).
     private System.Collections.IEnumerator Start()
     {
-        if (look == null || look.startingItemsGiven) yield break;
+        if (look == null) yield break;
         yield return null;
         Inventory inventory = FindFirstObjectByType<Inventory>();
         if (inventory == null) yield break;
-        bool allGiven = true;
+
         foreach (var (item, amount) in Origins.ClassItems(look.startingClass))
-            allGiven &= Give(inventory, item, amount);
+            Give(inventory, item, amount);
         foreach (var (item, amount) in Origins.KeepsakeItems(look.keepsake))
-            allGiven &= Give(inventory, item, amount);
-        // A missing item reference leaves the flag unset so it can retry.
-        // Earlier grants aren't rolled back so a partial failure can duplicate items.
-        if (allGiven)
-        {
-            look.startingItemsGiven = true;
-            look.Save();
-        }
+            Give(inventory, item, amount);
+
+        if (classWeapon != null) PutOnHotbar(inventory, classWeapon);
     }
 
-    private bool Give(Inventory inventory, StartingItem which, int amount)
+    // Puts the inventory slot holding the weapon on hotbar 1 and selects it. Selecting it is
+    // what equips it, the same as the player pressing 1. Only uses the inventory's public
+    // methods, so Uliana's Inventory script doesn't need changing.
+    private static void PutOnHotbar(Inventory inventory, Weapon weapon)
+    {
+        Slot slot = inventory.InventorySlots.Find(s => s.HasItem() && s.GetItem() == weapon);
+        HotbarSlot[] hotbar = inventory.hotbarObject != null
+            ? inventory.hotbarObject.GetComponentsInChildren<HotbarSlot>(true) : new HotbarSlot[0];
+        if (slot == null || hotbar.Length == 0) return;
+        hotbar[0].SetItem(slot);
+        inventory.ChangeCurrentSelectedHotbarSlot(0);
+    }
+
+    private void Give(Inventory inventory, StartingItem which, int amount)
     {
         Item item = Find(which);
         if (item == null)
         {
             Debug.LogWarning("Player Character Look has no " + which + " set, so it couldn't be given.", this);
-            return false;
+            return;
         }
         inventory.AddItem(item, amount);
-        return true;
     }
 
     private Item Find(StartingItem which)

@@ -40,6 +40,8 @@ public class PlayerLocomotionAnimation : MonoBehaviour
         if (characterAnimator != null)
         {
             characterAnimator.applyRootMotion = false;
+            // Stand the model on the ground instead of floating (see CharacterGrounding).
+            CharacterGrounding.PutFeetOnGround(characterAnimator.transform, controller);
             bool hasCrouching = false;
             bool hasCrouchSpeed = false;
             bool hasMoveX = false, hasMoveZ = false, hasCrouchX = false, hasCrouchZ = false;
