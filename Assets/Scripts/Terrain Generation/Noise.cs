@@ -76,7 +76,7 @@ public static class Noise
                     noiseMap[x,y] = Mathf.InverseLerp(minLocalNoiseHeight, maxLocalNoiseHeight, noiseMap[x,y]);
                 } else
                 {
-                    float normalizedHeight = (noiseMap[x,y] + 1)/(0.9f*maxPossibleHeight);
+                    float normalizedHeight = (noiseMap[x,y] + 1)/(maxPossibleHeight/0.9f);
                     noiseMap [x, y] = Mathf.Clamp(normalizedHeight,0, int.MaxValue);
                 }
             }
