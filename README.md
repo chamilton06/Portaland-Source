@@ -17,72 +17,149 @@ Players should feel the disorientation and wonder of a scientist trapped in a st
 ## Movement
 
 ### Overview
-    
-Describe the feature here
+
+Third-person movement with WASD, sprinting (Shift, forward only), jumping (Space) and crouching (Ctrl). Sprint-jumping goes a bit higher and further, and you can't stand up under a low ceiling. The mouse turns the player and tilts the camera, which stays behind the player.
 
 ### Third-Party Content
 
-List any assets below, in the following format:
-
-**Asset:** Asset Name by Asset Author (link)
-* **Used For:** Describe what the asset was used for.
+None. The movement and camera scripts are our own code.
 
 ### Our Contribution
 
-Describe what we did, specifically. Use script names, etc.
-
-## Combat
-
-### Overview
-    
-Describe the feature here
-
-### Third-Party Content
-
-List any assets below, in the following format:
-
-**Asset:** Asset Name by Asset Author (link)
-* **Used For:** Describe what the asset was used for.
-
-### Our Contribution
-
-Describe what we did, specifically. Use script names, etc.
-
-## Player UI
-    
-### Overview
-    
-Describe the feature here
-
-### Third-Party Content
-
-List any assets below, in the following format:
-
-**Asset:** Asset Name by Asset Author (link)
-* **Used For:** Describe what the asset was used for.
-
-### Our Contribution
-
-Describe what we did, specifically. Use script names, etc.
+Uliana built the movement prototype: `Playermovement.cs` (walking, sprinting, jumping, crouching and the ceiling check), `Playerturn.cs` (mouse turning) and `Camerafollow.cs` (third-person camera). The scripts were later moved into `Assets/Scripts/Movement` and extended by teammates for rolling, combat and the character animations.
 
 ## Player Living (Health & Statistics)
 
 ### Overview
-    
-Describe the feature here
+
+The player has health, hunger and stamina, shown as three bars in the top left. Hunger drops over time (faster when sprinting); at zero the player starts losing health, and when well fed they slowly heal. Sprinting and jumping use stamina, which refills after a short pause. At zero health a death screen appears.
 
 ### Third-Party Content
 
-List any assets below, in the following format:
-
-**Asset:** Asset Name by Asset Author (link)
-* **Used For:** Describe what the asset was used for.
+None.
 
 ### Our Contribution
 
-Describe what we did, specifically. Use script names, etc.
+Uliana wrote `Playerstats.cs` (hunger, stamina and health rules), `Statbar.cs` (the bars) and `DeathScreen.cs`. The stamina and regen numbers were later tuned by teammates for combat.
+
+## Player UI
+
+### Overview
+
+A main menu with glowing buttons, an inventory and item info panel, a journal styled like an old book, a parchment map, slide-in "Journal updated" cards and a quest tracker. Opening any menu frees the mouse and stops camera turning and attacking.
+
+### Third-Party Content
+
+**Asset:** SteampunkUI by Gentleland (https://assetstore.unity.com/packages/2d/gui/icons/steampunkui-238976)
+* **Used For:** Panel frames, buttons and the journal and inventory look.
+
+**Asset:** Free Ui Pack by Valley Land Games (https://assetstore.unity.com/packages/2d/gui/icons/free-ui-pack-170878)
+* **Used For:** Extra UI sprites for slots and buttons.
+
+### Our Contribution
+
+Uliana made `MainMenu.cs`, `MenuButtonGlow.cs`, `MenuState.cs` (one place that tracks whether any menu is open), `ItemInfoPanel.cs` (item stats panel that slides in next to the inventory) and `JournalToast.cs` (slide-in notification card), and laid out and styled all of these screens.
 
 ## Inventory
+
+### Overview
+
+A grid inventory (Tab) with a 6-slot hotbar (1–6). Items can take up more than one cell (e.g. a 1×3 sword). You drag items anywhere on their icon to move them, they can't overlap, and a frame shows each item's full size. Clicking an item opens its info panel with stats and a description, with a button to its journal page.
+
+### Third-Party Content
+
+**Asset:** Free Food icons by Angelina Avgustova (https://assetstore.unity.com/packages/2d/gui/icons/free-food-icons-133577)
+* **Used For:** Food item icons (e.g. meat).
+
+**Asset:** RPG icons free starter pack by icreatepixels (https://assetstore.unity.com/packages/2d/gui/icons/rpg-icons-free-starter-pack-245521)
+* **Used For:** Item icons (bones, bottles, tools).
+
+**Asset:** HD icons pack LITE by Mori no oku no kakurezato (https://assetstore.unity.com/packages/2d/gui/icons/hd-icons-pack-lite-321591)
+* **Used For:** Item icons (fang, potions, herbs).
+
+### Our Contribution
+
+James created the base inventory (`Inventory.cs`, `Slot.cs`, `HotbarSlot.cs`, `Item.cs`). Uliana reworked it into the 8×5 grid with multi-cell items: the cell-blocking logic in `Inventory.cs`, drag and drop (`InventoryDrag.cs`, `SlotDrag.cs`), the item footprint frame (`SlotFootprint.cs`), stacking and hotbar fixes, and `FoodItem.cs`. Part of the grid cell logic was written with AI help (see Uliana's AI declaration below).
+
+## Journal & Map
+
+### Overview
+
+**Journal (J):** tabs for Notes, Enemies, Materials, Crafting, Weapons and Quests. New entries show a red NEW! tag and a "Journal updated" card. Picking up an item adds its page automatically, using a hand-written lore page if the item has one.
+
+**Map (M):** a parchment map drawn from the terrain, with forests drawn as ink trees, the player icon that turns with the player, zoom and drag, and pins you can place by left-clicking and remove by right-clicking.
+
+### Third-Party Content
+
+**Asset:** Fantasy Map Assets Pack Lite by Amanz (https://assetstore.unity.com/packages/2d/gui/fantasy-map-assets-pack-lite-259318)
+* **Used For:** Map paper, tree drawings, compass and pin icons. `ZoomAndPan.cs` in that folder comes from the pack.
+
+### Our Contribution
+
+Uliana wrote `JournalEntry.cs`, `JournalUI.cs`, `JournalToast.cs`, `MapUI.cs`, `MapMarker.cs`, `MapForests.cs` (draws the forests from the terrain's painted trees), `MapZoom.cs` and `MapPins.cs`.
+
+## Quests
+
+### Overview
+
+Quests live in the journal's Quests tab with a task list. A tracker on screen shows the pinned quest, and tasks tick off on their own when you pick up an item, reach a place or kill a target.
+
+### Third-Party Content
+
+None.
+
+### Our Contribution
+
+Uliana built the quest system: `Quest.cs`, `QuestLog.cs`, `QuestTracker.cs`, `QuestPinButton.cs`, and the task triggers `QuestTaskCollect.cs`, `QuestTaskOnReach.cs` and `QuestTaskOnDeath.cs`. Cole wrote the story quests that use it.
+
+## Crafting
+
+### Overview
+
+A crafting page in the journal lists recipes. If you have the ingredients you can craft the item, and the ingredients are removed from the inventory.
+
+### Third-Party Content
+
+None (uses the icons listed under Inventory).
+
+### Our Contribution
+
+Uliana wrote `Recipe.cs` (recipe assets), `Crafting.cs` (checks and safely removes ingredients) and `CraftingPage.cs` (the UI).
+
+## Wildlife & Day/Night
+
+### Overview
+
+Rabbits, squirrels, wolves and bears spawn in areas around the map. Rabbits and squirrels wander and run from the player. Wolves and bears chase and bite; you can block, parry or roll their attacks. Killing an animal puts loot straight into the inventory (meat, fur, bones, hide, fangs), with rare drops like a Rabbit's Foot or Bear Claw. A day/night cycle turns the sun, darkens the world and adds moonlight. At night, fireflies come out in some areas; they blink, light up the grass, and can be caught (some need a jump).
+
+### Third-Party Content
+
+**Asset:** White Rabbit by Niwashi Games (https://assetstore.unity.com/packages/3d/characters/animals/white-rabbit-138709)
+* **Used For:** Rabbit model and animations.
+
+**Asset:** FREE Stylized Bear - RPG Forest Animal by Blink (https://assetstore.unity.com/packages/3d/characters/animals/free-stylized-bear-rpg-forest-animal-228910)
+* **Used For:** Bear model and animations.
+
+**Asset:** Realistic Furry Wolf (FREE sample REALISTIC FOREST ANIMALS) by Rip Vertices Studio (https://assetstore.unity.com/packages/3d/characters/animals/realistic-furry-wolf-free-sample-realistic-forest-animals-311465)
+* **Used For:** Wolf model and animations (built-in pipeline version).
+
+**Asset:** Furry Squirrel - FurBrush Showcase (URP + HDRP) by Rip Vertices Studio (https://assetstore.unity.com/packages/3d/characters/animals/mammals/furry-squirrel-furbrush-showcase-urp-hdrp-393316)
+* **Used For:** Squirrel model and animations (we use the base mesh with a Standard material, not the fur shader).
+
+**Asset:** Free RPG Hunting Game Icons by Free Game Assets / CraftPix (https://free-game-assets.itch.io/free-rpg-hunting-game-512512-icons)
+* **Used For:** Animal drop icons (meat, fur, bone, hide, fang, claw, tails).
+
+**Asset:** Free Alchemical Ingredient Icons Pack by Free Game Assets / CraftPix (https://free-game-assets.itch.io/free-alchemical-ingredient-icons-pack)
+* **Used For:** Firefly icon.
+
+**Asset:** Free RPG Wing Game Icons by Free Game Assets / CraftPix (https://free-game-assets.itch.io/free-rpg-wing-game-icons)
+* **Used For:** Spare icons for future items.
+
+### Our Contribution
+
+The models and animation clips come from the packs. Uliana wrote all of the behaviour: `AnimalAI.cs` (wander, flee, chase, bite through `PlayerDefence` so block and parry work), `AnimalDrops.cs` (random loot with drop chances), `AnimalSpawner.cs` (weighted random spawns per area, gradual fill, respawn after kills), `DayNight.cs` (sun, ambient light, moon, `IsNight` for other scripts) and `FireflySwarm.cs`. Uliana also made the animal prefabs: own animators without the packs' demo transitions, fitted colliders, and material fixes so the URP and HDRP assets render in our built-in pipeline.
+
+## Combat
 
 ### Overview
     
