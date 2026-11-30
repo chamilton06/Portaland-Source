@@ -432,7 +432,6 @@ public class CharacterCreator : MonoBehaviour
 
     private void Begin()
     {
-        look.startingItemsGiven = false;   // A new game: the class and keepsake items get handed out again.
         look.Save();
         SceneManager.LoadScene(gameScene);
     }

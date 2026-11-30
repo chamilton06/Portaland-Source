@@ -8,12 +8,16 @@ Begin takes you into Main Game as that character.
 
 On the Origin page you type a name and pick a class, a keepsake, and your height and build.
 
-The class sets your health and stamina and gives you a starting item. The Knight and Ranger
-also start holding their weapon, and the Wanderer keeps the normal sword. The Knight has 120
-health and 90 stamina and starts with a sword, the Ranger has 95 health and 120 stamina and
-starts with an axe, and the Wanderer has 105 of both and starts with two healing potions. The
-keepsake is one extra thing to start with: two healing potions, five apples or three crafting
-herbs. You only get these items once per new game, not every time you respawn.
+The class sets your health and stamina and your starting weapon. The Knight has 120 health and
+90 stamina and starts with a sword, the Ranger has 95 health and 120 stamina and starts with an
+axe, and the Wanderer has 105 of both and starts with a sword and two healing potions. You start
+holding your weapon and it's already on hotbar 1. The keepsake is one extra thing to start with:
+two healing potions, five apples or three crafting herbs.
+
+At the moment you get your starting items every time Main Game loads, including after you die.
+That's because we don't have a save system yet, so dying reloads the scene and the inventory
+starts empty again. It also means your potions refill when you die, a bit like the Estus Flask.
+Once we have saving, the items should only be given once on a new game.
 
 On the Appearance page you pick male or female, light or dark skin and a skin tint, eye
 colour, a hairstyle and hair colour, a beard (male only), and your outfit. The outfit is split
