@@ -48,6 +48,7 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
     public float attackDuration = 1.2f;     // whole attack anim length
     public float attackCooldown = 0.8f;     // breather between attacks
     public float parryStun = 1.5f;          // stunned this long when you parry it
+    public float chaseBuffer = 0.5f;        // has to get this far past bite range before it runs again, stops the run/idle flicker
 
     enum State { Idle, Wander, Flee, Chase, Attack, Dead }
     State state;
@@ -62,6 +63,7 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
     CharacterController controller;
     Health health;
     PlayerDefence defence;
+    bool close;                             // in bite range, sticky so it doesnt flicker
 
 
     // only the biters get spicy at night, rabbits dont care
@@ -122,7 +124,10 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
 
             case State.Chase:
                 if (!playerOk || toPlayer > giveUpRange) { GoIdle(); break; }
-                if (toPlayer > attackRange)
+                if (toPlayer < attackRange) close = true;
+                else if (toPlayer > attackRange + chaseBuffer) close = false;
+
+                if (!close)
                 {
                     float boost = NightMode ? nightSpeedMultiplier : 1f;
                     move = Steer(player.transform.position, runSpeed * boost);

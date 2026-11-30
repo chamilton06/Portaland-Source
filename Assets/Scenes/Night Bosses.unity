@@ -1459,7 +1459,7 @@ Transform:
   m_GameObject: {fileID: 59260012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -559, y: 0, z: 381.1}
+  m_LocalPosition: {x: -563, y: 0, z: 373.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18608,7 +18608,7 @@ Transform:
   m_GameObject: {fileID: 866363862}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -119, y: -10, z: 314}
+  m_LocalPosition: {x: -146, y: -10, z: 175}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20265,6 +20265,8 @@ MonoBehaviour:
   - {fileID: 8883048}
   pinSize: 36
   zoomGrow: 0.5
+  map: {fileID: 1313025764}
+  trackedGrow: 1.35
 --- !u!114 &946667359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21024,7 +21026,7 @@ Transform:
   m_GameObject: {fileID: 982607070}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -536.9, y: 20, z: 319}
+  m_LocalPosition: {x: -536.9, y: 20, z: 233.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25569,6 +25571,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1264411794}
+  - component: {fileID: 1264411795}
+  - component: {fileID: 1264411796}
   m_Layer: 0
   m_Name: Church
   m_TagString: Untagged
@@ -25594,6 +25598,37 @@ Transform:
   - {fileID: 1341251992}
   m_Father: {fileID: 1210565982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1264411795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264411793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a54840e1428dd4b8f463e43f309ae7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  placeName: Old Church
+  loreEntry: {fileID: 11400000, guid: c904f591ed8a8ad4f8e385ded4b9b1d4, type: 2}
+  radius: 60
+--- !u!114 &1264411796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264411793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6a0388037391641a560c95c4d1ed8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 7d0e1d7f7b2d33a4e9ac7321181fe22d, type: 3}
+  iconSize: 48
+  label: 
 --- !u!1001 &1267401058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27557,11 +27592,11 @@ MonoBehaviour:
   treeColor: {r: 0.35038728, g: 0.6226415, b: 0.050907757, a: 0.96862745}
   forestLight: {r: 0.63163114, g: 0.7075472, b: 0.45834813, a: 0.8117647}
   forestDark: {r: 0.17112546, g: 0.31132078, b: 0.081256665, a: 0.9490196}
-  cellsAcross: 48
-  minTreesPerCell: 3
-  iconScale: 2.1
+  cellsAcross: 42
+  minTreesPerCell: 5
+  iconScale: 1.8
   iconChance: 0.55
-  sparseChance: 0.35
+  sparseChance: 0.3
   textureWidth: 256
   greenSpread: 0.5
   seed: 7
@@ -27605,6 +27640,11 @@ MonoBehaviour:
   terrain: {fileID: 550053239}
   worldMin: {x: 0, y: 0}
   worldMax: {x: 100, y: 100}
+  labelFont: {fileID: 11400000, guid: 955b552f3d646514da87c880813d91ea, type: 2}
+  labelColor: {r: 0.654902, g: 0.12889555, b: 0.11920018, a: 1}
+  labelOutline: {r: 0.96, g: 0.9, b: 0.76, a: 0.73333335}
+  labelSize: 21
+  haloColor: {r: 0.96, g: 0.9, b: 0.76, a: 0.3764706}
 --- !u!114 &1313025765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44535,6 +44575,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2094298907}
+  - component: {fileID: 2094298909}
+  - component: {fileID: 2094298908}
   m_Layer: 0
   m_Name: Village
   m_TagString: Untagged
@@ -44559,6 +44601,37 @@ Transform:
   - {fileID: 1015086613}
   m_Father: {fileID: 1210565982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2094298908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094298906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6a0388037391641a560c95c4d1ed8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 0.85}
+  icon: {fileID: 21300000, guid: ac2dd8407de605a4292d1d9518ab8c99, type: 3}
+  iconSize: 56
+  label: 
+--- !u!114 &2094298909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094298906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a54840e1428dd4b8f463e43f309ae7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  placeName: Village
+  loreEntry: {fileID: 11400000, guid: 54c9e655462708c47a8627ee3a32d09c, type: 2}
+  radius: 50
 --- !u!1 &2095674030
 GameObject:
   m_ObjectHideFlags: 0
