@@ -15,38 +15,38 @@ MonoBehaviour:
   autoUpdate: 1
   layers:
   - texture: {fileID: 2800000, guid: 4f0b1f4e7c3f9ec4780b579ea6153424, type: 3}
-    tint: {r: 0.6037736, g: 0, b: 0.13882044, a: 0}
-    tintStrength: 0
-    startHeight: 0.071
-    blendStrength: 0.195
-    textureScale: 0
+    tint: {r: 0.007262356, g: 0.14788531, b: 0.2264151, a: 0}
+    tintStrength: 0.84
+    startHeight: 0
+    blendStrength: 0
+    textureScale: 5.57
   - texture: {fileID: 2800000, guid: 5b544e1d7f9b52c478794ba09de4351c, type: 3}
-    tint: {r: 0.7169812, g: 0.45589182, b: 0.45589182, a: 0}
-    tintStrength: 0
-    startHeight: 0.204
-    blendStrength: 0.304
-    textureScale: 0
+    tint: {r: 0.054610167, g: 0.5566038, b: 0.15364295, a: 0}
+    tintStrength: 0.35
+    startHeight: 0.04
+    blendStrength: 0.06
+    textureScale: 2.37
   - texture: {fileID: 2800000, guid: a7de7bf2c950aa84b8a5263e565634df, type: 3}
-    tint: {r: 1, g: 0, b: 0.69135666, a: 0}
-    tintStrength: 0
-    startHeight: 0.387
+    tint: {r: 0.21310076, g: 0.38679248, b: 0.260866, a: 0}
+    tintStrength: 1
+    startHeight: 0.16
     blendStrength: 0.136
-    textureScale: 0
+    textureScale: 1.45
   - texture: {fileID: 2800000, guid: 6d42b5cb16ece104d8f0530ae811e860, type: 3}
-    tint: {r: 0, g: 1, b: 0.09416127, a: 0}
-    tintStrength: 0
-    startHeight: 0.511
+    tint: {r: 0.11043073, g: 0.11320752, b: 0.11069208, a: 0}
+    tintStrength: 0.66
+    startHeight: 0.17
     blendStrength: 0.159
-    textureScale: 0
+    textureScale: 8.19
   - texture: {fileID: 2800000, guid: a3e5dea721058ca4e836678de174db60, type: 3}
-    tint: {r: 0.44390935, g: 0, b: 0.8301887, a: 0}
-    tintStrength: 0
-    startHeight: 0.647
+    tint: {r: 0.10838311, g: 0.016731922, b: 0.18867922, a: 0}
+    tintStrength: 0.21
+    startHeight: 0.47
     blendStrength: 0.159
-    textureScale: 0
+    textureScale: 16.8
   - texture: {fileID: 2800000, guid: 229d1dd4a8e8f4b4c9067ef05539aa08, type: 3}
-    tint: {r: 0.0603773, g: 1, b: 0.7553345, a: 0}
-    tintStrength: 0
+    tint: {r: 0, g: 0, b: 0, a: 0}
+    tintStrength: 0.25
     startHeight: 0.647
     blendStrength: 0.159
-    textureScale: 0
+    textureScale: 15.75

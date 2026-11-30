@@ -16,13 +16,13 @@ MonoBehaviour:
   uniformScale: 2
   useFlatShading: 0
   useFalloff: 0
-  meshHeightMultiplier: 40
+  meshHeightMultiplier: 30
   meshHeightCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.0041656494
-      value: 0.009429932
+      time: -0.008349673
+      value: 0.018766124
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -30,8 +30,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.2433314
-      value: 0.03702852
+      time: 0.32736155
+      value: 0.074015826
       inSlope: -0.024254162
       outSlope: -0.024254162
       tangentMode: 0

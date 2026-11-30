@@ -19,8 +19,13 @@ public class MapGenerator : MonoBehaviour
 
     public Material terrainMaterial;
 
+    [Range(0,MeshGenerator.numSupportedChunkSizes-1)]
+    public int chunkSizeIndex;
+    [Range(0,MeshGenerator.numSupportedFlatShadedChunkSizes-1)]
+    public int flatShadedChunkSizeIndex;
+
     // Size of the rendered chunks
-    [Range(0,6)]
+    [Range(0,MeshGenerator.numSupportedLODs-1)]
     public int editorPreviewLOD;
 
     // Re-generate upon any variable change
@@ -33,6 +38,13 @@ public class MapGenerator : MonoBehaviour
     Queue<MapThreadInfo<MapData>> mapDataThreadInfoQueue = new Queue<MapThreadInfo<MapData>>();
     Queue<MapThreadInfo<MeshData>> meshDataThreadInfoQueue = new Queue<MapThreadInfo<MeshData>>();
 
+
+    void Awake()
+    {
+        textureData.ApplyToMaterial(terrainMaterial);
+        textureData.UpdateMeshHeights(terrainMaterial, terrainGenData.minHeight, terrainGenData.maxHeight);
+
+    }
 
     void OnValuesUpdated()
     {
@@ -51,12 +63,13 @@ public class MapGenerator : MonoBehaviour
     {
         get
         {
-            return terrainGenData.useFlatShading ? 95 : 239;
+            return terrainGenData.useFlatShading ? MeshGenerator.supportedFlatShadedChunkSizes[flatShadedChunkSizeIndex]-1 : MeshGenerator.supportedChunkSizes[chunkSizeIndex]-1;
         }
     }
 
     public void DrawMapInEditor()
     {
+        textureData.UpdateMeshHeights(terrainMaterial, terrainGenData.minHeight, terrainGenData.maxHeight);
         MapData mapData = GenerateMapData(Vector2.zero);
         MapDisplay display = UnityEngine.Object.FindFirstObjectByType<MapDisplay>();
         if (drawMode == DrawMode.NoiseMap)
@@ -150,8 +163,6 @@ public class MapGenerator : MonoBehaviour
                 }
             }
         }
-
-        textureData.UpdateMeshHeights(terrainMaterial, terrainGenData.minHeight, terrainGenData.maxHeight);
 
         return new MapData(noiseMap);
     }
