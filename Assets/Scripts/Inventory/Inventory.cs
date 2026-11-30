@@ -281,6 +281,7 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     // covered cell -> the big item sitting on it
     public Slot GetOwner(Slot slot)
     {
@@ -344,8 +345,8 @@ public class Inventory : MonoBehaviour
     }
 
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     // hide cells a big item is sitting on, works off grid index so closed inventory is fine
-    
     private void RefreshBlocked()
     {
         System.Array.Clear(coveredBy, 0, coveredBy.Length);
@@ -376,6 +377,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     private bool CheckValidSlotForItem(Slot slot, Item item, Slot ignore = null)
     {
         Vector2Int itemSize = item.inventorySize;
@@ -412,6 +414,7 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     // empty and not under another item (ignore = the item being moved)
     private bool IsCellFree(int index, Slot ignore)
     {
