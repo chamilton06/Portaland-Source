@@ -1433,6 +1433,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 433038, guid: 51e1ec27a31e16a4ba99622c680fd8ec, type: 3}
   m_PrefabInstance: {fileID: 2006320845}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &59260012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 59260013}
+  - component: {fileID: 59260014}
+  m_Layer: 0
+  m_Name: Boss Bear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &59260013
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59260012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -559, y: 0, z: 381.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1588725594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &59260014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59260012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5177405b1a3202d458135ddfcd678c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animals:
+  - prefab: {fileID: 7858581098107585020, guid: 453cb3ecbfca80142ac071bde2d0eab3, type: 3}
+    weight: 1
+    nightOnly: 1
+  radius: 45
+  maxAlive: 1
+  fillInterval: 5
+  respawnDelay: 120
+  minPlayerDistance: 35
+  activeRange: 120
+  onlyOnTerrain: 1
+  fillOnStart: 0
 --- !u!1 &68966906
 GameObject:
   m_ObjectHideFlags: 0
@@ -18573,10 +18629,13 @@ MonoBehaviour:
   animals:
   - prefab: {fileID: 4175216607237364254, guid: a11e566005a7c494eaafd4361728803a, type: 3}
     weight: 3
+    nightOnly: 0
   - prefab: {fileID: 3473462143330634366, guid: c42e48a8ea08f9448994b6436df9218a, type: 3}
     weight: 2
+    nightOnly: 0
   - prefab: {fileID: 4190772963398530052, guid: a4f9aa7a2a167c943bba4ad7de81da0d, type: 3}
     weight: 4
+    nightOnly: 0
   radius: 200
   maxAlive: 30
   fillInterval: 5
@@ -20986,6 +21045,7 @@ MonoBehaviour:
   animals:
   - prefab: {fileID: 8442762898095694337, guid: 4f15c75cec9ce0340b3afafcca0d470a, type: 3}
     weight: 1
+    nightOnly: 0
   radius: 100
   maxAlive: 3
   fillInterval: 3
@@ -21385,6 +21445,7 @@ Transform:
   - {fileID: 866363863}
   - {fileID: 982607071}
   - {fileID: 1371161158}
+  - {fileID: 1588725594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1042831090
@@ -28950,15 +29011,15 @@ MonoBehaviour:
   count: 15
   radius: 80
   minHeight: 0.5
-  maxHeight: 4
+  maxHeight: 3
   bob: 0.25
-  driftSpeed: 0.03
+  driftSpeed: 0.02
   catchRadius: 1
   respawnTime: 60
   lightDistance: 20
   alwaysOn: 0
-  blinkSpeed: 1.7
-  dimGlow: 0.2
+  blinkSpeed: 1.4
+  dimGlow: 0.5
   haloOnAbove: 0.45
 --- !u!1001 &1372213994
 PrefabInstance:
@@ -34304,6 +34365,39 @@ MonoBehaviour:
   hovering: 0
   slotIndex: 0
   isSelected: 0
+--- !u!1 &1588725593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1588725594}
+  m_Layer: 0
+  m_Name: Boss Spawners
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1588725594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588725593}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 59260013}
+  - {fileID: 2005066235}
+  m_Father: {fileID: 1027602917}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1591671230
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40894,8 +40988,10 @@ MonoBehaviour:
   animals:
   - prefab: {fileID: 4190772963398530052, guid: a4f9aa7a2a167c943bba4ad7de81da0d, type: 3}
     weight: 2
+    nightOnly: 0
   - prefab: {fileID: 3473462143330634366, guid: c42e48a8ea08f9448994b6436df9218a, type: 3}
     weight: 3
+    nightOnly: 0
   radius: 150
   maxAlive: 15
   fillInterval: 5
@@ -42633,6 +42729,62 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &2005066234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2005066235}
+  - component: {fileID: 2005066236}
+  m_Layer: 0
+  m_Name: Boss Wolf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2005066235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005066234}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -258, y: 0, z: 257}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1588725594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2005066236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005066234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5177405b1a3202d458135ddfcd678c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animals:
+  - prefab: {fileID: 1602145583189173669, guid: b5060289d189f7743b3decdd09850eb3, type: 3}
+    weight: 1
+    nightOnly: 1
+  radius: 100
+  maxAlive: 3
+  fillInterval: 5
+  respawnDelay: 120
+  minPlayerDistance: 35
+  activeRange: 120
+  onlyOnTerrain: 1
+  fillOnStart: 0
 --- !u!1001 &2006320845
 PrefabInstance:
   m_ObjectHideFlags: 0

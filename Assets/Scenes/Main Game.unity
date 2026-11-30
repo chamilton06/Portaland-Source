@@ -28950,15 +28950,15 @@ MonoBehaviour:
   count: 15
   radius: 80
   minHeight: 0.5
-  maxHeight: 3
+  maxHeight: 4
   bob: 0.25
-  driftSpeed: 0.02
+  driftSpeed: 0.03
   catchRadius: 1
   respawnTime: 60
   lightDistance: 20
   alwaysOn: 0
-  blinkSpeed: 1.4
-  dimGlow: 0.5
+  blinkSpeed: 1.7
+  dimGlow: 0.2
   haloOnAbove: 0.45
 --- !u!1001 &1372213994
 PrefabInstance:
