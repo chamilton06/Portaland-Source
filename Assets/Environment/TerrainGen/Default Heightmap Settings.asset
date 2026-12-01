@@ -15,14 +15,14 @@ MonoBehaviour:
   autoUpdate: 1
   noiseSettings:
     normalizeMode: 1
-    scale: 150
-    octaves: 6
-    persistance: 0.37
+    scale: 50
+    octaves: 3
+    persistance: 0.41
     lacunarity: 2
     seed: 0
     offset: {x: 0, y: 0}
   useFalloff: 0
-  heightMultiplier: 49.94
+  heightMultiplier: 70
   heightCurve:
     serializedVersion: 2
     m_Curve:
@@ -36,17 +36,17 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.14606497
-      value: 0.23951416
-      inSlope: 0.14493671
-      outSlope: 0.14493671
+      time: 0.17523214
+      value: 0.12641601
+      inSlope: 0.029352967
+      outSlope: 0.029352967
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.9046478
+      outWeight: 0.8355316
     - serializedVersion: 3
-      time: 0.33925435
-      value: 0.2569486
+      time: 0.44759786
+      value: 0.13208506
       inSlope: 0.023498444
       outSlope: 0.023498444
       tangentMode: 0
@@ -54,8 +54,17 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.52581775
     - serializedVersion: 3
-      time: 0.78759533
-      value: 0.59256387
+      time: 0.6893879
+      value: 0.15965128
+      inSlope: -0.014860083
+      outSlope: -0.014860083
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.85009533
+      value: 0.22734475
       inSlope: 0.11859619
       outSlope: 0.11859619
       tangentMode: 0
@@ -63,13 +72,13 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.6469005
     - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 2
-      outSlope: 2
+      time: 1.0083659
+      value: 0.3355385
+      inSlope: 0.84808093
+      outSlope: 0.84808093
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 1
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
