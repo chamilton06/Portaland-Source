@@ -17,12 +17,12 @@ MonoBehaviour:
     normalizeMode: 1
     scale: 50
     octaves: 6
-    persistance: 0.509
+    persistance: 0.514
     lacunarity: 2
     seed: 0
     offset: {x: 0, y: 0}
   useFalloff: 0
-  heightMultiplier: 50
+  heightMultiplier: 49.94
   heightCurve:
     serializedVersion: 2
     m_Curve:
