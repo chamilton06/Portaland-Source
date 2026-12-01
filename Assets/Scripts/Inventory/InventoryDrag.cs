@@ -99,6 +99,7 @@ public class InventoryDrag : MonoBehaviour
         ghost.gameObject.SetActive(false);
     }
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     // top left cell the item would land on, null if dropped off the grid
     Slot GetTargetSlot(Vector2 screenPos, Camera cam)
     {
@@ -114,6 +115,7 @@ public class InventoryDrag : MonoBehaviour
         return inventory.InventorySlots[index];
     }
 
+    // AI-generated snippet: grid cell maths for multi-cell items
     // closest cell to the mouse, works in the gaps too
     int NearestCell(Vector2 screenPos, Camera cam)
     {

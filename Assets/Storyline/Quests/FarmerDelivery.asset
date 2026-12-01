@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cde98aca78a8472a8a807290fd38330, type: 3}
+  m_Name: FarmerDelivery
+  m_EditorClassIdentifier: 
+  title: Delivery with a Reward
+  tab: 5
+  picture: {fileID: 0}
+  loreText: The blacksmith has a delivery for the farmer, a task which he claims
+    I will be rewarded for.
+  startsUnlocked: 1
+  shortGoal: Deliver the items to the Farmer.
+  tasks:
+  - Follow the village path to the farmer. Arrive with the items.

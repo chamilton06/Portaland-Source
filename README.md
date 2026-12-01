@@ -87,7 +87,7 @@ James created the base inventory (`Inventory.cs`, `Slot.cs`, `HotbarSlot.cs`, `I
 
 **Journal (J):** tabs for Notes, Enemies, Materials, Crafting, Weapons and Quests. New entries show a red NEW! tag and a "Journal updated" card. Picking up an item adds its page automatically, using a hand-written lore page if the item has one.
 
-**Map (M):** a parchment map drawn from the terrain, with forests drawn as ink trees, the player icon that turns with the player, zoom and drag, and pins you can place by left-clicking and remove by right-clicking.
+**Map (M):** a parchment map drawn from the terrain, with forests drawn as ink trees, the player icon that turns with the player, zoom and drag, and pins you can place by left-clicking and remove by right-clicking. Places start hidden. When the player first comes close to a building or village, it is drawn on the map with its own icon, a "Map updated" card slides in, and the place's lore page is added to the journal's Notes tab. Left-clicking a pin or a found place tracks it (the tracked icon shows slightly bigger), and clicking it again stops tracking. The tracked target is shown on a compass bar at the top of the screen, which turns with the player and points towards it.
 
 ### Third-Party Content
 
@@ -96,7 +96,7 @@ James created the base inventory (`Inventory.cs`, `Slot.cs`, `HotbarSlot.cs`, `I
 
 ### Our Contribution
 
-Uliana wrote `JournalEntry.cs`, `JournalUI.cs`, `JournalToast.cs`, `MapUI.cs`, `MapMarker.cs`, `MapForests.cs` (draws the forests from the terrain's painted trees), `MapZoom.cs` and `MapPins.cs`.
+Uliana wrote `JournalEntry.cs`, `JournalUI.cs`, `JournalToast.cs`, `MapUI.cs`, `MapMarker.cs`, `MapForests.cs` (draws the forests from the terrain's painted trees), `MapZoom.cs` and `MapPins.cs`. Discovery (`MapDiscovery.cs`, `MapPlaceIcon.cs`): each place has a reach radius. Reaching it for the first time draws it on the map, shows a card and unlocks its lore entry, and the map redraws when something new is found. Tracking (`MapPins.cs`): left click a pin or found place to track it, click again to stop, and the tracked one is shown larger. `MapUI.MapToWorld` turns a map position back into a world position for the compass. Compass bar: shows the directions and the tracked target at the top of the screen
 
 ## Quests
 
@@ -246,6 +246,25 @@ In short, the assets are the building blocks and the world is our design.
 # Our contribution
 
 ## Uliana
+
+I worked on the player's core systems and most of the game's UI. In short:
+
+- **Movement and stats:** the first playable prototype, with third-person movement, the camera, sprinting, jumping and crouching, and the health, hunger and stamina bars
+- **Player UI:** main menu, shared menu rules (mouse unlock, no attacking in menus), item info panel, slide-in notification cards and the overall UI styling
+- **Inventory:** rebuilt James' inventory into an 8×5 grid with multi-cell items, drag and drop from any part of an item, and stacking and hotbar fixes
+- **Journal:** a book with tabs that fills itself in as you discover items, with NEW! tags and lore pages, plus the quest system and crafting page
+- **Map:** a parchment map generated from the terrain, with drawn forests, zoom and drag, and placeable pins. Buildings appear on the map when you first reach them, with a "Map updated" card and a lore page in the journal. Pins and found places can be tracked and shown on a compass bar at the top of the screen
+- **Wildlife and world:** animals that spawn in areas and flee or hunt the player, stronger at night with night-only bosses, animal drops with rare loot, a day/night cycle and catchable fireflies
+
+The sections below go into each feature in more detail.
+
+### AI assistance
+
+I used Claude Code with Claude Opus 5.5 on medium for help with the inventory grid. In the earlier version of the inventory, cells under multi-cell items disappeared, and items could only be moved by grabbing one specific corner. I struggled to fix the cell maths behind this, so I used AI as assistance.
+
+In `Assets/Scripts/Inventory/Inventory.cs` it helped with `RefreshBlocked`, `CheckValidSlotForItem`, `IsCellFree` and `GetOwner`: working out which cells an item covers, keeping those cells instead of hiding them, and checking whether an item fits. In `Assets/Scripts/Inventory/InventoryDrag.cs` it helped with `GetTargetSlot` and `NearestCell`, so an item can be grabbed from any of its cells and dropped on the cell under the mouse. I reviewed the generated code and adapted it to our goals and to the existing slot, hotbar and stacking logic.
+
+The snippets are marked with comments in the scripts. I'm responsible for these parts in the group and for understanding how they work.
 
 ## Cole
 

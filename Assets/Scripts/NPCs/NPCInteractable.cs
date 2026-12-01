@@ -7,6 +7,7 @@ public class NPCInteractable : MonoBehaviour
 
     [Header("Quest given on Accept")]
     public Quest quest;
+    public Quest requiredQuest;   // must be complete before this quest is offered
     public QuestTracker tracker;
     public JournalUI journal;
 
@@ -17,6 +18,14 @@ public class NPCInteractable : MonoBehaviour
     [TextArea] public string waitingText = "Still waiting on those materials.";
     [TextArea] public string readyText = "That's everything. Give me a moment at the forge... Here, your sword.";
 
+    [Header("After quest")]
+    public Quest followUpQuest;                 // given automatically on completion
+    public Item followUpItem;                   // e.g. iron for the farmer
+    [Min(1)] public int followUpAmount = 1;     // amount of the item
+
+    [TextArea] public string followUpText = "One more thing. The farmer's been waiting on iron for his tools. Take it to him for me.";
+    bool followUpPending;
+
     bool playerInRange;
 
     bool QuestAccepted => quest != null && QuestLog.Instance.IsAccepted(quest);
@@ -24,8 +33,11 @@ public class NPCInteractable : MonoBehaviour
 
     void Update()
     {
-        if (!playerInRange || OfferPopup.Instance.IsOpen || QuestDone) return;
+        if (!playerInRange || OfferPopup.Instance.IsOpen) return;
         if (!Input.GetKeyDown(KeyCode.E)) return;
+        if (TryGetComponent(out DeliveryTarget delivery) && delivery.CanDeliver) return;
+        if (requiredQuest != null && !requiredQuest.IsComplete) return;
+        if (QuestDone) return;   // shop takes over from here
 
         prompt.SetActive(false);
 
@@ -65,18 +77,34 @@ public class NPCInteractable : MonoBehaviour
 
         inventory.AddItem(reward, 1);
         QuestLog.Instance.CompleteTask(quest, returnTaskIndex);
+
+        followUpPending = followUpQuest != null;
+    }
+
+    void GiveFollowUp()
+    {
+        QuestLog.Instance.Accept(followUpQuest);
+        journal.DiscoverEntry(followUpQuest);
+        tracker.Pin(followUpQuest);
+        if (followUpItem != null) inventory.AddItem(followUpItem, followUpAmount);
     }
 
     void OnClosed()
     {
-        if (playerInRange && !QuestDone) prompt.SetActive(true);
+        if (followUpPending)
+        {
+            followUpPending = false;
+            OfferPopup.Instance.Show(followUpText, GiveFollowUp, null, OnClosed, "Okay", null);
+            return;
+        }
+        if (playerInRange) prompt.SetActive(true);
     }
 
     void OnTriggerEnter(Collider other)
     {
         if (!other.transform.root.CompareTag("Player")) return;
         playerInRange = true;
-        if (!OfferPopup.Instance.IsOpen && !QuestDone) prompt.SetActive(true);
+        if (!OfferPopup.Instance.IsOpen) prompt.SetActive(true);
     }
 
     void OnTriggerExit(Collider other)
