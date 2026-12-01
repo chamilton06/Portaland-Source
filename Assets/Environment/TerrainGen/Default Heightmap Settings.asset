@@ -15,9 +15,9 @@ MonoBehaviour:
   autoUpdate: 1
   noiseSettings:
     normalizeMode: 1
-    scale: 50
+    scale: 150
     octaves: 6
-    persistance: 0.514
+    persistance: 0.37
     lacunarity: 2
     seed: 0
     offset: {x: 0, y: 0}
@@ -36,14 +36,23 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.34758464
-      value: 0.11793658
-      inSlope: 0.11569241
-      outSlope: 0.11569241
+      time: 0.14606497
+      value: 0.23951416
+      inSlope: 0.14493671
+      outSlope: 0.14493671
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.32302842
+      outWeight: 0.9046478
+    - serializedVersion: 3
+      time: 0.33925435
+      value: 0.2569486
+      inSlope: 0.023498444
+      outSlope: 0.023498444
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.52581775
     - serializedVersion: 3
       time: 0.78759533
       value: 0.59256387
