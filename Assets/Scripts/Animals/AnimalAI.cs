@@ -37,7 +37,10 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
     public bool aggressive = false;
     public string[] attackStates;           // picks one at random each time
     public float attackDamage = 15f;
-    public float damageMultiplier = 1f;     // night time cranks this up later
+    public float damageMultiplier = 1f;     // extra dmg on top, bosses can use it
+    public float nightDamageMultiplier = 1.5f;   // bites harder after dark
+    public float nightSpeedMultiplier = 1.2f;    // chases a bit faster after dark
+
     public float chaseRange = 12f;          // notices you this close
     public float giveUpRange = 25f;         // stops chasing past this
     public float attackRange = 1.8f;        // starts the bite this close
@@ -45,6 +48,7 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
     public float attackDuration = 1.2f;     // whole attack anim length
     public float attackCooldown = 0.8f;     // breather between attacks
     public float parryStun = 1.5f;          // stunned this long when you parry it
+    public float chaseBuffer = 0.5f;        // has to get this far past bite range before it runs again, stops the run/idle flicker
 
     enum State { Idle, Wander, Flee, Chase, Attack, Dead }
     State state;
@@ -59,6 +63,11 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
     CharacterController controller;
     Health health;
     PlayerDefence defence;
+    bool close;                             // in bite range, sticky so it doesnt flicker
+
+
+    // only the biters get spicy at night, rabbits dont care
+    bool NightMode => aggressive && DayNight.IsNight;
 
     void Awake()
     {
@@ -82,7 +91,7 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
         if (state == State.Dead) return;
 
         bool playerOk = player != null && !player.IsDead();
-        float toPlayer = playerOk ? Vector3.Distance(transform.position, player.transform.position) : Mathf.Infinity;
+        float toPlayer = playerOk ? Flat(player.transform.position - transform.position).magnitude : Mathf.Infinity;   // flat dist, player pivot sits higher
 
         // spotted the player
         if (state == State.Idle || state == State.Wander)
@@ -115,10 +124,14 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
 
             case State.Chase:
                 if (!playerOk || toPlayer > giveUpRange) { GoIdle(); break; }
-                if (toPlayer > attackRange)
+                if (toPlayer < attackRange) close = true;
+                else if (toPlayer > attackRange + chaseBuffer) close = false;
+
+                if (!close)
                 {
-                    move = Steer(player.transform.position, runSpeed);
-                    Play(runState, runAnimSpeed);
+                    float boost = NightMode ? nightSpeedMultiplier : 1f;
+                    move = Steer(player.transform.position, runSpeed * boost);
+                    Play(runState, runAnimSpeed * boost);   // legs keep up with the speed
                 }
                 else
                 {
@@ -170,6 +183,7 @@ public class AnimalAI : MonoBehaviour, IHitReceiver
         if (Vector3.Angle(transform.forward, toPlayer) > 70f) return;   // you dodged round it
 
         float damage = attackDamage * damageMultiplier;
+        if (NightMode) damage *= nightDamageMultiplier;
         if (defence != null && defence.isActiveAndEnabled)
         {
             PlayerDefence.HitResult result = defence.ReceiveHit(damage, transform.position);

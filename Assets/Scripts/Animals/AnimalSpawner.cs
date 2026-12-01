@@ -9,6 +9,7 @@ public class AnimalSpawner : MonoBehaviour
     {
         public GameObject prefab;
         public float weight = 1f;   // higher = shows up more often
+        public bool nightOnly = false;   // bosses, only picked after dark
     }
 
     public List<Entry> animals = new List<Entry>();
@@ -78,21 +79,26 @@ public class AnimalSpawner : MonoBehaviour
         return false;
     }
 
-    // weighted random pick
+    // weighted random pick, skips night ones in the day
     GameObject PickAnimal()
     {
         float total = 0f;
-        foreach (Entry e in animals) if (e.prefab != null) total += e.weight;
+        foreach (Entry e in animals) if (CanPick(e)) total += e.weight;
         if (total <= 0f) return null;
 
         float roll = Random.value * total;
         foreach (Entry e in animals)
         {
-            if (e.prefab == null) continue;
+            if (!CanPick(e)) continue;
             roll -= e.weight;
             if (roll <= 0f) return e.prefab;
         }
-        return animals[animals.Count - 1].prefab;
+        return null;
+    }
+
+    static bool CanPick(Entry e)
+    {
+        return e.prefab != null && (!e.nightOnly || DayNight.IsNight);
     }
 
     // green circle = spawn area
