@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -29782,6 +29782,7 @@ MonoBehaviour:
     My daughter has been taken by a creature of the night, and you look like a warrior.
     Could you please save her?
   quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+  requiredQuest: {fileID: 0}
   tracker: {fileID: 1313025767}
   journal: {fileID: 1313025765}
   inventory: {fileID: 1452135253}
@@ -45055,6 +45056,7 @@ MonoBehaviour:
   offerText: I'll forge you the best sword in the land, but you have to gather some
     materials first. Interested?
   quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+  requiredQuest: {fileID: 0}
   tracker: {fileID: 1313025767}
   journal: {fileID: 1313025765}
   inventory: {fileID: 1452135253}
