@@ -3,6 +3,7 @@ using UnityEngine;
 public enum StartingItem { Sword, Axe, HealingPotion, Apple, Duskroot, Moonpetal, Wardleaf }
 
 // What each starting class and keepsake gives you.
+// The creator shows these values and PlayerCharacterLook applies them in the game.
 public static class Origins
 {
     public struct Stats
@@ -20,7 +21,7 @@ public static class Origins
             case StartingClass.Ranger:
                 return new Stats { health = 95f, stamina = 120f, description = "Quick and light on their feet. Starts with an axe." };
             default:
-                return new Stats { health = 105f, stamina = 105f, description = "A bit of everything. Starts with two healing potions." };
+                return new Stats { health = 105f, stamina = 105f, description = "A bit of everything. Starts with a sword and two healing potions." };
         }
     }
 
@@ -31,9 +32,14 @@ public static class Origins
         {
             case StartingClass.Knight: return new[] { (StartingItem.Sword, 1) };
             case StartingClass.Ranger: return new[] { (StartingItem.Axe, 1) };
-            default: return new[] { (StartingItem.HealingPotion, 2) };
+            default: return new[] { (StartingItem.Sword, 1), (StartingItem.HealingPotion, 2) };
         }
     }
+
+    // The weapon each class starts holding, and has on hotbar 1. The Wanderer used to start
+    // empty-handed; Cole asked for every class to start with something in hand.
+    public static StartingItem ClassWeapon(StartingClass origin) =>
+        origin == StartingClass.Ranger ? StartingItem.Axe : StartingItem.Sword;
 
     public static (StartingItem item, int amount)[] KeepsakeItems(Keepsake keepsake)
     {

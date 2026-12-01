@@ -47,26 +47,32 @@ components stay on the same object. Existing UI, equipment and camera references
 Only the capsule's MeshRenderer is hidden; its CharacterController stays enabled.
 The three named standalone model previews are removed from the copied scene.
 
-CharacterVisual sits at the controller's centre. The character is fitted to its height and
-offset so the feet match the capsule bottom. The movement script's Roll Visual points to
+CharacterVisual sits at the controller's centre and the character is fitted to its height.
+The characters were floating a bit off the ground so I added `CharacterGrounding`, it just
+moves the model down at the start so the feet actually touch the floor. Enemies use it too. The movement script's
+Roll Visual points to
 CharacterVisual and its capsule visual fallback is disabled. This keeps the existing visual
 roll without rotating the Player root or its weapon pivot.
 
 The new driver reads actual horizontal CharacterController velocity after PlayerMovement's
-Update. It doesn't read input or move the player. The copied blend tree uses 0 for idle,
-walkSpeed for walk, the midpoint between walkSpeed and sprintSpeed for jog, and sprintSpeed
-for sprint. The current scene values are 5 and 9. Changing movement speeds later also means
-reviewing these controller thresholds. Root motion stays off.
+Update. It doesn't read input or move the player. Root motion stays off.
 
-Death or disabled movement freezes the Animator so the character doesn't keep running.
-There is no death animation yet. The preview number-key script isn't added to this scene,
-so hotbar keys keep their gameplay purpose.
+The blend tree has idle, walk, jog and sprint. The animations didn't really match how fast
+you were moving, so now the script picks the animation based on your actual speed. Normal
+movement is walk and jog, and you only get the sprint animation when you're sprinting. If
+you're going faster than the animation it just speeds it up a bit so the feet keep up. If the
+feet look like they're sliding you can mess with the numbers in the Stride section on Player
+Locomotion Animation.
+
+If movement gets disabled the Animator freezes, and when you die the death animation plays.
+The preview number-key script isn't added to this scene, so hotbar keys keep their gameplay
+purpose.
 
 ## Still to do
 
 - **Play mode checks:** setup generation alone doesn't prove gameplay works.
-- **Foot sliding:** actual movement speeds may not match each clip's stride; tune after viewing.
-- **Direction:** sideways and backwards movement still uses forward locomotion clips.
+- **Foot sliding:** mostly fixed, might need a bit of tweaking.
+- **Direction:** done, see [directional movement](directional-movement.md).
 - **Airborne:** the next update adds jump/fall/landing states. See
   [airborne animation](airborne-animation.md); generation is confirmed, but jump quality
   and gameplay checks still need completing.

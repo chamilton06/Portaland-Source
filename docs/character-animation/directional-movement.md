@@ -78,6 +78,23 @@ For other clips or later replacements, the manual setup is:
 6. Enter Play mode and test W, A, S, D, diagonals, starts/stops, walls and mouse turning.
    Repeat for the female visual before marking it done.
 
+## Update: facing the way you move (29 November 2026)
+
+The forward jog looked kinda twisted when it mixed with the KayKit strafe clips (they're from
+different packs) so I made it work more like Elden Ring. If you're not locked on your
+character just turns to face where you're going and does the normal walk, jog or sprint. If
+you are locked on you strafe and walk backwards like before. When you attack or block it
+turns you back to where the camera's facing.
+
+It only turns the model, not the actual Player. If you want it to turn faster or slower
+change Move Turn Speed on Player Locomotion Animation.
+
+The jog was also going a bit sideways, same problem the sprint had before. I fixed it the same
+way as the sprint, Root Transform Rotation set to Based Upon Original with a 180 offset in the
+`UAL1_Standard.fbx` import settings. Did the walk as well.
+
+Everything below is for when you're locked on.
+
 ## How the blending works
 
 The driver converts measured horizontal velocity into Player-local space. `MoveX` is sideways

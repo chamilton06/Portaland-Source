@@ -151,6 +151,8 @@ public class EnemyMelee : MonoBehaviour, IStaggerable, IHitReceiver, IBackstabba
             // Keep animating even if Unity thinks the model is off screen. Some imported models
             // (like the vampire) confuse that check and would otherwise freeze in their bind pose.
             characterAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            // Enemies floated the same way the player did (see CharacterGrounding).
+            CharacterGrounding.PutFeetOnGround(characterAnimator.transform, controller);
             combatLayer = characterAnimator.GetLayerIndex("Combat");
             deathLayer = characterAnimator.GetLayerIndex("Death");
             ApplyTint();
@@ -197,6 +199,8 @@ public class EnemyMelee : MonoBehaviour, IStaggerable, IHitReceiver, IBackstabba
         Animate();
     }
 
+    // Pick an action while the enemy is free to act. Attack timing and recovery
+    // are handled separately so it doesn't choose a new move halfway through a swing.
     private void Think()
     {
         Vector3 toPlayer = player.transform.position - transform.position;

@@ -17,8 +17,6 @@ public class CharacterLook
     public string characterName = "";
     public StartingClass startingClass = StartingClass.Wanderer;
     public Keepsake keepsake = Keepsake.None;
-    [Tooltip("Set once the class and keepsake items have been given, so respawning doesn't give them again.")]
-    public bool startingItemsGiven;
 
     [Header("Body")]
     public BodyType body = BodyType.Male;
@@ -54,6 +52,8 @@ public class CharacterLook
 
     public static bool HasSaved => PlayerPrefs.HasKey(SaveKey);
 
+    // Save character choices only, not the player position or the whole world.
+    // PlayerCharacterLook reads this JSON when the gameplay scene starts.
     public void Save()
     {
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
@@ -68,5 +68,6 @@ public class CharacterLook
         catch (ArgumentException) { return null; }
     }
 
+    // Copy the choices so changing one look doesn't also change the other.
     public CharacterLook Copy() => JsonUtility.FromJson<CharacterLook>(JsonUtility.ToJson(this));
 }
