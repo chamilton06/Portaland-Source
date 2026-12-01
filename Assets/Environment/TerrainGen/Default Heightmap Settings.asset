@@ -9,20 +9,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea005a15af88b904294c239ad0edb930, type: 3}
-  m_Name: Default TerrainGenData
+  m_Script: {fileID: 11500000, guid: ac4c443b2823ce9449691233c43141f1, type: 3}
+  m_Name: Default Heightmap Settings
   m_EditorClassIdentifier: 
   autoUpdate: 1
-  uniformScale: 2
-  useFlatShading: 0
+  noiseSettings:
+    normalizeMode: 1
+    scale: 50
+    octaves: 6
+    persistance: 0.509
+    lacunarity: 2
+    seed: 0
+    offset: {x: 0, y: 0}
   useFalloff: 0
-  meshHeightMultiplier: 30
-  meshHeightCurve:
+  heightMultiplier: 50
+  heightCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.008349673
-      value: 0.018766124
+      time: 0
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -30,14 +36,23 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.32736155
-      value: 0.074015826
-      inSlope: -0.024254162
-      outSlope: -0.024254162
+      time: 0.34758464
+      value: 0.11793658
+      inSlope: 0.11569241
+      outSlope: 0.11569241
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.42339268
+      outWeight: 0.32302842
+    - serializedVersion: 3
+      time: 0.78759533
+      value: 0.59256387
+      inSlope: 0.11859619
+      outSlope: 0.11859619
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.6469005
     - serializedVersion: 3
       time: 1
       value: 1
