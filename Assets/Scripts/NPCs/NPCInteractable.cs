@@ -7,6 +7,7 @@ public class NPCInteractable : MonoBehaviour
 
     [Header("Quest given on Accept")]
     public Quest quest;
+    public Quest requiredQuest;   // must be complete before this quest is offered
     public QuestTracker tracker;
     public JournalUI journal;
 
@@ -34,7 +35,8 @@ public class NPCInteractable : MonoBehaviour
     {
         if (!playerInRange || OfferPopup.Instance.IsOpen) return;
         if (!Input.GetKeyDown(KeyCode.E)) return;
-        if (TryGetComponent(out DeliveryTarget delivery) && delivery.CanDeliver) return;    // check for open delivery first (farmer)
+        if (TryGetComponent(out DeliveryTarget delivery) && delivery.CanDeliver) return;
+        if (requiredQuest != null && !requiredQuest.IsComplete) return;
         if (QuestDone) return;   // shop takes over from here
 
         prompt.SetActive(false);
