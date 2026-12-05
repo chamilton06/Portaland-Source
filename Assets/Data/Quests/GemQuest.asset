@@ -18,7 +18,6 @@ MonoBehaviour:
   loreText: The farmer gave you a mysterious gem. You are tempted to sell it, but
     perhaps you should investigate it first...
   startsUnlocked: 1
-  shortGoal: Bring the gem to the teleportation monument
+  shortGoal: Bring the gem to the teleportation monument and test it at the portals
   tasks:
-  - Go to the teleportation monument
-  - Try placing the gem on a monument
+  - 
