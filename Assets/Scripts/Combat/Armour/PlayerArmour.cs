@@ -54,6 +54,10 @@ public class PlayerArmour : MonoBehaviour
 
     public float ReduceDamage(float damage) => damage * (1f - DamageReduction / 100f);
 
+    // How much harder your attacks hit from armour with weapons built in (1 = normal). PlayerCombat uses it.
+    public float DamageMultiplier => 1f + ((WornSet != null ? WornSet.damageBonus : 0f)
+                                         + (WornHelmet != null ? WornHelmet.damageBonus : 0f)) / 100f;
+
     private IEnumerator Start()
     {
         CharacterLook look = CharacterLook.LoadSaved();

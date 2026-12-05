@@ -70,6 +70,7 @@ public class PlayerCombat : MonoBehaviour
     private PlayerStats playerStats;
     private PlayerDefence defence;
     private PlayerMovement movement;
+    private PlayerArmour armour;   // some armour makes your hits stronger
     private ToolSwing toolSwing;
     private int comboStep;
     private float comboEndTime = -100f;
@@ -86,6 +87,7 @@ public class PlayerCombat : MonoBehaviour
         playerStats = GetComponent<PlayerStats>();
         movement = GetComponent<PlayerMovement>();
         defence = GetComponent<PlayerDefence>();
+        armour = GetComponent<PlayerArmour>();
         toolSwing = GetComponent<ToolSwing>();
 
         if (weaponPivot != null)
@@ -314,6 +316,7 @@ public class PlayerCombat : MonoBehaviour
                     back.OnBackstabbed();
                 }
 
+                if (armour != null) multiplier *= armour.DamageMultiplier;
                 int damage = Mathf.RoundToInt(equippedWeapon.stats.damage * multiplier);
                 targetHealth.TakeDamage(damage);
                 CombatAudio.Play(riposte || backstab ? CombatSound.HeavyHit : CombatSound.Hit, hit.point);

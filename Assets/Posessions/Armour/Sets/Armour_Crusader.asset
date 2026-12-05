@@ -27,6 +27,7 @@ MonoBehaviour:
   armourModel: {fileID: 4558223408477629362, guid: cf4440835f0bd40eba5c10ef33e15555, type: 3}
   hiddenParts:
   - stick_of_a_club
+  damageBonus: 0
   hidesHair: 1
   helmetOffset: {x: 0, y: 0.1, z: 0}
   helmetRotation: {x: 0, y: 0, z: 0}

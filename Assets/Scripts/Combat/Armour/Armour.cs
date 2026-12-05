@@ -21,6 +21,10 @@ public class Armour : Equipment
              "Crusader's mace hangs off the bone 'stick_of_a_club1', so 'stick_of_a_club' hides the mace.")]
     public string[] hiddenParts = new string[0];
 
+    [Tooltip("Percent extra damage your attacks do while it's worn, for armour with weapons built in, like the " +
+             "Juggernaut's mace fists. A set and a helmet add together.")]
+    [Range(0f, 100f)] public float damageBonus = 0f;
+
     [Header("Helmets only")]
     [Tooltip("Hide the hair and beard while it's on.")]
     public bool hidesHair = true;
@@ -51,6 +55,7 @@ public class Armour : Equipment
     public override string GetStatsText()
     {
         string text = StatLine("Damage reduction", damageReduction.ToString("0") + "%", "#1565C0");
+        if (damageBonus > 0f) text += StatLine("Damage bonus", "+" + damageBonus.ToString("0") + "%", "#C62828");
         text += StatLine("Slot", slot == ArmourSlot.FullSet ? "Full set" : "Helmet");
         return text + base.GetStatsText();
     }

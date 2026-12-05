@@ -26,6 +26,7 @@ MonoBehaviour:
   damageReduction: 30
   armourModel: {fileID: 5792066985863578505, guid: 6f2fd9a97d4ca4abe90ac9a92703805c, type: 3}
   hiddenParts: []
+  damageBonus: 0
   hidesHair: 1
   helmetOffset: {x: 0, y: 0.1, z: 0}
   helmetRotation: {x: 0, y: 0, z: 0}
