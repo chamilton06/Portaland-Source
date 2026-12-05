@@ -22,7 +22,22 @@ public class PlayerCombatAnimation : MonoBehaviour
     [Tooltip("Seconds the flinch plays after a hit lands, before the guard can show again.")]
     [Min(0.05f)] public float hitAnimationTime = 0.3f;
 
+    [Header("Holding the sword")]
+    [Tooltip("While a weapon is out, the right arm holds it steady like a souls game instead of swinging it " +
+             "with the walk and sprint, which put the blade through the body and head.")]
+    public bool holdSwordSteady = true;
+    [Tooltip("How far into the sword idle animation the held arm pose is (0 = start, 1 = end).")]
+    [Range(0f, 1f)] public float swordArmPose = 0f;
+    [Tooltip("How much of the arm swing is replaced while running (1 = arm fully steady).")]
+    [Range(0f, 1f)] public float swordArmWeight = 1f;
+    [Tooltip("Same while rolling, so the arm can move with the roll.")]
+    [Range(0f, 1f)] public float swordArmWeightRolling = 0.3f;
+    [Tooltip("Seconds to blend the arm in or out.")]
+    [Min(0.01f)] public float swordArmBlendTime = 0.2f;
+
     private const string CombatLayerName = "Combat";
+    private const string SwordArmLayerName = "Sword Arm";
+    private static readonly int SwordArmPose = Animator.StringToHash("SwordArmPose");
     private const string DeathLayerName = "Death";
     private static readonly int Attack = Animator.StringToHash("Attack");
     private static readonly int GuardTime = Animator.StringToHash("GuardTime");
@@ -45,10 +60,15 @@ public class PlayerCombatAnimation : MonoBehaviour
     private bool guardShown;
     private float guardAmount;
     private float reactionEndsAt = float.NegativeInfinity;
+    private PlayerMovement movement;
+    private Animator swordArmAnimator;   // armour can swap the Animator, so the layer is looked up again then
+    private int swordArmLayer = -1;
+    private float swordArmAmount;
 
     private void Awake()
     {
         combat = GetComponent<PlayerCombat>();
+        movement = GetComponent<PlayerMovement>();
         defence = GetComponent<PlayerDefence>();
         stats = GetComponent<PlayerStats>();
         if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
@@ -92,7 +112,9 @@ public class PlayerCombatAnimation : MonoBehaviour
 
     private void Update()
     {
-        if (dead || !hasAttackParameter || combatLayer < 0) return;
+        if (dead) return;
+        UpdateSwordArm();
+        if (!hasAttackParameter || combatLayer < 0) return;
 
         // Start once at the beginning of each attack, not every frame it lasts.
         bool attacking = combat.IsAttacking;
@@ -100,6 +122,26 @@ public class PlayerCombatAnimation : MonoBehaviour
         wasAttacking = attacking;
 
         if (hasGuard && !attacking) UpdateGuard();
+    }
+
+    // Fades the Sword Arm layer in while a weapon is out. The Combat layer sits above it, so
+    // attacks, guards and hits still take over the arm when they play.
+    private void UpdateSwordArm()
+    {
+        if (characterAnimator == null) return;
+        if (swordArmAnimator != characterAnimator)
+        {
+            swordArmAnimator = characterAnimator;
+            swordArmLayer = characterAnimator.GetLayerIndex(SwordArmLayerName);
+        }
+        if (swordArmLayer < 0) return;
+
+        float target = 0f;
+        if (holdSwordSteady && combat.weaponEquipped)
+            target = movement != null && movement.IsRolling ? swordArmWeightRolling : swordArmWeight;
+        swordArmAmount = Mathf.MoveTowards(swordArmAmount, target, Time.deltaTime / swordArmBlendTime);
+        characterAnimator.SetLayerWeight(swordArmLayer, swordArmAmount);
+        characterAnimator.SetFloat(SwordArmPose, swordArmPose);
     }
 
     // Raises the sword while blocking and lowers it on release, unless a parry or stagger is playing.
