@@ -30169,10 +30169,11 @@ MonoBehaviour:
   journal: {fileID: 1313025765}
   inventory: {fileID: 1452135253}
   reward: {fileID: 0}
-  returnTaskIndex: 2
+  returnTaskIndex: 3
   waitingText: Please, sir, where is my daughter?
   readyText: I am eternally in your debt. I have little to give, but allow me to
-    gift you this family heirloom.
+    gift you this family heirloom. I don't know what it does, but perhaps you can
+    find out.
   followUpQuest: {fileID: 0}
   followUpItem: {fileID: 0}
   followUpAmount: 1
