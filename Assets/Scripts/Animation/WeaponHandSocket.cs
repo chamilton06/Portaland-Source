@@ -23,6 +23,15 @@ public class WeaponHandSocket : MonoBehaviour
     [Tooltip("How the weapon is turned in the hand. Adjust in Play mode, then copy the values back.")]
     public Vector3 gripRotation = new Vector3(90f, 0f, 0f);
 
+    [Header("Sprinting")]
+    [Tooltip("The sprint animation pumps the arms up by the face, so an upright sword went through the head. " +
+             "While sprinting the blade is carried trailing behind and down instead, like in Elden Ring.")]
+    public bool lowerWhileSprinting = true;
+    [Tooltip("How far below level the blade points while sprinting, in degrees (0 = straight back, 90 = straight down).")]
+    [Range(0f, 90f)] public float sprintBladeAngle = 40f;
+    [Tooltip("How fast the blade lowers and comes back up.")]
+    [Min(0.1f)] public float sprintBlendSpeed = 6f;
+
     [Tooltip("Draws the grip in the Scene view (and the Game view with Gizmos on) to help tune it: " +
              "yellow ball = where the hand holds, green = blade direction, red = blade edge, blue = flat of the blade.")]
     public bool showGripMarker = false;
@@ -33,10 +42,13 @@ public class WeaponHandSocket : MonoBehaviour
     private FistGrip fist;
     private Vector3 weaponSize;   // the weapon's real size in the first hand, kept when it changes hands
     private bool hasWeaponSize;
+    private PlayerMovement movement;
+    private float sprintAmount;   // 0 = normal grip, 1 = fully lowered for sprinting
 
     private void Awake()
     {
         combat = GetComponent<PlayerCombat>();
+        movement = GetComponent<PlayerMovement>();
         if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
         UseAnimator(characterAnimator);
     }
@@ -86,6 +98,25 @@ public class WeaponHandSocket : MonoBehaviour
     private void LateUpdate()
     {
         ApplyGrip();
+        LowerForSprint();
+    }
+
+    // Turns the blade to trail behind and down while sprinting. It's worked out from the player's
+    // facing rather than the hand, so it looks the same whatever the arms are doing.
+    private void LowerForSprint()
+    {
+        bool sprinting = lowerWhileSprinting && movement != null && movement.IsSprinting && !combat.IsAttacking;
+        sprintAmount = Mathf.MoveTowards(sprintAmount, sprinting ? 1f : 0f, sprintBlendSpeed * Time.deltaTime);
+        if (sprintAmount <= 0f) return;
+
+        // The model turns to face the way you run (the Player object itself doesn't), so use its facing.
+        Transform body = characterAnimator != null ? characterAnimator.transform : transform;
+        float angle = sprintBladeAngle * Mathf.Deg2Rad;
+        Vector3 trailing = -body.forward * Mathf.Cos(angle) - body.up * Mathf.Sin(angle);
+        Transform pivot = combat.weaponPivot;
+        Quaternion held = pivot.rotation;
+        Quaternion lowered = Quaternion.FromToRotation(held * Vector3.up, trailing) * held;   // the blade runs along the pivot's up
+        pivot.rotation = Quaternion.Slerp(held, lowered, sprintAmount);
     }
 
     private void ApplyGrip()
