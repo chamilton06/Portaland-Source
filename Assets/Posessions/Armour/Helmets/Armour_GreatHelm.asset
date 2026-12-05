@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9214331310954f05a1ac30f7e6d7bae6, type: 3}
+  m_Name: Armour_GreatHelm
+  m_EditorClassIdentifier: 
+  itemName: Great Helm
+  icon: {fileID: 21300000, guid: 3f8a560b176924314893817741f4fa98, type: 3}
+  maxStackSize: 1
+  inventorySize: {x: 2, y: 2}
+  shortDescription: A closed steel helm. Hard to see out of.
+  weight: 3
+  maxDurability: 0
+  journalEntry: {fileID: 0}
+  itemPrefab: {fileID: 0}
+  handItemPrefab: {fileID: 0}
+  slot: 1
+  damageReduction: 10
+  armourModel: {fileID: 3933481490381514410, guid: 625bd8990b7064dffb3a50ecfa61b839, type: 3}
+  hiddenParts: []
+  damageBonus: 0
+  hidesHair: 1
+  helmetOffset: {x: 0, y: -0.05, z: 0.02}
+  helmetRotation: {x: 0, y: 0, z: 0}
+  helmetScale: 1
