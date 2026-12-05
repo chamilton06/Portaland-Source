@@ -19,6 +19,11 @@ public class QuestTaskKill : MonoBehaviour
 
         QuestLog.Instance.CompleteTask(quest, taskIndex);
     }
+    
+    void Start()
+    {
+        if (TryGetComponent(out Health health)) health.onDeath.AddListener(Complete);
+    }
 
     void OnDestroy()
     {
