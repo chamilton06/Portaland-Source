@@ -47,7 +47,7 @@ public class QuestNPC : MonoBehaviour
     void Update()
     {
         bool busy = OfferPopup.Instance.IsOpen || (TradeMenu.Instance != null && TradeMenu.Instance.IsOpen);
-        if (playerInRange) prompt.SetActive(!busy);
+        if (playerInRange) prompt.SetActive(!busy && FindEntry() != null);
         if (!playerInRange || busy) return;
         if (!Input.GetKeyDown(KeyCode.E)) return;
 
