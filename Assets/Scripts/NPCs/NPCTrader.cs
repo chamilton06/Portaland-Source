@@ -1,6 +1,6 @@
 // ============================================================================
 // NPCTrader.cs
-// Same setup as NPCInteractable, only opens after Required Quest is done.
+// Holds an NPC's shop and stock. Opened by QuestNPC (On Accept → OpenMenu).
 //
 // To use, drag onto any NPC.
 // ============================================================================
@@ -11,15 +11,8 @@ public class NPCTrader : MonoBehaviour
 {
     public Shop shop;
     public Inventory inventory;
-    public GameObject prompt;
-    [Tooltip("Optional. Shop stays closed until this quest is complete.")]
-    public Quest requiredQuest;
-    public KeyCode interactKey = KeyCode.E;
 
     int[] stockLeft;   // runtime copy so play mode never edits the Shop asset
-    bool playerInRange;
-
-    bool Unlocked => requiredQuest == null || requiredQuest.IsComplete;
 
     void Start()
     {
@@ -31,20 +24,7 @@ public class NPCTrader : MonoBehaviour
             stockLeft[i] = shop.offers[i].stock;
     }
 
-    void Update()
-    {
-        if (!playerInRange || !Unlocked) return;
-        if (TradeMenu.Instance.IsOpen) return;
-        if (OfferPopup.Instance != null && OfferPopup.Instance.IsOpen) return;
-
-        if (prompt != null && !prompt.activeSelf) prompt.SetActive(true);
-
-        if (Input.GetKeyDown(interactKey))
-        {
-            if (prompt != null) prompt.SetActive(false);
-            TradeMenu.Instance.Open(this);
-        }
-    }
+    public void OpenMenu() => TradeMenu.Instance.Open(this);
 
     public int StockLeft(int offerIndex) => stockLeft[offerIndex];
 
@@ -53,16 +33,10 @@ public class NPCTrader : MonoBehaviour
         if (stockLeft[offerIndex] > 0) stockLeft[offerIndex]--;
     }
 
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.transform.root.CompareTag("Player")) playerInRange = true;
-    }
-
+    // close the menu if the player walks away mid-trade
     void OnTriggerExit(Collider other)
     {
-        if (!other.transform.root.CompareTag("Player")) return;
-        playerInRange = false;
-        if (prompt != null) prompt.SetActive(false);
+        if (other.GetComponentInParent<PlayerStats>() == null) return;
         if (TradeMenu.Instance.IsOpen && TradeMenu.Instance.Trader == this)
             TradeMenu.Instance.Close();
     }

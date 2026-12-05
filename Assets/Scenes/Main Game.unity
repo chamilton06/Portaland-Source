@@ -2339,6 +2339,16 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5115856311888761736, guid: 884860f7cb1e4c845aaed518cb0f3ae5, type: 3}
   m_PrefabInstance: {fileID: 95849683}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &96876826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1311676079619618908, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+  m_PrefabInstance: {fileID: 483957781}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &96876827 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+  m_PrefabInstance: {fileID: 483957781}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &100872781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3365,9 +3375,6 @@ PrefabInstance:
       addedObject: {fileID: 2075389294}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2075389293}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2075389297}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
@@ -3375,6 +3382,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2075389299}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2075389300}
   m_SourcePrefab: {fileID: 100100000, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
 --- !u!1 &151350981 stripped
 GameObject:
@@ -5028,7 +5038,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1657542162}
+    m_TransformParent: {fileID: 556553098}
     m_Modifications:
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalScale.x
@@ -5044,19 +5054,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.830002
+      value: -0.10606712
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.00002861023
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.689999
+      value: -1.8738341
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.92387956
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5064,7 +5074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.38268343
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
       propertyPath: m_LocalRotation.z
@@ -5088,7 +5098,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 414618279}
+    - targetCorrespondingSourceObject: {fileID: 8479526563842873418, guid: 6df6a316749277b4282284caad3626a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 96876827}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6df6a316749277b4282284caad3626a0, type: 3}
 --- !u!1001 &246673707
@@ -8932,6 +8948,145 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 414128726}
   m_CullTransparentMesh: 1
+--- !u!1001 &414618278
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 354402064}
+    m_Modifications:
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.00779971
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.00779971
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.00779971
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.802
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4435015026556857725, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_text
+      value: Press E to interact
+      objectReference: {fileID: 0}
+    - target: {fileID: 4435015026556857725, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 859977424625757026, guid: a8ca5ef4e430e4eaf9182b8368454490, type: 2}
+    - target: {fileID: 4435015026556857725, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292208882
+      objectReference: {fileID: 0}
+    - target: {fileID: 4435015026556857725, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_Name
+      value: Prompt
+      objectReference: {fileID: 0}
+    - target: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+--- !u!224 &414618279 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+  m_PrefabInstance: {fileID: 414618278}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &414618280 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
+  m_PrefabInstance: {fileID: 414618278}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &417275709
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10670,6 +10825,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
+--- !u!1001 &483957781
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 354402064}
+    m_Modifications:
+    - target: {fileID: 1311676079619618908, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_Name
+      value: Gem
+      objectReference: {fileID: 0}
+    - target: {fileID: 1311676079619618908, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2532623
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2532623
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.25326228
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0030652804
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.34184775
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.039827585
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70551676
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.12229787
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.68665844
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.12565662
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -43.448
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751723005570043, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 20.198
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a81644c0d262ac94c8a78a4b54ee31ff, type: 3}
 --- !u!4 &484310552 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 120b628707d512840ac2d40f8aca21ed, type: 3}
@@ -12942,6 +13170,99 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
   m_PrefabInstance: {fileID: 563906719}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &568172827 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8741250097482327226, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
+  m_PrefabInstance: {fileID: 1810090888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &568172831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568172827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cba826a8bfb452b85a4458bca2cee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: {fileID: 414618280}
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
+  entries:
+  - label: Activate
+    conditions:
+    - quest: {fileID: 11400000, guid: 5ab3eececf86148c7b6f5c4395afd03b, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 5ab3eececf86148c7b6f5c4395afd03b, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems:
+    - item: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
+      amount: 1
+    text: You press the gem to the monument, and it begins to hum...
+    acceptLabel: Okay
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 1
+    taskQuest: {fileID: 11400000, guid: 5ab3eececf86148c7b6f5c4395afd03b, type: 2}
+    completeTasks: 00000000
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 96876826}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 1889774852}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    nextEntry: -1
+--- !u!136 &568172832
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568172827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 4.0554056
+  m_Height: 12.576265
+  m_Direction: 1
+  m_Center: {x: -0.0025264102, y: 0.20055771, z: -3.520849}
 --- !u!1 &568785208
 GameObject:
   m_ObjectHideFlags: 0
@@ -17708,9 +18029,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shop: {fileID: 11400000, guid: 0127b56674a3c40788fc72b1c266a7d3, type: 2}
   inventory: {fileID: 1452135253}
-  prompt: {fileID: 1137102999}
-  requiredQuest: {fileID: 0}
-  interactKey: 101
 --- !u!114 &775547952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24202,11 +24520,6 @@ Transform:
   - {fileID: 282060765}
   m_Father: {fileID: 1329481355}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1137102999 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
-  m_PrefabInstance: {fileID: 2040151381}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1137103000 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
@@ -29996,16 +30309,13 @@ PrefabInstance:
       addedObject: {fileID: 1357343883}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1357343882}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1357343886}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1357343889}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1357343888}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1357343891}
   m_SourcePrefab: {fileID: 100100000, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
 --- !u!4 &1357343854 stripped
 Transform:
@@ -30147,38 +30457,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
   m_PrefabInstance: {fileID: 1357343853}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1357343882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357343881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 374883a9e7adc4d3eb29694b8a66e5ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 631960124}
-  offerText: Thank you for the delivery, sir, but I was hoping you could help me.
-    My daughter has been taken by a creature of the night, and you look like a warrior.
-    Could you please save her?
-  quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
-  requiredQuest: {fileID: 0}
-  tracker: {fileID: 1313025767}
-  journal: {fileID: 1313025765}
-  inventory: {fileID: 1452135253}
-  reward: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
-  returnTaskIndex: 3
-  waitingText: Please, sir, where is my daughter?
-  readyText: I am eternally in your debt. I have little to give, but allow me to
-    gift you this family heirloom. I don't know what it does, but perhaps you can
-    find out.
-  followUpQuest: {fileID: 0}
-  followUpItem: {fileID: 0}
-  followUpAmount: 1
-  followUpText: One more thing. The farmer's been waiting on iron for his tools.
-    Take it to him for me.
 --- !u!114 &1357343883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30346,26 +30624,6 @@ MonoBehaviour:
   preview: 0
   time: 0
   duplicateMaterial: 0
---- !u!114 &1357343886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357343881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10f8f2bf696534325b09c964296a8025, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 631960124}
-  inventory: {fileID: 1452135253}
-  quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
-  taskIndex: 0
-  item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
-  amount: 20
-  deliverText: Is that the iron? Thank you, for your hard work you can keep some.
-  idleText: Fine weather for the crops.
 --- !u!136 &1357343888
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -30412,6 +30670,199 @@ CapsuleCollider:
   m_Height: 4.145463
   m_Direction: 1
   m_Center: {x: -0.000000021805135, y: 0.6667223, z: 1.815828}
+--- !u!114 &1357343891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357343881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cba826a8bfb452b85a4458bca2cee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: {fileID: 631960124}
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
+  entries:
+  - label: Idle
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: Hello, traveller! Fine weather for the crops.
+    acceptLabel: Indeed
+    declineLabel: Eh
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Delivery
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems:
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      amount: 25
+    text: Is that the iron? Perfect, hand it over.
+    acceptLabel: Hand Over
+    declineLabel: Not Yet
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 1
+    taskQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+    completeTasks: 00000000
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: 3
+  - label: Incorrect Delivery
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems: []
+    text: Does the blacksmith think he can cheat me?! My delivery was supposed to
+      be bigger!
+    acceptLabel: I'll ask
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Ask for Help
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: One more thing. You look like a warrior, and my daughter was recently taken
+      by a creature of the night. Can you help me?
+    acceptLabel: Of Course
+    declineLabel: No
+    acceptQuest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: No Daughter
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 3
+      taskIndex: 2
+    requiredItems: []
+    text: You haven't found her yet? Oh dear...
+    acceptLabel: Keep looking
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Daughter
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 2
+      taskIndex: 2
+    requiredItems: []
+    text: I am eternally grateful. I am not a wealthy man, but take this family heirloom
+      as a token of my appreciation. Stories say it has great power...
+    acceptLabel: You're welcome
+    declineLabel: 
+    acceptQuest: {fileID: 11400000, guid: 5ab3eececf86148c7b6f5c4395afd03b, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 00000000010000000200000003000000
+    giveItems:
+    - item: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
+      amount: 1
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Shop
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 4
+      taskIndex: 0
+    requiredItems: []
+    text: 
+    acceptLabel: 
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 713060713}
+          m_TargetAssemblyTypeName: TradeMenu, Assembly-CSharp
+          m_MethodName: Open
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: NPCTrader, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    nextEntry: -1
 --- !u!1 &1361099487
 GameObject:
   m_ObjectHideFlags: 0
@@ -37839,13 +38290,12 @@ Transform:
   m_Children:
   - {fileID: 811056860}
   - {fileID: 1051139610}
-  - {fileID: 556553098}
   - {fileID: 1345343288}
   - {fileID: 191930832}
   - {fileID: 1669307753}
   - {fileID: 1785947076}
   - {fileID: 473490531}
-  - {fileID: 354402064}
+  - {fileID: 556553098}
   - {fileID: 653655556}
   - {fileID: 2024919440}
   - {fileID: 811024186}
@@ -40677,8 +41127,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8215964342399024640, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1889774853}
+    - targetCorrespondingSourceObject: {fileID: 8215964342399024640, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 354402064}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8741250097482327226, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 568172831}
+    - targetCorrespondingSourceObject: {fileID: 8741250097482327226, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 568172832}
   m_SourcePrefab: {fileID: 100100000, guid: 8057af293d194834eb47ec47ab7830ca, type: 3}
 --- !u!1 &1811901312 stripped
 GameObject:
@@ -42296,6 +42758,112 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
   m_PrefabInstance: {fileID: 1882989269}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1889774852
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1889774853}
+  - component: {fileID: 1889774856}
+  - component: {fileID: 1889774855}
+  - component: {fileID: 1889774854}
+  m_Layer: 0
+  m_Name: Quad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1889774853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889774852}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.71, z: 0}
+  m_LocalScale: {x: 4.911014, y: 9.778647, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 556553098}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1889774854
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889774852}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1889774855
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889774852}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: bbe92e558649e45459a5a66562a8f9cd, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1889774856
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889774852}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &1891817524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45689,35 +46257,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
   m_PrefabInstance: {fileID: 151350980}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2075389293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 151350981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 374883a9e7adc4d3eb29694b8a66e5ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 1955713455}
-  offerText: I'll forge you the best sword in the land, but you have to gather some
-    materials first. Interested?
-  quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
-  requiredQuest: {fileID: 0}
-  tracker: {fileID: 1313025767}
-  journal: {fileID: 1313025765}
-  inventory: {fileID: 1452135253}
-  reward: {fileID: 11400000, guid: 58a5350011127374587b1082d2c31e48, type: 2}
-  returnTaskIndex: 2
-  waitingText: Still waiting on those materials.
-  readyText: Excellent, here's your sword!
-  followUpQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
-  followUpItem: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
-  followUpAmount: 25
-  followUpText: One more thing. The farmer's been waiting on iron for his tools.
-    Take it to him for me.
 --- !u!136 &2075389294
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -45789,9 +46328,140 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shop: {fileID: 11400000, guid: 47fcb61c904ed46049f1a442d06cd6f9, type: 2}
   inventory: {fileID: 1452135253}
+--- !u!114 &2075389300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151350981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cba826a8bfb452b85a4458bca2cee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   prompt: {fileID: 1955713455}
-  requiredQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
-  interactKey: 101
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
+  entries:
+  - label: Offer
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: I'll forge you the best sword in the land, but you have to gather some
+      materials first. Interested?
+    acceptLabel: Accept
+    declineLabel: No Thanks
+    acceptQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Turn In
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      amount: 10
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      amount: 5
+    text: That's everything. Give me a moment at the forge... Here, your sword.
+    acceptLabel: Finish
+    declineLabel: Not yet
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 1
+    taskQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+    completeTasks: 000000000100000002000000
+    giveItems:
+    - item: {fileID: 11400000, guid: 58a5350011127374587b1082d2c31e48, type: 2}
+      amount: 1
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: 3
+  - label: Waiting
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems: []
+    text: Still waiting on those materials...
+    acceptLabel: Okay
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Follow-Up
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: One more thing. The farmer's been waiting on iron for his tools. Take it
+      to him for me.
+    acceptLabel: Okay
+    declineLabel: 
+    acceptQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems:
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      amount: 25
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Shop
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    requiredItems: []
+    text: 
+    acceptLabel: 
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 1
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
 --- !u!1 &2077888211
 GameObject:
   m_ObjectHideFlags: 0
@@ -47103,7 +47773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
       propertyPath: m_Name
-      value: Canvas
+      value: Prompt
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
