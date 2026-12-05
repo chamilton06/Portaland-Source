@@ -168,19 +168,38 @@ public class PlayerArmour : MonoBehaviour
         if (oldSet != null) Destroy(oldSet);
     }
 
-    // Scales the armour model so it's the same size as your character, using the distance from
-    // the hips to the head, since the downloaded models all come in at different sizes.
+    // Scales the armour model so it's the same height as your character, since the downloaded
+    // models all come in at different sizes. Wearing armour shouldn't make you taller or shorter.
     private static void MatchSize(Animator model, Animator reference)
     {
-        float size = TorsoLength(model), target = TorsoLength(reference);
+        float size = BodyHeight(model), target = BodyHeight(reference);
         if (size > 0.01f && target > 0.01f) model.transform.localScale *= target / size;
     }
 
-    private static float TorsoLength(Animator animator)
+    // Foot to head, adding up the length of each bone on the way: the leg, then up the spine.
+    // Bone lengths stay the same whatever pose the character is in, so it doesn't matter that
+    // the armour is still in its T pose and your character is mid-animation. Measuring the whole
+    // body (not just hips to head) means armour with longer legs or a shorter body comes out the
+    // same height as you.
+    private static readonly HumanBodyBones[] HeightBones =
     {
-        Transform hips = animator.GetBoneTransform(HumanBodyBones.Hips);
-        Transform head = animator.GetBoneTransform(HumanBodyBones.Head);
-        return hips != null && head != null ? Vector3.Distance(hips.position, head.position) : 0f;
+        HumanBodyBones.LeftFoot, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftUpperLeg,
+        HumanBodyBones.Hips, HumanBodyBones.Spine, HumanBodyBones.Chest, HumanBodyBones.UpperChest,
+        HumanBodyBones.Neck, HumanBodyBones.Head
+    };
+
+    private static float BodyHeight(Animator animator)
+    {
+        float height = 0f;
+        Transform previous = null;
+        foreach (HumanBodyBones bone in HeightBones)
+        {
+            Transform current = animator.GetBoneTransform(bone);
+            if (current == null) continue;   // some rigs have no upper chest or neck, so skip them
+            if (previous != null) height += Vector3.Distance(previous.position, current.position);
+            previous = current;
+        }
+        return height;
     }
 
     // Puts the helmet on the head of whichever model is showing.
