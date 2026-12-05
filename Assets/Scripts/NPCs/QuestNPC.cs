@@ -104,6 +104,7 @@ public class QuestNPC : MonoBehaviour
             if (i.item != null) inventory.AddItem(i.item, i.amount);
 
         if (e.openShop && TryGetComponent(out NPCTrader trader)) trader.OpenMenu();
+        e.onAccept?.Invoke();
         pendingNext = e.nextEntry;
     }
 
