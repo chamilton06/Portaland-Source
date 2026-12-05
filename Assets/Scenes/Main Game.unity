@@ -3365,9 +3365,6 @@ PrefabInstance:
       addedObject: {fileID: 2075389294}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2075389293}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2075389297}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
@@ -3375,6 +3372,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2075389299}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2075389300}
   m_SourcePrefab: {fileID: 100100000, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
 --- !u!1 &151350981 stripped
 GameObject:
@@ -17708,9 +17708,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shop: {fileID: 11400000, guid: 0127b56674a3c40788fc72b1c266a7d3, type: 2}
   inventory: {fileID: 1452135253}
-  prompt: {fileID: 1137102999}
-  requiredQuest: {fileID: 0}
-  interactKey: 101
 --- !u!114 &775547952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24202,11 +24199,6 @@ Transform:
   - {fileID: 282060765}
   m_Father: {fileID: 1329481355}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1137102999 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
-  m_PrefabInstance: {fileID: 2040151381}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1137103000 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3784514382197800114, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
@@ -29996,16 +29988,13 @@ PrefabInstance:
       addedObject: {fileID: 1357343883}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1357343882}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1357343886}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1357343889}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1357343888}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1357343891}
   m_SourcePrefab: {fileID: 100100000, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
 --- !u!4 &1357343854 stripped
 Transform:
@@ -30147,38 +30136,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
   m_PrefabInstance: {fileID: 1357343853}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1357343882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357343881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 374883a9e7adc4d3eb29694b8a66e5ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 631960124}
-  offerText: Thank you for the delivery, sir, but I was hoping you could help me.
-    My daughter has been taken by a creature of the night, and you look like a warrior.
-    Could you please save her?
-  quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
-  requiredQuest: {fileID: 0}
-  tracker: {fileID: 1313025767}
-  journal: {fileID: 1313025765}
-  inventory: {fileID: 1452135253}
-  reward: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
-  returnTaskIndex: 3
-  waitingText: Please, sir, where is my daughter?
-  readyText: I am eternally in your debt. I have little to give, but allow me to
-    gift you this family heirloom. I don't know what it does, but perhaps you can
-    find out.
-  followUpQuest: {fileID: 0}
-  followUpItem: {fileID: 0}
-  followUpAmount: 1
-  followUpText: One more thing. The farmer's been waiting on iron for his tools.
-    Take it to him for me.
 --- !u!114 &1357343883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30346,26 +30303,6 @@ MonoBehaviour:
   preview: 0
   time: 0
   duplicateMaterial: 0
---- !u!114 &1357343886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357343881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10f8f2bf696534325b09c964296a8025, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 631960124}
-  inventory: {fileID: 1452135253}
-  quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
-  taskIndex: 0
-  item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
-  amount: 20
-  deliverText: Is that the iron? Thank you, for your hard work you can keep some.
-  idleText: Fine weather for the crops.
 --- !u!136 &1357343888
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -30412,6 +30349,199 @@ CapsuleCollider:
   m_Height: 4.145463
   m_Direction: 1
   m_Center: {x: -0.000000021805135, y: 0.6667223, z: 1.815828}
+--- !u!114 &1357343891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357343881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cba826a8bfb452b85a4458bca2cee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prompt: {fileID: 631960124}
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
+  entries:
+  - label: Idle
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: Hello, traveller! Fine weather for the crops.
+    acceptLabel: Indeed
+    declineLabel: Eh
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Delivery
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems:
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      amount: 25
+    text: Is that the iron? Perfect, hand it over.
+    acceptLabel: Hand Over
+    declineLabel: Not Yet
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 1
+    taskQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+    completeTasks: 00000000
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: 3
+  - label: Incorrect Delivery
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems: []
+    text: Does the blacksmith think he can cheat me?! My delivery was supposed to
+      be bigger!
+    acceptLabel: I'll ask
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Ask for Help
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: One more thing. You look like a warrior, and my daughter was recently taken
+      by a creature of the night. Can you help me?
+    acceptLabel: Of Course
+    declineLabel: No
+    acceptQuest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: No Daughter
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 3
+      taskIndex: 2
+    requiredItems: []
+    text: You haven't found her yet? Oh dear...
+    acceptLabel: Keep looking
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Daughter
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 2
+      taskIndex: 2
+    requiredItems: []
+    text: I am eternally grateful. I am not a wealthy man, but take this family heirloom
+      as a token of my appreciation. Stories say it has great power...
+    acceptLabel: You're welcome
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 00000000010000000200000003000000
+    giveItems:
+    - item: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
+      amount: 1
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Shop
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 4
+      taskIndex: 0
+    requiredItems: []
+    text: 
+    acceptLabel: 
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 713060713}
+          m_TargetAssemblyTypeName: TradeMenu, Assembly-CSharp
+          m_MethodName: Open
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: NPCTrader, Assembly-CSharp
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    nextEntry: -1
 --- !u!1 &1361099487
 GameObject:
   m_ObjectHideFlags: 0
@@ -45689,35 +45819,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 45f944a4396b0a54398eb1abe6743296, type: 3}
   m_PrefabInstance: {fileID: 151350980}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2075389293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 151350981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 374883a9e7adc4d3eb29694b8a66e5ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 1955713455}
-  offerText: I'll forge you the best sword in the land, but you have to gather some
-    materials first. Interested?
-  quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
-  requiredQuest: {fileID: 0}
-  tracker: {fileID: 1313025767}
-  journal: {fileID: 1313025765}
-  inventory: {fileID: 1452135253}
-  reward: {fileID: 11400000, guid: 58a5350011127374587b1082d2c31e48, type: 2}
-  returnTaskIndex: 2
-  waitingText: Still waiting on those materials.
-  readyText: Excellent, here's your sword!
-  followUpQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
-  followUpItem: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
-  followUpAmount: 25
-  followUpText: One more thing. The farmer's been waiting on iron for his tools.
-    Take it to him for me.
 --- !u!136 &2075389294
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -45789,9 +45890,140 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shop: {fileID: 11400000, guid: 47fcb61c904ed46049f1a442d06cd6f9, type: 2}
   inventory: {fileID: 1452135253}
+--- !u!114 &2075389300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151350981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cba826a8bfb452b85a4458bca2cee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   prompt: {fileID: 1955713455}
-  requiredQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
-  interactKey: 101
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
+  entries:
+  - label: Offer
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: I'll forge you the best sword in the land, but you have to gather some
+      materials first. Interested?
+    acceptLabel: Accept
+    declineLabel: No Thanks
+    acceptQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Turn In
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      amount: 10
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      amount: 5
+    text: That's everything. Give me a moment at the forge... Here, your sword.
+    acceptLabel: Finish
+    declineLabel: Not yet
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 1
+    taskQuest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+    completeTasks: 000000000100000002000000
+    giveItems:
+    - item: {fileID: 11400000, guid: 58a5350011127374587b1082d2c31e48, type: 2}
+      amount: 1
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: 3
+  - label: Waiting
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 0
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 5
+      taskIndex: 0
+    requiredItems: []
+    text: Still waiting on those materials...
+    acceptLabel: Okay
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Follow-Up
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 1
+      taskIndex: 0
+    requiredItems: []
+    text: One more thing. The farmer's been waiting on iron for his tools. Take it
+      to him for me.
+    acceptLabel: Okay
+    declineLabel: 
+    acceptQuest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems:
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      amount: 25
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Shop
+    conditions:
+    - quest: {fileID: 11400000, guid: efd162fd034454537963bb1898e92108, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 0
+      taskIndex: 0
+    requiredItems: []
+    text: 
+    acceptLabel: 
+    declineLabel: 
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
+    openShop: 1
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
 --- !u!1 &2077888211
 GameObject:
   m_ObjectHideFlags: 0
@@ -47103,7 +47335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7435590919788999635, guid: 124096535f82c46c78f5333ec63e386d, type: 3}
       propertyPath: m_Name
-      value: Canvas
+      value: Prompt
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -30,7 +30,8 @@ public class QuestNPC : MonoBehaviour
         public Quest taskQuest;
         public int[] completeTasks;                 // task indices on Task Quest
         public ItemAmount[] giveItems;
-        public UnityEvent onAccept;                 // e.g. open trade menu
+        public bool openShop;                       // opens this NPC's NPCTrader menu
+        public UnityEvent onAccept;                 
         public int nextEntry = -1;                  // played right after this closes, conditions ignored
     }
 
@@ -102,7 +103,7 @@ public class QuestNPC : MonoBehaviour
         foreach (ItemAmount i in e.giveItems)
             if (i.item != null) inventory.AddItem(i.item, i.amount);
 
-        e.onAccept?.Invoke();
+        if (e.openShop && TryGetComponent(out NPCTrader trader)) trader.OpenMenu();
         pendingNext = e.nextEntry;
     }
 
