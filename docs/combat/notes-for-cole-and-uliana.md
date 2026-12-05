@@ -30,6 +30,13 @@ The Player in Main Game also has a new component, Player Character Look, which s
 default Ranger for the character the player made in the creator. If you ever rebuild the
 Player, keep that on it.
 
+For the blacksmith, the armour is ready to sell. The items are in `Assets/Posessions/Armour/Sets`
+and `Assets/Posessions/Armour/Helmets`, and you just drag one into a trade offer's reward list
+on your Shop asset like any other item. There's no prefab to set up, the item already knows
+which model to show. The Player in Main Game now has a Player Armour component too, and its
+Give On Start list puts all the armour in the inventory for testing. Once your shop sells it,
+empty that list. There's more in [armour.md](armour.md).
+
 ## Uliana
 
 The Blood Vial is in `Assets/Posessions/Items/Crafting/BloodVial.asset` with your other
@@ -52,6 +59,12 @@ screen, so if you want yours used there instead, let me know and we can sort it 
 
 I also used the Cinzel font (in `Assets/UI Assets/Fonts`) for the boss name, VANQUISHED and
 YOU DIED. I didn't change the font files.
+
+Armour only uses the inventory's public functions, so your inventory scripts are the same. The
+WORN tag on worn armour is added on top of the slot by my script. One thing I noticed in your
+item info panel is that a long item name wraps onto a second line and goes under the Journal
+button. I didn't touch it, I just kept the armour names short, but you might want to fix it for
+other items.
 
 ## Both of you
 
