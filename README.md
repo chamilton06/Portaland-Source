@@ -183,7 +183,7 @@ Pressing New Game takes you to the character creator. You can choose your name, 
 **Asset:** KayKit Character Animations by Kay Lousberg (https://kaylousberg.itch.io/kaykit-character-animations)
 * **Used For:** Strafing and walking backwards animations. CC0.
 
-More detail is in the [character and animation credits](Assets/ThirdParty/Quaternius/README.md) and the [source links](docs/character-animation/asset-selection.md).
+More detail is in the [character and animation credits](Assets/Third%20Party%20Imports/Quaternius/README.md) and the [source links](docs/character-animation/asset-selection.md).
 
 ### Our Contribution
 
@@ -233,7 +233,7 @@ Third-person melee combat with swords and axes. You can do light attacks and com
 **Asset:** Boss Battle Music by Juhani Junkala (https://opengameart.org/content/boss-battle-music)
 * **Used For:** The vampire boss music. CC0.
 
-The full credits, licences and what we changed are in the [weapon credits](Assets/ThirdParty/Quaternius/MedievalWeapons/README.md), [vampire credits](Assets/ThirdParty/Sketchfab/Vampire/README.md), [CGTrader credits](Assets/ThirdParty/CGTrader/README.md), [Stuffin3D credits](Assets/ThirdParty/Stuffin3D/README.md) and [audio credits](Assets/ThirdParty/Audio/README.md).
+The full credits, licences and what we changed are in the [weapon credits](Assets/Third%20Party%20Imports/Quaternius/MedievalWeapons/README.md), [vampire credits](Assets/Third%20Party%20Imports/Sketchfab/Vampire/README.md), [CGTrader credits](Assets/Third%20Party%20Imports/CGTrader/README.md), [Stuffin3D credits](Assets/Third%20Party%20Imports/Stuffin3D/README.md) and [audio credits](Assets/Third%20Party%20Imports/Audio/README.md).
 
 ### Our Contribution
 
@@ -349,6 +349,6 @@ Each of these has its own section above.
 
 I used Claude Code in VS Code with Claude Opus 5.5 on medium for help with the mesh preparation and loading the selected character into gameplay. I struggled with those parts and copied the generated snippets into the project.
 
-In `Assets/Editor/PrepareRangerCharacters.cs`, I used it to help keep just the head from the base mesh and get the clothes working on the same skeleton, including the bone mapping and bind poses. In `Assets/Scripts/Character/PlayerCharacterLook.cs`, it helped with loading the new model first, pointing the animation scripts at it and waiting for the inventory before giving items. I copied those marked snippets from its answers and added them to the project.
+In `Assets/Editor/PrepareRangerCharacters.cs`, I used it to help keep just the head from the base mesh and get the clothes working on the same skeleton, including the bone mapping and bind poses. In `Assets/Scripts/Player/Character Selector/PlayerCharacterLook.cs`, it helped with loading the new model first, pointing the animation scripts at it and waiting for the inventory before giving items. I copied those marked snippets from its answers and added them to the project.
 
 I've put the prompts and explanations next to the snippets and checked the wording against my Claude Code messages. I'm responsible for these parts in the group and for understanding how they work.

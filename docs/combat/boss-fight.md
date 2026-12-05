@@ -47,5 +47,5 @@ centre Y at 1.6 so it sits on the floor). Then add it to the Barriers list on Bo
 ## Credits
 
 The vampire model is "Vampire Rigged 3D" by Zain.2407 on Sketchfab. It's CC BY 4.0 so he needs
-to be in the game credits. More details are in `Assets/ThirdParty/Sketchfab/Vampire/README.md`.
-The sounds and music are CC0, see `Assets/ThirdParty/Audio/README.md`.
+to be in the game credits. More details are in `Assets/Third Party Imports/Sketchfab/Vampire/README.md`.
+The sounds and music are CC0, see `Assets/Third Party Imports/Audio/README.md`.

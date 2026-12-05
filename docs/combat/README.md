@@ -61,7 +61,7 @@ seconds, which also resets the enemies.
 
 There are sounds for swings, hits, blocks, parries, rolls, the vampire, the boss music and the
 victory and death screens. They're all CC0 so we're allowed to use them, and the credits are in
-`Assets/ThirdParty/Audio/README.md`.
+`Assets/Third Party Imports/Audio/README.md`.
 
 Most of them are set in `Assets/Audio/CombatSounds.asset`. If you want to change one, drag a
 different clip into the list. A scene only has these sounds if the Player has the Combat Audio

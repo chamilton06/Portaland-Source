@@ -48,7 +48,7 @@ layer so attacks, blocking and getting hit still take over the arm. The settings
 
 ## Files
 
-The armour items are in `Assets/Posessions/Armour`. Sets has the full sets, Helmets has the
+The armour items are in `Assets/Data/Items/Armour`. Sets has the full sets, Helmets has the
 helmets, Models has our prefab of each armour's model and Icons has the inventory pictures.
 There's a README in there that explains how to make a new piece and how to add armour to a
 shop.
@@ -62,8 +62,8 @@ Uliana's inventory scripts were changed.
 
 The models aren't ours. The Solus, Crusader and Juggernaut models and the fantasy weapons are
 from CGTrader under their Royalty Free licence. The helmets are from Stuffin3D and are CC0. The
-creators and links are in `Assets/ThirdParty/CGTrader/README.md` and
-`Assets/ThirdParty/Stuffin3D/README.md`, and they all need to go in the game's credits.
+creators and links are in `Assets/Third Party Imports/CGTrader/README.md` and
+`Assets/Third Party Imports/Stuffin3D/README.md`, and they all need to go in the game's credits.
 
 ## Still to do
 

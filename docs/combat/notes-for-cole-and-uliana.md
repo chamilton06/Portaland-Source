@@ -30,8 +30,8 @@ The Player in Main Game also has a new component, Player Character Look, which s
 default Ranger for the character the player made in the creator. If you ever rebuild the
 Player, keep that on it.
 
-For the blacksmith, the armour is ready to sell. The items are in `Assets/Posessions/Armour/Sets`
-and `Assets/Posessions/Armour/Helmets`, and you just drag one into a trade offer's reward list
+For the blacksmith, the armour is ready to sell. The items are in `Assets/Data/Items/Armour/Sets`
+and `Assets/Data/Items/Armour/Helmets`, and you just drag one into a trade offer's reward list
 on your Shop asset like any other item. There's no prefab to set up, the item already knows
 which model to show. The Player in Main Game now has a Player Armour component too, and its
 Give On Start list puts all the armour in the inventory for testing. Once your shop sells it,
@@ -39,7 +39,7 @@ empty that list. There's more in [armour.md](armour.md).
 
 ## Uliana
 
-The Blood Vial is in `Assets/Posessions/Items/Crafting/BloodVial.asset` with your other
+The Blood Vial is in `Assets/Data/Items/BloodVial.asset` with your other
 crafting items (Cole moved them all there), and its icon is `BloodVial.png` in the same folder. You get one from beating the vampire
 and it goes straight into the inventory. It's just a normal item so you can use it in recipes,
 and you can change the name, description or icon if you want.
@@ -57,7 +57,7 @@ There's more about it in `docs/character-animation/character-creator.md`.
 I didn't change your `DeathScreen`. Main Game uses my `PlayerDeathHandler` for the YOU DIED
 screen, so if you want yours used there instead, let me know and we can sort it out.
 
-I also used the Cinzel font (in `Assets/UI Assets/Fonts`) for the boss name, VANQUISHED and
+I also used the Cinzel font (in `Assets/Third Party Imports/UI Assets/Fonts`) for the boss name, VANQUISHED and
 YOU DIED. I didn't change the font files.
 
 Armour only uses the inventory's public functions, so your inventory scripts are the same. The
