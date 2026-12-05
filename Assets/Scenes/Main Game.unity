@@ -30168,7 +30168,7 @@ MonoBehaviour:
   tracker: {fileID: 1313025767}
   journal: {fileID: 1313025765}
   inventory: {fileID: 1452135253}
-  reward: {fileID: 0}
+  reward: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
   returnTaskIndex: 3
   waitingText: Please, sir, where is my daughter?
   readyText: I am eternally in your debt. I have little to give, but allow me to
