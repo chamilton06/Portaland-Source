@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028292, g: 0.22571306, b: 0.30692118, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -43302,6 +43302,7 @@ GameObject:
   - component: {fileID: 1913253715}
   - component: {fileID: 1913253719}
   - component: {fileID: 1913253720}
+  - component: {fileID: 1913253721}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -43730,6 +43731,11 @@ MonoBehaviour:
   guardRaiseTime: 0.12
   parryAnimationTime: 0.5
   hitAnimationTime: 0.3
+  holdSwordSteady: 1
+  swordArmPose: 0
+  swordArmWeight: 1
+  swordArmWeightRolling: 0.3
+  swordArmBlendTime: 0.2
 --- !u!114 &1913253718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43786,6 +43792,26 @@ MonoBehaviour:
   duskroot: {fileID: 11400000, guid: 3e1789c9451872c45a73332d3338cd21, type: 2}
   moonpetal: {fileID: 11400000, guid: dfe32c07396ee0348bb912913ce4bb9c, type: 2}
   wardleaf: {fileID: 11400000, guid: 6d3f966569f8ba942875ba2ef119eadb, type: 2}
+--- !u!114 &1913253721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913253701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6e14d0b82047c5b75ae9973de3661f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  wearKey: 55
+  maxDamageReduction: 60
+  giveOnStart:
+  - {fileID: 11400000, guid: 7b41714f748a4e149cf09d56322fc28b, type: 2}
+  - {fileID: 11400000, guid: cb01978881dc48559ee36b65ffa8d53c, type: 2}
+  - {fileID: 11400000, guid: fb504101f0f942708ae868253407807a, type: 2}
+  - {fileID: 11400000, guid: 92b356a3a75d4a779a7524df18b7cd7d, type: 2}
+  - {fileID: 11400000, guid: e1ecb13216eb44cf98a4d9432cdb0f2e, type: 2}
 --- !u!1 &1916000725
 GameObject:
   m_ObjectHideFlags: 0
