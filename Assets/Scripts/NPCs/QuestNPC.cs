@@ -11,13 +11,6 @@ using UnityEngine.Events;
 public class QuestNPC : MonoBehaviour
 {
     [System.Serializable]
-    public class ItemAmount
-    {
-        public Item item;
-        [Min(1)] public int amount = 1;
-    }
-
-    [System.Serializable]
     public class Entry
     {
         public string label;                        // Inspector name only, e.g. "Offer", "Turn in"
@@ -52,7 +45,9 @@ public class QuestNPC : MonoBehaviour
 
     void Update()
     {
-        if (!playerInRange || OfferPopup.Instance.IsOpen) return;
+        bool busy = OfferPopup.Instance.IsOpen || (TradeMenu.Instance != null && TradeMenu.Instance.IsOpen);
+        if (playerInRange) prompt.SetActive(!busy);
+        if (!playerInRange || busy) return;
         if (!Input.GetKeyDown(KeyCode.E)) return;
 
         Entry entry = FindEntry();
