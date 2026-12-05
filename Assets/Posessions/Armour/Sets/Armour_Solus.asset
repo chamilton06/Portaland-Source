@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9214331310954f05a1ac30f7e6d7bae6, type: 3}
   m_Name: Armour_Solus
   m_EditorClassIdentifier: 
-  itemName: Solus Knight Armour
+  itemName: Solus Armour
   icon: {fileID: 21300000, guid: e299f1ebac11c43fe8e52ffdc973ce82, type: 3}
   maxStackSize: 1
   inventorySize: {x: 2, y: 3}
@@ -24,7 +24,7 @@ MonoBehaviour:
   handItemPrefab: {fileID: 0}
   slot: 0
   damageReduction: 30
-  armourModel: {fileID: 919132149155446097, guid: 0882dc56f64843e1985fc5cc48e80035, type: 3}
+  armourModel: {fileID: 5792066985863578505, guid: 6f2fd9a97d4ca4abe90ac9a92703805c, type: 3}
   hiddenParts: []
   hidesHair: 1
   helmetOffset: {x: 0, y: 0.1, z: 0}

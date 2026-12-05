@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9214331310954f05a1ac30f7e6d7bae6, type: 3}
   m_Name: Armour_Crusader
   m_EditorClassIdentifier: 
-  itemName: Crusader Armour
+  itemName: Crusader Mail
   icon: {fileID: 21300000, guid: 86a2067ac20e541ad97679713de3ba46, type: 3}
   maxStackSize: 1
   inventorySize: {x: 2, y: 3}
@@ -24,7 +24,7 @@ MonoBehaviour:
   handItemPrefab: {fileID: 0}
   slot: 0
   damageReduction: 20
-  armourModel: {fileID: 1949430161825482, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+  armourModel: {fileID: 4558223408477629362, guid: cf4440835f0bd40eba5c10ef33e15555, type: 3}
   hiddenParts:
   - stick_of_a_club
   hidesHair: 1
