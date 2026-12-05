@@ -55,6 +55,12 @@ public static class PrepareCombatAnimations
     private const float ParrySpeed = 1.5f;
     private const float TestBlockStaminaCost = 15f;
 
+    // The right arm holds the sword like this while you walk and run, so the walk and sprint arm
+    // swings don't put the blade through the body or head.
+    private const string SwordArmClipName = "Sword_Idle";
+    private const string SwordArmLayerName = "Sword Arm";
+    private const string SwordArmMaskPath = "Assets/Animations/Player/RightArm.mask";
+
     // Flinch when a hit lands (upper body), and a full-body death on its own layer.
     private const string HitClipName = "Hit_Chest";
     private const string DeathClipName = "Death01";
@@ -170,6 +176,7 @@ public static class PrepareCombatAnimations
         clips.attack = FindClip(AttackClipName);
         AvatarMask mask = GetOrCreateUpperBodyMask();
         AddCombatLayer(clips.attack, mask);
+        AddSwordArmLayer(FindClip(SwordArmClipName, FirstLibraryPath));
         clips.light = LightAttacks.Select(hit => FindClip(hit.clip)).ToArray();
         clips.heavy = FindClip(HeavyAttack.clip);
         clips.jump = FindClip(JumpAttack.clip, FirstLibraryPath);
@@ -280,6 +287,47 @@ public static class PrepareCombatAnimations
         layers[index].defaultWeight = 1f;
         layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
         controller.layers = layers;
+        EditorUtility.SetDirty(controller);
+    }
+
+    // A right-arm-only layer under Combat that holds one frame of the sword idle, picked by
+    // SwordArmPose. PlayerCombatAnimation fades it in while a weapon is out. Attacks, guards and
+    // hits are on the Combat layer above it, so they still play over the top.
+    public static void AddSwordArmLayer() => AddSwordArmLayer(FindClip(SwordArmClipName, FirstLibraryPath));
+
+    private static void AddSwordArmLayer(AnimationClip hold)
+    {
+        AvatarMask mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(SwordArmMaskPath);
+        if (mask == null)
+        {
+            mask = new AvatarMask();
+            for (AvatarMaskBodyPart part = 0; part < AvatarMaskBodyPart.LastBodyPart; part++)
+                mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.RightArm || part == AvatarMaskBodyPart.RightFingers);
+            AssetDatabase.CreateAsset(mask, SwordArmMaskPath);
+        }
+
+        AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        if (!controller.parameters.Any(p => p.name == "SwordArmPose"))
+            controller.AddParameter("SwordArmPose", AnimatorControllerParameterType.Float);
+        if (controller.layers.Any(layer => layer.name == SwordArmLayerName)) return;
+
+        controller.AddLayer(SwordArmLayerName);
+        var layers = controller.layers.ToList();
+        AnimatorControllerLayer swordArm = layers.Last();
+        layers.RemoveAt(layers.Count - 1);
+        // Just under Combat, so attacks still win.
+        int combat = layers.FindIndex(layer => layer.name == LayerName);
+        layers.Insert(combat < 0 ? layers.Count : combat, swordArm);
+
+        AnimatorState pose = swordArm.stateMachine.AddState("Hold");
+        pose.motion = hold;
+        pose.timeParameterActive = true;
+        pose.timeParameter = "SwordArmPose";
+        swordArm.stateMachine.defaultState = pose;
+        swordArm.avatarMask = mask;
+        swordArm.defaultWeight = 0f;
+        swordArm.blendingMode = AnimatorLayerBlendingMode.Override;
+        controller.layers = layers.ToArray();
         EditorUtility.SetDirty(controller);
     }
 

@@ -34,12 +34,12 @@ We'll bring the character into it as a group.
 | `Assets/Animations/Player` | `RangerDirectional.controller`, which the test scenes use, and the upper-body mask for attacks |
 | `Assets/Scripts/Animation` | Scripts that drive the Animator from the gameplay scripts |
 | `Assets/Editor` | Setup tools, all under **Tools → Portaland** |
-| `Assets/ThirdParty` | The downloaded models and animations, with their licences |
+| `Assets/Third Party Imports` | The downloaded models and animations, with their licences |
 | `Assets/Scenes/Archives/Tests` | The test scenes |
 
 The models and most animations are from Quaternius, and the sideways and backwards walks are
 from KayKit. Both are CC0, so we can use them freely. Details are in
-[`Assets/ThirdParty/Quaternius/README.md`](../../Assets/ThirdParty/Quaternius/README.md).
+[`Assets/Third Party Imports/Quaternius/README.md`](../../Assets/Third%20Party%20Imports/Quaternius/README.md).
 
 ## How it fits together
 

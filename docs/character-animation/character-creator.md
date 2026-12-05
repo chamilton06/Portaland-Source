@@ -39,7 +39,7 @@ The characters are `PlayerCharacterMale` and `PlayerCharacterFemale` in
 and `CharacterAppearance` turns the right ones on and sets the colours. If you drag one into a
 scene you can change its Look in the Inspector and see it update without pressing Play.
 
-The scripts are in `Assets/Scripts/Character`. The class stats and what each class and
+The scripts are in `Assets/Scripts/Player/Character Selector`. The class stats and what each class and
 keepsake gives are in `Origins.cs`. The actual items (sword, axe, potion, apple and the herbs)
 are linked on the Player Character Look component, so moving the item files doesn't break it.
 
@@ -58,7 +58,7 @@ texture because there isn't a light version of the body texture.
 ## Sources and AI assistance
 
 The models, hair and outfit textures come from Quaternius; see the
-[asset credits](../../Assets/ThirdParty/Quaternius/README.md).
+[asset credits](../../Assets/Third%20Party%20Imports/Quaternius/README.md).
 Kartik used Claude Code in VS Code with Claude Opus 5.5 on medium for the marked
 mesh preparation and gameplay-loading snippets. These cover head extraction,
 clothing bone mapping and bind poses in `PrepareRangerCharacters.cs`, and early

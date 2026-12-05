@@ -41,6 +41,18 @@ public static class Origins
     public static StartingItem ClassWeapon(StartingClass origin) =>
         origin == StartingClass.Ranger ? StartingItem.Axe : StartingItem.Sword;
 
+    // How much better armour works for each class. Nobody starts with armour (Cole's idea), so
+    // the class decides how good you are in it instead. The Knight gets the most out of it.
+    public static float ArmourMultiplier(StartingClass origin)
+    {
+        switch (origin)
+        {
+            case StartingClass.Knight: return 1.25f;
+            case StartingClass.Wanderer: return 1.1f;
+            default: return 1f;
+        }
+    }
+
     public static (StartingItem item, int amount)[] KeepsakeItems(Keepsake keepsake)
     {
         switch (keepsake)

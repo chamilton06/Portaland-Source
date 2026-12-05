@@ -1,7 +1,7 @@
 # Choosing the player character
 
 Status: **Quaternius selected as the first free option to try** (2 November 2026).
-The downloaded Unity files have been copied to `Assets/ThirdParty/Quaternius` (2 November
+The downloaded Unity files have been copied to `Assets/Third Party Imports/Quaternius` (2 November
 2026). All three supplied licences were checked and say CC0. Unity Editor import checks,
 exact character assembly and rig validation are still pending.
 Initial research: 1 November 2026.
@@ -103,11 +103,11 @@ another compatible source for gaps once we know the rig works.
 
 - Character and pack/version: **Quaternius Standard packs; Ranger/Peasant male and female outfit FBXs present. Final assembly pending.**
 - Creator and official download URL: **Quaternius; official pack links above**.
-- Download date and licence file location: **downloads located on 2 November 2026; original licences retained under each pack in `Assets/ThirdParty/Quaternius`**.
+- Download date and licence file location: **downloads located on 2 November 2026; original licences retained under each pack in `Assets/Third Party Imports/Quaternius`**.
 - Permission to share the source assets in our group repository: **all three supplied licences checked; CC0 dedication**.
 - Unity Humanoid Avatar result: **Kartikeya reports completing the setup for both Rangers. At the pre-commit check, both saved `.meta` files still show `animationType: 2` (Generic), `avatarSetup: 0` and empty human mappings. Recheck Apply/Configure in Unity before treating Humanoid setup as complete.**
 - Included clips and any missing directions/states: **not inspected**.
-- Final import paths and settings: **source files and Unity-generated `.meta` files are present under `Assets/ThirdParty/Quaternius`; material and rig validation pending**.
+- Final import paths and settings: **source files and Unity-generated `.meta` files are present under `Assets/Third Party Imports/Quaternius`; material and rig validation pending**.
 
 Keep the supplied licence alongside the imported pack. Credit the creator in our project notes
 even if attribution isn't required. Record any changes we make to the original assets.

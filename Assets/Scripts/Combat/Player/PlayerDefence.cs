@@ -26,6 +26,7 @@ public class PlayerDefence : MonoBehaviour
     private PlayerMovement movement;
     private PlayerStats stats;
     private PlayerCombat combat;
+    private PlayerArmour armour;
     private bool guarding;
     private bool focused = true;
     private float guardStartedAt = float.NegativeInfinity;
@@ -50,6 +51,7 @@ public class PlayerDefence : MonoBehaviour
         stats = GetComponent<PlayerStats>();
         movement = GetComponent<PlayerMovement>();
         combat = GetComponent<PlayerCombat>();
+        armour = GetComponent<PlayerArmour>();
     }
 
     private bool CanGuard()
@@ -104,6 +106,10 @@ public class PlayerDefence : MonoBehaviour
         if (stats == null || stats.IsDead() || damage <= 0f) return HitResult.Ignored;
 
         if (movement != null && movement.IsInDodgeWindow) return HitResult.Dodged;
+
+        // Worn armour takes off its damage reduction before anything else. Only enemy hits come
+        // through here, so falling and starving still do full damage.
+        if (armour != null) damage = armour.ReduceDamage(damage);
 
         Vector3 towardAttacker = attackerPosition - transform.position;
         towardAttacker.y = 0f;

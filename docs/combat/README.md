@@ -10,6 +10,7 @@ Other pages in here:
 - [boss-fight.md](boss-fight.md) explains the vampire boss in the church
 - [notes-for-cole-and-uliana.md](notes-for-cole-and-uliana.md) lists what I changed in your parts
 - [adding-enemies.md](adding-enemies.md) covers putting enemies in a level
+- [armour.md](armour.md) explains the armour and helmets
 
 ## Trying it
 
@@ -33,6 +34,7 @@ stamina.
 | Q | Roll |
 | Middle click or C | Lock on (flick the mouse to switch target) |
 | E / R | Test keys that give you the axe / sword |
+| 7 (inventory open, hovering armour) | Put the armour on or take it off |
 
 ## How it works
 
@@ -59,7 +61,7 @@ seconds, which also resets the enemies.
 
 There are sounds for swings, hits, blocks, parries, rolls, the vampire, the boss music and the
 victory and death screens. They're all CC0 so we're allowed to use them, and the credits are in
-`Assets/ThirdParty/Audio/README.md`.
+`Assets/Third Party Imports/Audio/README.md`.
 
 Most of them are set in `Assets/Audio/CombatSounds.asset`. If you want to change one, drag a
 different clip into the list. A scene only has these sounds if the Player has the Combat Audio

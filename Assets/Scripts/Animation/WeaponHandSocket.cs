@@ -31,14 +31,22 @@ public class WeaponHandSocket : MonoBehaviour
     private Transform hand;
     private bool hasFistGrip;
     private FistGrip fist;
+    private Vector3 weaponSize;   // the weapon's real size in the first hand, kept when it changes hands
+    private bool hasWeaponSize;
 
     private void Awake()
     {
         combat = GetComponent<PlayerCombat>();
         if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
+        UseAnimator(characterAnimator);
+    }
 
-        if (characterAnimator != null && characterAnimator.isHuman)
-            hand = characterAnimator.GetBoneTransform(HumanBodyBones.RightHand);
+    // Moves the weapon into this model's right hand. Called again by PlayerArmour when a full
+    // armour set swaps the character model, so the weapon goes into the armour's hand.
+    public void UseAnimator(Animator animator)
+    {
+        characterAnimator = animator;
+        hand = animator != null && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightHand) : null;
 
         if (hand == null || combat.weaponPivot == null)
         {
@@ -54,6 +62,23 @@ public class WeaponHandSocket : MonoBehaviour
         // Combat stops posing the pivot by code once the hand carries it.
         combat.weaponFollowsHand = true;
         combat.weaponPivot.SetParent(hand, false);
+        // Armour models have hand bones at different scales, which would shrink or blow up the
+        // weapon (the sword was huge in the Solus armour). So the weapon keeps the size it had in
+        // the player's own hand.
+        if (!hasWeaponSize)
+        {
+            weaponSize = combat.weaponPivot.lossyScale;
+            hasWeaponSize = true;
+        }
+        else
+        {
+            Vector3 handScale = hand.lossyScale;
+            combat.weaponPivot.localScale = new Vector3(
+                weaponSize.x / Mathf.Max(0.0001f, Mathf.Abs(handScale.x)),
+                weaponSize.y / Mathf.Max(0.0001f, Mathf.Abs(handScale.y)),
+                weaponSize.z / Mathf.Max(0.0001f, Mathf.Abs(handScale.z)));
+        }
+        enabled = true;
         ApplyGrip();
     }
 

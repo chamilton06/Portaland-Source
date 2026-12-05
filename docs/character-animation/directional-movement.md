@@ -30,7 +30,7 @@ The imported `UAL1_Standard.fbx` has `Walk_Loop`, `Jog_Fwd_Loop`, `Sprint_Loop`,
 [full library page](https://quaternius.itch.io/universal-animation-library) advertises more
 directions, but we shouldn't assume those are in the free Standard download.
 
-The new `Assets/ThirdParty/KayKit/CharacterAnimations/Rig_Medium_MovementAdvanced.fbx`
+The new `Assets/Third Party Imports/KayKit/CharacterAnimations/Rig_Medium_MovementAdvanced.fbx`
 contains `Running_Strafe_Left`, `Running_Strafe_Right` and `Walking_Backwards`. The included
 licence says CC0. The running strafe clips may look faster than the forward walk, so compare
 their pacing before calling directional movement complete. The archive's glTF equivalents

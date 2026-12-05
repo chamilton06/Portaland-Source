@@ -12,6 +12,10 @@ Players should feel the disorientation and wonder of a scientist trapped in a st
 
 # Default Controls & Keybinds
 
+| Key | What it does |
+| --- | --- |
+| 7 (inventory open, hovering over armour) | Put the armour on or take it off |
+
 # Features
 
 ## Movement
@@ -159,22 +163,81 @@ Rabbits, squirrels, wolves and bears spawn in areas around the map. Rabbits and 
 
 The models and animation clips come from the packs. Uliana wrote all of the behaviour: `AnimalAI.cs` (wander, flee, chase, bite through `PlayerDefence` so block and parry work), `AnimalDrops.cs` (random loot with drop chances), `AnimalSpawner.cs` (weighted random spawns per area, gradual fill, respawn after kills), `DayNight.cs` (sun, ambient light, moon, `IsNight` for other scripts) and `FireflySwarm.cs`. Uliana also made the animal prefabs: own animators without the packs' demo transitions, fitted colliders, and material fixes so the URP and HDRP assets render in our built-in pipeline.
 
-## Combat
+## Character Creation & Player Characters
 
 ### Overview
-    
-Describe the feature here
+
+Pressing New Game takes you to the character creator. You can choose your name, class, keepsake and appearance (body, skin, eyes, hair and outfit) before starting Main Game. The model updates as you change things, and you can drag it to turn it around. Your class sets your starting health, stamina and items. In the game there are male and female player models with directional movement and combat animations, and weapons sit in the character's hand and move with the animations.
 
 ### Third-Party Content
 
-List any assets below, in the following format:
+**Asset:** Universal Base Characters by Quaternius (https://quaternius.itch.io/universal-base-characters)
+* **Used For:** The male and female player bodies, heads and hairstyles. CC0.
 
-**Asset:** Asset Name by Asset Author (link)
-* **Used For:** Describe what the asset was used for.
+**Asset:** Modular Character Outfits - Fantasy by Quaternius (https://quaternius.itch.io/modular-character-outfits-fantasy)
+* **Used For:** The Ranger and Peasant clothes the player wears. CC0.
+
+**Asset:** Universal Animation Library by Quaternius (https://quaternius.itch.io/universal-animation-library)
+* **Used For:** Player movement animations, the jump attack, the hit flinch, death and the sword idle used to hold the sword steady. CC0.
+
+**Asset:** KayKit Character Animations by Kay Lousberg (https://kaylousberg.itch.io/kaykit-character-animations)
+* **Used For:** Strafing and walking backwards animations. CC0.
+
+More detail is in the [character and animation credits](Assets/Third%20Party%20Imports/Quaternius/README.md) and the [source links](docs/character-animation/asset-selection.md).
 
 ### Our Contribution
 
-Describe what we did, specifically. Use script names, etc.
+Kartik made the character creator (`CharacterCreator.cs`, `CharacterAppearance.cs`), saving the choices and loading the character into the game with the right stats and equipment (`PlayerCharacterLook.cs`), the player prefabs, the preparation tools (`PrepareRangerCharacters.cs`) and the animation setup. Some of this had AI help, see Kartik's AI assistance below. The packs only have one face and two outfits, so the options are limited to those, and the colour options tint the textures so they can't make them lighter. The [character creator notes](docs/character-animation/character-creator.md), [animation notes](docs/character-animation/README.md) and [character preparation notes](docs/character-animation/character-preparation.md) have more detail.
+
+## Combat
+
+### Overview
+
+Third-person melee combat with swords and axes. You can do light attacks and combos, heavy attacks, jump, sprint and crouch attacks, and a weapon art (G) that uses a lot of stamina. You can block (hold right click), parry with a timed tap, and roll (Q). A good parry staggers the enemy so you can riposte, and hitting an enemy from behind does a backstab. Lock-on (middle click or C) keeps the camera on one enemy. Enemies and animals fight back through the same block, parry and roll system, and the vampire in the church is the first boss, with a health bar, music and doors that close during the fight. You can also wear armour to take less damage.
+
+### Third-Party Content
+
+**Asset:** Universal Animation Library 2 by Quaternius (https://quaternius.itch.io/universal-animation-library-2)
+* **Used For:** The sword attacks, weapon art, blocking, parrying, guard break and knockback animations. CC0.
+
+**Asset:** Low Poly Medieval Weapons by Quaternius (https://quaternius.itch.io/lowpoly-medieval-weapons)
+* **Used For:** The sword and other weapons the player holds. CC0.
+
+**Asset:** Vampire Rigged 3D by Zain.2407 (https://sketchfab.com/3d-models/vampire-rigged-3d-1e543399464e4f5180c5d2f3486d3cd4)
+* **Used For:** The vampire boss in the church. CC BY 4.0.
+
+**Asset:** Solus the Knight by manoeldarochadeoliveira (https://www.cgtrader.com/free-3d-models/character/man/solus-the-knight-low-poly-character)
+* **Used For:** The Solus Armour set. CGTrader Royalty Free.
+
+**Asset:** Crusader with a club by dremorn (https://www.cgtrader.com/free-3d-models/character/man/crusader-with-a-club)
+* **Used For:** The Crusader Mail armour set. CGTrader Royalty Free.
+
+**Asset:** Iron Juggernaut by IronSpearStudio (https://www.cgtrader.com/free-3d-models/character/fantasy-character/iron-juggernaut-game-ready-free)
+* **Used For:** The Juggernaut armour set. CGTrader Royalty Free.
+
+**Asset:** Free Low Poly Fantasy RPG Weapons by PurePoly (https://www.cgtrader.com/free-3d-models/military/other/free-low-poly-fantasy-rpg-weapons)
+* **Used For:** Imported for more weapons the blacksmith can sell later, not in the game yet. CGTrader Royalty Free.
+
+**Asset:** Knight Armor & Medieval Weapons by Stuffin3D (https://stuffin3dcom.itch.io/free-knight-armor-medieval-weapons-3d)
+* **Used For:** The Great Helm and Dwarf Warrior Helmet. CC0.
+
+**Asset:** Impact Sounds and RPG Audio by Kenney (https://kenney.nl/assets/impact-sounds, https://kenney.nl/assets/rpg-audio)
+* **Used For:** Hit, block, parry and roll sounds, and parts of the victory and death stings. CC0.
+
+**Asset:** Swishes Sound Pack by artisticdude (https://opengameart.org/content/swishes-sound-pack)
+* **Used For:** Sword swing and claw swipe sounds. CC0.
+
+**Asset:** Monster Sound Pack by Ogrebane (https://opengameart.org/content/monster-sound-pack-volume-1)
+* **Used For:** The vampire's growls and shrieks. CC0.
+
+**Asset:** Boss Battle Music by Juhani Junkala (https://opengameart.org/content/boss-battle-music)
+* **Used For:** The vampire boss music. CC0.
+
+The full credits, licences and what we changed are in the [weapon credits](Assets/Third%20Party%20Imports/Quaternius/MedievalWeapons/README.md), [vampire credits](Assets/Third%20Party%20Imports/Sketchfab/Vampire/README.md), [CGTrader credits](Assets/Third%20Party%20Imports/CGTrader/README.md), [Stuffin3D credits](Assets/Third%20Party%20Imports/Stuffin3D/README.md) and [audio credits](Assets/Third%20Party%20Imports/Audio/README.md).
+
+### Our Contribution
+
+Kartik made most of the combat: health, weapon stats and attacks (`PlayerCombat.cs`, `Health.cs`), blocking, parrying and rolling (`PlayerDefence.cs`), lock-on, the combat animations, the enemies, the vampire boss, the combat sounds and armour (`Armour.cs`, `PlayerArmour.cs`). James connected the weapons to the inventory so the equipped item sets the weapon's stats, and Cole added food drops when enemies die. The [combat guide](docs/combat/README.md), [boss notes](docs/combat/boss-fight.md) and [armour notes](docs/combat/armour.md) explain how they work and how to change them.
 
 ## Storyline & NPCs
 
@@ -272,36 +335,20 @@ The snippets are marked with comments in the scripts. I'm responsible for these 
 
 ## Kartik (kartikeyapro1)
 
-### Character creation
+I worked on combat and the player character. In short:
 
-**Overview:** Pressing New Game takes you to the character creator. You can choose your name, class, keepsake and appearance before starting Main Game. The model updates as you change things, and you can drag it to turn it around. Your class also sets your starting health, stamina and items.
+- **Character creator:** picking your name, class, keepsake and look, saved and loaded into Main Game with the right stats and starting items
+- **Player characters and animation:** the male and female player prefabs, their movement and combat animations, and weapons held in the hand
+- **Combat:** light, heavy and jump attacks, weapon arts, blocking, parrying, rolling, ripostes, backstabs, lock-on and combat sounds
+- **Enemies and the vampire boss:** enemy AI and the boss fight in the church, with a health bar, music and doors that close during the fight
+- **Armour:** three armour sets and two helmets you can wear from the inventory, which cut the damage you take
 
-**Third-party content:** The characters, hairstyles and clothes are from Quaternius' Universal Base Characters and Modular Character Outfits – Fantasy packs, under CC0. The [asset credits](Assets/ThirdParty/Quaternius/README.md) and [source links](docs/character-animation/asset-selection.md) have the details.
+Each of these has its own section above.
 
-**My contribution:** I worked on the creator, switching appearance options, saving the choices and loading the character into the game with the right stats and equipment. I used AI for help with some of this, as explained below. There is only one face and two outfits in the packs we're using, so the options are limited to those. The colour options tint the textures, which means they can't make them lighter. More detail is in the [character creator notes](docs/character-animation/character-creator.md).
-
-#### AI assistance
+### AI assistance
 
 I used Claude Code in VS Code with Claude Opus 5.5 on medium for help with the mesh preparation and loading the selected character into gameplay. I struggled with those parts and copied the generated snippets into the project.
 
-In `Assets/Editor/PrepareRangerCharacters.cs`, I used it to help keep just the head from the base mesh and get the clothes working on the same skeleton, including the bone mapping and bind poses. In `Assets/Scripts/Character/PlayerCharacterLook.cs`, it helped with loading the new model first, pointing the animation scripts at it and waiting for the inventory before giving items. I copied those marked snippets from its answers and added them to the project.
+In `Assets/Editor/PrepareRangerCharacters.cs`, I used it to help keep just the head from the base mesh and get the clothes working on the same skeleton, including the bone mapping and bind poses. In `Assets/Scripts/Player/Character Selector/PlayerCharacterLook.cs`, it helped with loading the new model first, pointing the animation scripts at it and waiting for the inventory before giving items. I copied those marked snippets from its answers and added them to the project.
 
 I've put the prompts and explanations next to the snippets and checked the wording against my Claude Code messages. I'm responsible for these parts in the group and for understanding how they work.
-
-### Player characters and animation
-
-**Overview:** There are male and female player models with movement and combat animations. Weapons sit in the character's hand and move with the animations.
-
-**Third-party content:** The models, clothes, animation clips and medieval weapons are from Quaternius. See the [character and animation credits](Assets/ThirdParty/Quaternius/README.md) and [weapon credits](Assets/ThirdParty/Quaternius/MedievalWeapons/README.md).
-
-**My contribution:** I put the player prefabs together, worked on the preparation tools and animation setup, and connected the animations and held weapons to the player. The models and animation clips themselves came from the packs. The [animation notes](docs/character-animation/README.md) and [character preparation notes](docs/character-animation/character-preparation.md) explain the setup and checks.
-
-### Combat and vampire boss
-
-**Overview:** Combat includes light and heavy attacks, weapon arts, blocking, timed parries, stagger, ripostes, backstabs and lock-on. The vampire in the church has a boss health bar, music and barriers that close the doors during the fight.
-
-**Third-party content:** The animations and weapons are from Quaternius. The vampire is “Vampire Rigged 3D” by Zain.2407 on Sketchfab, under CC BY 4.0; its [credits](Assets/ThirdParty/Sketchfab/Vampire/README.md) list the source and changes. Sounds and music come from Kenney, artisticdude, Ogrebane and Juhani Junkala; see the [audio credits](Assets/ThirdParty/Audio/README.md).
-
-**My contribution:** I started with health, training dummies, weapon stats and attacks in the prototype, then added blocking, parrying and rolling. Later I worked on the different attacks, lock-on, combat animations, enemies, the vampire fight and combat sounds. These connect to the inventory and pickup work done by other group members. The [combat guide](docs/combat/README.md) and [boss notes](docs/combat/boss-fight.md) explain how to use and change them.
-
-The vampire sometimes slides when chasing, as mentioned in the combat notes. Ripostes and backstabs use normal attacks for now. Still need to check these in the latest build.

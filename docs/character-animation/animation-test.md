@@ -16,7 +16,7 @@ compilation. Scene generation and a working test were subsequently confirmed.
 | --- | --- |
 | `Assets/Editor/PrepareRangerAnimationTest.cs` | Sets up the animation import, test controller and separate scene |
 | `Assets/Scripts/Animation/RangerAnimationPreview.cs` | Switches both test characters between idle, walk, jog and sprint |
-| `Assets/ThirdParty/Quaternius/AnimationLibrary/Models/UAL1_Standard.fbx` | Original in-place animation file |
+| `Assets/Third Party Imports/Quaternius/AnimationLibrary/Models/UAL1_Standard.fbx` | Original in-place animation file |
 | `Assets/Animations/Player/RangerPreview.controller` | Generated test controller; not wired to gameplay |
 | `Assets/Scenes/Archives/Tests/RangerAnimationTest.unity` | Generated side-by-side test scene |
 
