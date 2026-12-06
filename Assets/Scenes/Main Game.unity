@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -10728,103 +10728,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 475734878}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &483179085
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -145.48096
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -469.83362
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7606021603123054448, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8393928012074187275, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
-      propertyPath: m_Name
-      value: Slot
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abec16d0c3ccdc9418fa1619f3e99f92, type: 3}
 --- !u!1001 &483957781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20282,6 +20185,7 @@ GameObject:
   - component: {fileID: 887342086}
   - component: {fileID: 887342088}
   - component: {fileID: 887342087}
+  - component: {fileID: 887342089}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -20348,6 +20252,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 887342085}
   m_CullTransparentMesh: 1
+--- !u!114 &887342089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 887342085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc083efe6bb8e4e6abac1b0b4ea544cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &903835331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30852,6 +30768,9 @@ MonoBehaviour:
     - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
       state: 2
       taskIndex: 2
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 3
+      taskIndex: 3
     requiredItems: []
     text: I am eternally grateful. I am not a wealthy man, but take this family heirloom
       as a token of my appreciation. Stories say it has great power...
@@ -30859,11 +30778,33 @@ MonoBehaviour:
     declineLabel: 
     acceptQuest: {fileID: 11400000, guid: 5ab3eececf86148c7b6f5c4395afd03b, type: 2}
     takeRequiredItems: 0
-    taskQuest: {fileID: 0}
+    taskQuest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
     completeTasks: 00000000010000000200000003000000
     giveItems:
     - item: {fileID: 11400000, guid: 76ac1d1bbddc94530bbd78aadb7c167d, type: 2}
       amount: 1
+    openShop: 0
+    onAccept:
+      m_PersistentCalls:
+        m_Calls: []
+    nextEntry: -1
+  - label: Idle
+    conditions:
+    - quest: {fileID: 11400000, guid: 1f4cd5f66bc6745f5a735535a5803f46, type: 2}
+      state: 4
+      taskIndex: 0
+    - quest: {fileID: 11400000, guid: ed58fa29d76a0435c83e1979cd909c45, type: 2}
+      state: 4
+      taskIndex: 0
+    requiredItems: []
+    text: Hello, traveller! Fine weather for the crops.
+    acceptLabel: Indeed
+    declineLabel: Eh
+    acceptQuest: {fileID: 0}
+    takeRequiredItems: 0
+    taskQuest: {fileID: 0}
+    completeTasks: 
+    giveItems: []
     openShop: 0
     onAccept:
       m_PersistentCalls:
@@ -32370,6 +32311,7 @@ GameObject:
   - component: {fileID: 1405499596}
   - component: {fileID: 1405499598}
   - component: {fileID: 1405499597}
+  - component: {fileID: 1405499599}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -32438,6 +32380,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1405499595}
   m_CullTransparentMesh: 1
+--- !u!114 &1405499599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405499595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc083efe6bb8e4e6abac1b0b4ea544cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1408770210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43494,19 +43448,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHunger: 100
-  maxStamina: 100
+  maxStamina: 200
   maxHealth: 100
   hungerLossPerMin: 10
   sprintHungerMult: 3
   sprintStaminaCost: 20
   jumpStaminaCost: 10
-  staminaRegen: 40
+  staminaRegen: 100
   regenDelay: 0.6
   sprintAgainAt: 20
   starveDamage: 1
   safeFallSpeed: 14
   lethalFallSpeed: 28
-  healthRegen: 2
+  healthRegen: 10
   regenHungerThreshold: 90
   debugEatKey: 102
   debugQuarterHealth: 112
@@ -43541,7 +43495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkSpeed: 5
-  sprintSpeed: 15
+  sprintSpeed: 50
   crouchSpeed: 2.5
   groundAccel: 60
   groundDecel: 80
@@ -43796,6 +43750,7 @@ MonoBehaviour:
   duskroot: {fileID: 11400000, guid: 3e1789c9451872c45a73332d3338cd21, type: 2}
   moonpetal: {fileID: 11400000, guid: dfe32c07396ee0348bb912913ce4bb9c, type: 2}
   wardleaf: {fileID: 11400000, guid: 6d3f966569f8ba942875ba2ef119eadb, type: 2}
+  pickaxe: {fileID: 11400000, guid: b4004c7275fbf43b19fdceecc58bd812, type: 2}
 --- !u!114 &1913253721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43810,12 +43765,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wearKey: 55
   maxDamageReduction: 60
-  giveOnStart:
-  - {fileID: 11400000, guid: 7b41714f748a4e149cf09d56322fc28b, type: 2}
-  - {fileID: 11400000, guid: cb01978881dc48559ee36b65ffa8d53c, type: 2}
-  - {fileID: 11400000, guid: fb504101f0f942708ae868253407807a, type: 2}
-  - {fileID: 11400000, guid: 92b356a3a75d4a779a7524df18b7cd7d, type: 2}
-  - {fileID: 11400000, guid: e1ecb13216eb44cf98a4d9432cdb0f2e, type: 2}
+  giveOnStart: []
 --- !u!1 &1916000725
 GameObject:
   m_ObjectHideFlags: 0
@@ -47818,7 +47768,6 @@ SceneRoots:
   - {fileID: 218493284}
   - {fileID: 1151906665}
   - {fileID: 1913253713}
-  - {fileID: 483179085}
   - {fileID: 1210565982}
   - {fileID: 1814668210}
   - {fileID: 2131948854}
