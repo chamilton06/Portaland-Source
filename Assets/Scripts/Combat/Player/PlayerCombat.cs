@@ -176,7 +176,7 @@ public class PlayerCombat : MonoBehaviour
 
     void Update()
     {
-        if ((movement != null && movement.IsRolling) || inventoryOpen || CombatUIBlocker.AnyOpen || (playerStats != null && playerStats.IsDead()))
+        if ((movement != null && movement.IsRolling) || inventoryOpen || MenuState.AnyOpen || (playerStats != null && playerStats.IsDead()))
         {
             CancelAttack();
             return;
