@@ -14,7 +14,38 @@ Players should feel the disorientation and wonder of a scientist trapped in a st
 
 | Key | What it does |
 | --- | --- |
+| W A S D | Move |
+| Mouse | Look around and turn |
+| Shift | Sprint (forward only) |
+| Space | Jump |
+| Ctrl | Crouch |
+| Q | Roll |
+| Left click | Light attack (keep tapping for a combo) |
+| Hold left click | Heavy attack |
+| Left click while jumping, sprinting or crouching | Jump, sprint or crouch attack |
+| G | Weapon art |
+| Hold right click | Block |
+| Tap right click just before a hit | Parry |
+| Middle click or C | Lock on (flick the mouse to switch target) |
+| 1 to 6 | Pick a hotbar slot |
+| Tab | Open or close the inventory |
+| 1 to 6 (inventory open, hovering over an item) | Put the item on that hotbar slot |
 | 7 (inventory open, hovering over armour) | Put the armour on or take it off |
+| E | Talk to an NPC |
+| J | Open or close the journal |
+| M | Open or close the map |
+| Esc | Close the journal or shop, or free the mouse |
+
+Testing only:
+
+| Key | What it does |
+| --- | --- |
+| R / Y / T | Give yourself a sword / axe / apple |
+| F | Refill hunger |
+| P | Take 25% off hunger |
+| K | Kill the player |
+| F8 | Skip ahead an hour |
+| F10 | Skip the pinned quest |
 
 # Features
 

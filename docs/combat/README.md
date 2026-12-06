@@ -33,7 +33,7 @@ stamina.
 | Tap right click just before a hit | Parry |
 | Q | Roll |
 | Middle click or C | Lock on (flick the mouse to switch target) |
-| E / R | Test keys that give you the axe / sword |
+| Y / R | Test keys that give you the axe / sword |
 | 7 (inventory open, hovering armour) | Put the armour on or take it off |
 
 ## How it works
