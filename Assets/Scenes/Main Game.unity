@@ -43695,6 +43695,7 @@ MonoBehaviour:
   duskroot: {fileID: 11400000, guid: 3e1789c9451872c45a73332d3338cd21, type: 2}
   moonpetal: {fileID: 11400000, guid: dfe32c07396ee0348bb912913ce4bb9c, type: 2}
   wardleaf: {fileID: 11400000, guid: 6d3f966569f8ba942875ba2ef119eadb, type: 2}
+  pickaxe: {fileID: 11400000, guid: b4004c7275fbf43b19fdceecc58bd812, type: 2}
 --- !u!114 &1913253721
 MonoBehaviour:
   m_ObjectHideFlags: 0
