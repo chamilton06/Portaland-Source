@@ -43709,12 +43709,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wearKey: 55
   maxDamageReduction: 60
-  giveOnStart:
-  - {fileID: 11400000, guid: 7b41714f748a4e149cf09d56322fc28b, type: 2}
-  - {fileID: 11400000, guid: cb01978881dc48559ee36b65ffa8d53c, type: 2}
-  - {fileID: 11400000, guid: fb504101f0f942708ae868253407807a, type: 2}
-  - {fileID: 11400000, guid: 92b356a3a75d4a779a7524df18b7cd7d, type: 2}
-  - {fileID: 11400000, guid: e1ecb13216eb44cf98a4d9432cdb0f2e, type: 2}
+  giveOnStart: []
 --- !u!1 &1916000725
 GameObject:
   m_ObjectHideFlags: 0
