@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum StartingItem { Sword, Axe, HealingPotion, Apple, Duskroot, Moonpetal, Wardleaf }
+public enum StartingItem { Sword, Axe, HealingPotion, Apple, Duskroot, Moonpetal, Wardleaf, Pickaxe }
 
 // What each starting class and keepsake gives you.
 // The creator shows these values and PlayerCharacterLook applies them in the game.
@@ -17,11 +17,11 @@ public static class Origins
         switch (origin)
         {
             case StartingClass.Knight:
-                return new Stats { health = 120f, stamina = 90f, description = "Tough, but tires quickly. Starts with a sword." };
+                return new Stats { health = 120f, stamina = 90f, description = "Tough, but tires quickly." };
             case StartingClass.Ranger:
-                return new Stats { health = 95f, stamina = 120f, description = "Quick and light on their feet. Starts with an axe." };
+                return new Stats { health = 95f, stamina = 120f, description = "Quick and light on their feet." };
             default:
-                return new Stats { health = 105f, stamina = 105f, description = "A bit of everything. Starts with a sword and two healing potions." };
+                return new Stats { health = 105f, stamina = 105f, description = "A bit of everything. Starts with two healing potions." };
         }
     }
 
@@ -30,16 +30,15 @@ public static class Origins
     {
         switch (origin)
         {
-            case StartingClass.Knight: return new[] { (StartingItem.Sword, 1) };
-            case StartingClass.Ranger: return new[] { (StartingItem.Axe, 1) };
-            default: return new[] { (StartingItem.Sword, 1), (StartingItem.HealingPotion, 2) };
+            case StartingClass.Wanderer: return new[] { (StartingItem.Axe, 1), (StartingItem.Pickaxe, 1), (StartingItem.HealingPotion, 1) };
+            default: return new[] { (StartingItem.Axe, 1), (StartingItem.Pickaxe, 2) };
         }
     }
 
     // The weapon each class starts holding, and has on hotbar 1. The Wanderer used to start
     // empty-handed; Cole asked for every class to start with something in hand.
     public static StartingItem ClassWeapon(StartingClass origin) =>
-        origin == StartingClass.Ranger ? StartingItem.Axe : StartingItem.Sword;
+        StartingItem.Axe;
 
     // How much better armour works for each class. Nobody starts with armour (Cole's idea), so
     // the class decides how good you are in it instead. The Knight gets the most out of it.

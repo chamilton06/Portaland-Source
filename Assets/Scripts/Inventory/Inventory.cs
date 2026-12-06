@@ -77,13 +77,13 @@ public class Inventory : MonoBehaviour
             SetOpen(!IsOpen());
         }
 
-        if (Input.GetKeyDown(KeyCode.Y)){ // spawn axe
+        if (Input.GetKeyDown(KeyCode.R)){ // spawn axe
             AddItem(testItem, 1);
         }
-        if (Input.GetKeyDown(KeyCode.R)){ // spawn sword
+        if (Input.GetKeyDown(KeyCode.T)){ // spawn sword
             AddItem(testItem2, 1);
         }
-        if (Input.GetKeyDown(KeyCode.T)){ // spawn apple
+        if (Input.GetKeyDown(KeyCode.Y)){ // spawn apple
             AddItem(testItem3, 1);
         }
 

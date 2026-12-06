@@ -30,6 +30,7 @@ public class PlayerCharacterLook : MonoBehaviour
     public Item duskroot;
     public Item moonpetal;
     public Item wardleaf;
+    public Item pickaxe;
 
     private CharacterLook look;
     private Weapon classWeapon;   // Put on hotbar 1 once the inventory is ready (see Start).
@@ -157,6 +158,7 @@ public class PlayerCharacterLook : MonoBehaviour
             case StartingItem.Apple: return apple;
             case StartingItem.Duskroot: return duskroot;
             case StartingItem.Moonpetal: return moonpetal;
+            case StartingItem.Pickaxe: return pickaxe;
             default: return wardleaf;
         }
     }
