@@ -38,7 +38,7 @@ public static class Origins
     // The weapon each class starts holding, and has on hotbar 1. The Wanderer used to start
     // empty-handed; Cole asked for every class to start with something in hand.
     public static StartingItem ClassWeapon(StartingClass origin) =>
-        origin == StartingClass.Ranger ? StartingItem.Axe : StartingItem.Sword;
+        StartingItem.Axe;
 
     // How much better armour works for each class. Nobody starts with armour (Cole's idea), so
     // the class decides how good you are in it instead. The Knight gets the most out of it.
