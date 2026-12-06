@@ -1,7 +1,14 @@
 fileFormatVersion: 2
 guid: d5e4f3c195147f6448389841fcec194a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 374316
+  packageName: Free Medieval Village Pack Vol.1
+  packageVersion: 1.0
+  assetPath: Assets/MyDreamGameStudio/Medieval Village Pack Vol.1/Meshes/Props/Weapon_Stand.fbx
+  uploadId: 901602
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 22200
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -39,7 +46,7 @@ ModelImporter:
   meshes:
     lODScreenPercentages: []
     globalScale: 1
-    meshCompression: 0
+    meshCompression: 3
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
@@ -61,9 +68,6 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
-    generateMeshLods: 0
-    meshLodGenerationFlags: 0
-    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -113,10 +117,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 374316
-  packageName: Free Medieval Village Pack Vol.1
-  packageVersion: 1.0
-  assetPath: Assets/MyDreamGameStudio/Medieval Village Pack Vol.1/Meshes/Props/Weapon_Stand.fbx
-  uploadId: 901602
