@@ -2708,7 +2708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 799618292962788615, guid: e13c5490f8016b144b8259f3a3f22d23, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.07
+      value: -0.45
       objectReference: {fileID: 0}
     - target: {fileID: 799618292962788615, guid: e13c5490f8016b144b8259f3a3f22d23, type: 3}
       propertyPath: m_LocalPosition.z
@@ -30197,57 +30197,75 @@ MonoBehaviour:
   - name: Dark Tree
     prototypeIndex: 0
     requiredTool: 1
-    resource: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-    health: 5
-    amount: 3
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 2
+      max: 3
+    health: 3
   - name: Light Tree
     prototypeIndex: 1
     requiredTool: 1
-    resource: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-    health: 4
-    amount: 2
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 2
+      max: 3
+    health: 3
   - name: Thick Oak
     prototypeIndex: 2
     requiredTool: 1
-    resource: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-    health: 10
-    amount: 8
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 3
+      max: 5
+    health: 5
   - name: Small Oak
     prototypeIndex: 3
     requiredTool: 1
-    resource: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-    health: 5
-    amount: 4
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 2
+      max: 3
+    health: 3
   - name: Tall Oak
     prototypeIndex: 4
     requiredTool: 1
-    resource: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-    health: 5
-    amount: 4
-  - name: Bush
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 3
+      max: 4
+    health: 4
+  - name: Stone
     prototypeIndex: 5
-    requiredTool: 1
-    resource: {fileID: 0}
-    health: 2
-    amount: 5
-  - name: Rock 1
+    requiredTool: 2
+    drops:
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      min: 3
+      max: 5
+    health: 5
+  - name: Stone & Copper
     prototypeIndex: 6
     requiredTool: 2
-    resource: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
-    health: 8
-    amount: 3
-  - name: Rock 2
+    drops:
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      min: 1
+      max: 2
+    health: 7
+  - name: Stone & Iron
     prototypeIndex: 7
     requiredTool: 2
-    resource: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
-    health: 8
-    amount: 3
-  - name: Rock 3
+    drops:
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      min: 1
+      max: 2
+    health: 10
+  - name: Stone & Gold
     prototypeIndex: 8
     requiredTool: 2
-    resource: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
-    health: 8
-    amount: 3
+    drops:
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      min: 1
+      max: 2
+    health: 15
 --- !u!1 &1398477772
 GameObject:
   m_ObjectHideFlags: 0
@@ -35086,7 +35104,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769399657743381623, guid: 6dfce4c48bf1a9c4c89cdd78826c2762, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.39
+      value: -0.37
       objectReference: {fileID: 0}
     - target: {fileID: 3769399657743381623, guid: 6dfce4c48bf1a9c4c89cdd78826c2762, type: 3}
       propertyPath: m_LocalPosition.z
@@ -37661,7 +37679,7 @@ Transform:
   m_GameObject: {fileID: 1698849214}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -40033,7 +40051,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3713515648194286306, guid: 04b1aae069b5df1498ab3a3583130702, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.493393
+      value: -18.49
       objectReference: {fileID: 0}
     - target: {fileID: 3713515648194286306, guid: 04b1aae069b5df1498ab3a3583130702, type: 3}
       propertyPath: m_LocalPosition.y
@@ -40041,7 +40059,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3713515648194286306, guid: 04b1aae069b5df1498ab3a3583130702, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.168793
+      value: 11.1
       objectReference: {fileID: 0}
     - target: {fileID: 3713515648194286306, guid: 04b1aae069b5df1498ab3a3583130702, type: 3}
       propertyPath: m_LocalRotation.w
