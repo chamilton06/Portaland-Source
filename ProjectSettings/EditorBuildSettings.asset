@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Archives/MovementTesting.unity
     guid: 5b73c7c31cf0feb4cb99a8a075404d8a
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 319c7cddacd18264292e127777990dea
   - enabled: 1
@@ -28,6 +28,6 @@ EditorBuildSettings:
     guid: 8b7126a57c60a4591aa2890662e2dae7
   - enabled: 1
     path: Assets/Scenes/Main Game.unity
-    guid: 48c94f71f76ef754986fa141573d1060
+    guid: b7e833b69a6124edeb150cac837c5fcd
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
