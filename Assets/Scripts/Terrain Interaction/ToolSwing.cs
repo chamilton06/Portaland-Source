@@ -31,14 +31,15 @@ public class ToolSwing : MonoBehaviour
         if (currentTool == ToolType.None || terrainResources == null) return;
 
         var hit = terrainResources.Hit(SwingPoint(), range * 0.6f, currentTool, damage, out bool broken);
-        if (hit == null) { Debug.Log("[Gather] Nothing in range"); return; }
-
-        Debug.Log($"[Gather] Hit {hit.name}. needs={hit.requiredTool}, broken={broken}, item={(hit.resource != null ? hit.resource.name : "NONE")}, amount={hit.amount}");
+        if (hit == null) { return; }
 
         if (hit.requiredTool != currentTool)
             Debug.Log($"Need a {hit.requiredTool} for {hit.name}");
         else if (broken && inventory != null)
-            inventory.AddItem(hit.resource, hit.amount);
+            foreach (var (item, n) in hit.Rewards())
+            {
+                inventory.AddItem(item, n);
+            }
     }
 
     // Point in front of the player, at their feet height (where tree/rock bases are).

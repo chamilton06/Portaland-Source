@@ -15,14 +15,33 @@ public enum ToolType { None, Axe, Pickaxe }
 public class TerrainResources : MonoBehaviour
 {
     [System.Serializable]
+    public class Drop
+    {
+        public Item item;
+        public int min = 1;
+        public int max = 1;     // inclusive
+    }
+    
+    [System.Serializable]
     public class ResourceType
     {
         public string name = "Oak";
         public int prototypeIndex;
         public ToolType requiredTool = ToolType.Axe;
-        public Item resource;                           // naturally collected Items
+        public Drop[] drops;                           // naturally collected Items
         public int health = 5;
-        public int amount = 3;
+
+        // Randomly choose how much to drop, in range
+        public List<(Item item, int amount)> Rewards()
+        {
+            var result = new List<(Item, int)>();
+            foreach (var d in drops) 
+            {
+                int n = Random.Range(d.min, d.max + 1);
+                if (n > 0) result.Add((d.item, n));
+            }
+            return result;
+        }
     }
 
     public ResourceType[] types;
