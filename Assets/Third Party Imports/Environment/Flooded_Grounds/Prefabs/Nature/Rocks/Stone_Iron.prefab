@@ -332,7 +332,7 @@ GameObject:
   - component: {fileID: 410414}
   - component: {fileID: 20588830}
   m_Layer: 0
-  m_Name: CobbleRock_B
+  m_Name: Stone_Iron
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
