@@ -9541,7 +9541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   placeName: Village
   loreEntry: {fileID: 11400000, guid: 54c9e655462708c47a8627ee3a32d09c, type: 2}
-  radius: 50
+  radius: 40
 --- !u!1 &432657991
 GameObject:
   m_ObjectHideFlags: 0
@@ -28445,7 +28445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e26d8647bcadb4094104e4e4557dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  terrain: {fileID: 0}
+  terrain: {fileID: 1397703487}
   mapArea: {fileID: 1309985458}
   treeIcons:
   - {fileID: 21300000, guid: b76f271b5e31e4c49886b390a84faaa7, type: 3}
@@ -28501,7 +28501,7 @@ MonoBehaviour:
   mapArea: {fileID: 1309985458}
   playerIcon: {fileID: 740447768}
   player: {fileID: 1913253713}
-  terrain: {fileID: 0}
+  terrain: {fileID: 1397703487}
   worldMin: {x: 0, y: 0}
   worldMax: {x: 100, y: 100}
   labelFont: {fileID: 11400000, guid: 955b552f3d646514da87c880813d91ea, type: 2}
