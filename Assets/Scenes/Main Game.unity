@@ -25199,9 +25199,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prompt: {fileID: 750718481}
-  inventory: {fileID: 0}
-  tracker: {fileID: 0}
-  journal: {fileID: 0}
+  inventory: {fileID: 1452135253}
+  tracker: {fileID: 1313025767}
+  journal: {fileID: 1313025765}
   entries:
   - label: Activate
     conditions:
