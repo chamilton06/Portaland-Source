@@ -19608,7 +19608,7 @@ GameObject:
   m_Component:
   - component: {fileID: 893028753}
   m_Layer: 0
-  m_Name: Cart
+  m_Name: Traveler's Cart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
