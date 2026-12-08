@@ -4073,7 +4073,7 @@ Transform:
   m_GameObject: {fileID: 214825295}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -344, y: 4, z: -277}
+  m_LocalPosition: {x: 369.3, y: 4, z: 359.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4098,7 +4098,7 @@ MonoBehaviour:
   - prefab: {fileID: 3473462143330634366, guid: c42e48a8ea08f9448994b6436df9218a, type: 3}
     weight: 3
     nightOnly: 0
-  radius: 150
+  radius: 100
   maxAlive: 15
   fillInterval: 5
   respawnDelay: 60
@@ -4132,7 +4132,7 @@ Transform:
   m_GameObject: {fileID: 217151181}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -146, y: -10, z: 175}
+  m_LocalPosition: {x: 236, y: -10, z: 243}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8339,7 +8339,7 @@ Transform:
   m_GameObject: {fileID: 380292258}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -563, y: 0, z: 373.2}
+  m_LocalPosition: {x: 207, y: 0, z: 80}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12814,7 +12814,7 @@ Transform:
   m_GameObject: {fileID: 586857859}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -272, y: 2, z: 415}
+  m_LocalPosition: {x: 306.3, y: 2, z: 244.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12835,7 +12835,7 @@ MonoBehaviour:
   fireflyPrefab: {fileID: 6010372642926797364, guid: 00c966b17b27a6b4180f74d52e0b3c6d, type: 3}
   fireflyItem: {fileID: 11400000, guid: 66f77117273b8d347a372bf6a7eed9c6, type: 2}
   count: 15
-  radius: 80
+  radius: 100
   minHeight: 0.5
   maxHeight: 3
   bob: 0.25
@@ -25529,7 +25529,7 @@ Transform:
   m_GameObject: {fileID: 1221904351}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -258, y: 0, z: 257}
+  m_LocalPosition: {x: 338, y: 0, z: 220}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26064,7 +26064,7 @@ Transform:
   m_GameObject: {fileID: 1283357756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -536.9, y: 20, z: 233.9}
+  m_LocalPosition: {x: 352, y: 20, z: 115}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
