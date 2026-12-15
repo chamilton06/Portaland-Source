@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Main Game.unity
     guid: b7e833b69a6124edeb150cac837c5fcd
+  - enabled: 1
+    path: Assets/Scenes/Snow.unity
+    guid: 3ececb34987914d45a4f2cfbf7dc7b57
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
