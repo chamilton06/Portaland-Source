@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0b573701a5436641904040f647b8250, type: 3}
-  m_Name: Gem 1
+  m_Name: Gold Coin
   m_EditorClassIdentifier: 
-  itemName: Mysterious Gem
-  icon: {fileID: -8915997184146582478, guid: 3c548a1f7a5b13b4c818f92d7703a753, type: 3}
-  maxStackSize: 1
+  itemName: Gold Coin
+  icon: {fileID: 0}
+  maxStackSize: 100
   inventorySize: {x: 1, y: 1}
-  shortDescription: It's pretty, but what does it do?
+  shortDescription: A coin of old gold, still bright after all these years.
   weight: 1
   maxDurability: 0
   journalEntry: {fileID: 0}
