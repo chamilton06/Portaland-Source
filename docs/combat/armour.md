@@ -2,18 +2,25 @@
 
 Armour cuts down the damage enemies do to you. You can wear one full set and one helmet at the
 same time. A full set swaps your whole character for the armoured model, and a helmet sits on
-your head and hides your hair. Nobody starts with armour (Cole's idea), so the plan is you buy
-it from the blacksmith or find it.
+your head and hides your hair. Nobody starts with armour (Cole's idea), so you get it from the
+blacksmith.
 
 ## Wearing it
 
-Open the inventory, hover over an armour piece and press **7**. Press 7 on it again to take it
-off. Whatever you're wearing gets a small WORN tag in the corner of its slot. If you drop or
-use up a worn piece it comes off by itself.
+Open the inventory, hover over an armour piece and press **7**. It comes out of the grid and goes
+in the Armour or Helmet box on the left of the inventory, so it isn't taking up space any more.
+Under the boxes it shows your total damage reduction. To take it off, hover over its box and
+press 7 again and it goes back in the grid. If the grid is too full for it, it stays on and you
+get an "Inventory full" message. Putting on a new set while you're wearing one swaps them over.
+Clicking a box shows the piece's stats like any other item.
 
-For now all the armour is put in your inventory when Main Game starts so we can test it. That's
-the **Give On Start** list on the **Player Armour** component on the Player. Once the blacksmith
-sells it, that list should be emptied.
+The boxes are made by Player Armour when the game starts by copying one of the inventory slots,
+so they look the same as the rest of the inventory and work in every scene without setting
+anything up. If they're in the wrong place, change **Boxes Offset** on Player Armour.
+
+To test armour, fill the **Give On Start** list on the **Player Armour** component on the Player
+(Tools > Portaland > Add Armour To Player does it for you) and it goes in your inventory when
+the game starts. Empty it again before committing the scene.
 
 ## What there is
 
@@ -34,8 +41,25 @@ The Juggernaut is the only one with a damage bonus. Its fists have spiked maces 
 instead of hiding them I made the set make all your hits do 20% more. It stacks with ripostes
 and backstabs.
 
-Weight doesn't do anything yet. That's the next thing I want to add, so heavy armour makes you
-roll slower and use more stamina, like equip load in Elden Ring.
+## Equip load
+
+Weight works like equip load in Elden Ring. Your set's weight and your helmet's weight add up,
+and the total decides how well you can roll:
+
+| Load | Total weight | Roll | Roll stamina |
+| --- | --- | --- | --- |
+| Light | under 8 | normal | normal |
+| Medium | 8 to under 15 | 15% slower | 25% more |
+| Heavy | 15 or more | 35% slower | 60% more |
+
+The roll still lasts the same time, so a slower roll also goes less far. With what we have,
+Crusader Mail on its own is light, Crusader with a helmet or Solus on its own is medium, and
+Solus with a helmet or anything with the Juggernaut is heavy. So the heavier sets block more
+damage but make you worse at dodging, which is the point.
+
+Your load shows under the armour boxes in the inventory. The numbers are all under "Equip load"
+on Player Armour if they need tuning. Only the roll changes for now, sprinting and stamina
+regen are the same in any armour.
 
 ## Holding the sword
 
@@ -55,8 +79,9 @@ shop.
 
 The code is `Armour.cs` and `PlayerArmour.cs` in `Assets/Scripts/Combat/Armour`. Player Defence
 calls `ReduceDamage` on every enemy hit and Player Combat uses `DamageMultiplier` for the
-Juggernaut's bonus. Player Armour only uses the inventory's public functions, so none of
-Uliana's inventory scripts were changed.
+Juggernaut's bonus. The only change to Uliana's inventory is one small function, `PutBack`, which
+puts armour back in the grid when you take it off without counting as picking it up, so it
+doesn't tick collect quests or the journal again.
 
 ## Credits
 
@@ -67,8 +92,5 @@ creators and links are in `Assets/Third Party Imports/CGTrader/README.md` and
 
 ## Still to do
 
-- Make armour weight slow you down and cost stamina.
-- A light armour set, since there's only medium and heavy right now.
-- Check the helmets line up on the head properly. You can move them with Helmet Offset,
-  Rotation and Scale on the helmet item, even in Play mode.
-- Cole adding the armour to the blacksmith, then emptying Give On Start.
+- Prices at the blacksmith. All 3 sets and both helmets are in the blacksmith's shop now, but
+  they're free (one of each) until Cole and I decide what they should cost.

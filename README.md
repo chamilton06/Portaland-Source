@@ -30,7 +30,7 @@ Players should feel the disorientation and wonder of a scientist trapped in a st
 | 1 to 6 | Pick a hotbar slot |
 | Tab | Open or close the inventory |
 | 1 to 6 (inventory open, hovering over an item) | Put the item on that hotbar slot |
-| 7 (inventory open, hovering over armour) | Put the armour on or take it off |
+| 7 (inventory open, hovering over armour) | Put the armour on, or take it off by hovering over its box |
 | E | Talk to an NPC |
 | J | Open or close the journal |
 | M | Open or close the map |
