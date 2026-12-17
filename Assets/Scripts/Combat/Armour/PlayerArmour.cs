@@ -24,6 +24,18 @@ public class PlayerArmour : MonoBehaviour
     [Tooltip("Where the Armour and Helmet boxes go, from the top left corner of the inventory grid.")]
     public Vector2 boxesOffset = new Vector2(-40f, 0f);
 
+    [Header("Equip load")]
+    [Tooltip("Total weight (set + helmet) where you go from a light to a medium load.")]
+    [Min(0f)] public float mediumLoadFrom = 8f;
+    [Tooltip("Total weight where you go from a medium to a heavy load.")]
+    [Min(0f)] public float heavyLoadFrom = 15f;
+    [Tooltip("Roll speed in medium armour, 1 = normal. The roll lasts the same time, so slower also means shorter.")]
+    [Range(0.1f, 1f)] public float mediumRollSpeed = 0.85f;
+    [Range(0.1f, 1f)] public float heavyRollSpeed = 0.65f;
+    [Tooltip("How much more stamina a roll costs in medium armour, 1 = normal.")]
+    [Range(1f, 3f)] public float mediumRollStamina = 1.25f;
+    [Range(1f, 3f)] public float heavyRollStamina = 1.6f;
+
     [Header("Testing")]
     [Tooltip("Armour put in the inventory when the game starts. Only for testing, leave empty in the real game.")]
     public Armour[] giveOnStart;
@@ -68,6 +80,21 @@ public class PlayerArmour : MonoBehaviour
     // How much harder your attacks hit from armour with weapons built in (1 = normal). PlayerCombat uses it.
     public float DamageMultiplier => 1f + ((WornSet != null ? WornSet.damageBonus : 0f)
                                          + (WornHelmet != null ? WornHelmet.damageBonus : 0f)) / 100f;
+
+    // Equip load, like Elden Ring: the more your armour weighs, the slower your roll and the more
+    // stamina it costs. Playermovement uses these for the roll.
+    public enum Load { Light, Medium, Heavy }
+
+    public float EquipWeight => (WornSet != null ? WornSet.weight : 0f) + (WornHelmet != null ? WornHelmet.weight : 0f);
+
+    public Load CurrentLoad => EquipWeight >= heavyLoadFrom ? Load.Heavy
+                             : EquipWeight >= mediumLoadFrom ? Load.Medium : Load.Light;
+
+    public float RollSpeedMultiplier => CurrentLoad == Load.Heavy ? heavyRollSpeed
+                                      : CurrentLoad == Load.Medium ? mediumRollSpeed : 1f;
+
+    public float RollStaminaMultiplier => CurrentLoad == Load.Heavy ? heavyRollStamina
+                                        : CurrentLoad == Load.Medium ? mediumRollStamina : 1f;
 
     private IEnumerator Start()
     {
@@ -335,7 +362,7 @@ public class PlayerArmour : MonoBehaviour
         setBox = MakeBox(rect, template, boxSize, ref y);
         MakeText(rect, textStyle, "Helmet", ref y);
         helmetBox = MakeBox(rect, template, boxSize, ref y);
-        reductionText = MakeText(rect, textStyle, "", ref y, 56f);
+        reductionText = MakeText(rect, textStyle, "", ref y, 112f);
         rect.sizeDelta = new Vector2(boxSize.x + 120f, y + 12f);
     }
 
@@ -405,7 +432,8 @@ public class PlayerArmour : MonoBehaviour
         boxHelmet = WornHelmet;
         ShowInBox(setBox, WornSet);
         ShowInBox(helmetBox, WornHelmet);
-        reductionText.text = "Damage reduction\n" + DamageReduction.ToString("0") + "%";
+        reductionText.text = "Damage reduction\n" + DamageReduction.ToString("0") + "%\n"
+                           + "Equip load\n" + CurrentLoad + " (" + EquipWeight.ToString("0.#") + ")";
     }
 
     private static void ShowInBox(Slot box, Armour piece)
