@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 // What armour the player is wearing. Goes on the Player.
-// Open the inventory, hover over an armour item and press 7 to put it on, press 7 again to take
-// it off. That matches 1-6 putting things on the hotbar. You can wear one full set and one helmet.
-// Worn items get a small "WORN" tag in the inventory. This only uses the inventory's public
-// functions, so Uliana's inventory scripts don't need changing.
+// Open the inventory, hover over an armour item and press 7 to put it on. It leaves the grid and
+// goes in the Armour or Helmet box to the left of the inventory, so it doesn't take up space.
+// Hover over the box and press 7 to take it off again, which puts it back in the grid if there's
+// room. That matches 1-6 putting things on the hotbar. You can wear one full set and one helmet.
+// The boxes are copies of an inventory slot made when the game starts, so they look the same as
+// the rest of the inventory and there's nothing to set up in each scene.
 // PlayerDefence calls ReduceDamage on every enemy hit.
 // Wearing a full set swaps the character for the armour model, the same way PlayerCharacterLook
 // swaps in the chosen body, and taking it off brings your own character back. A helmet goes on
@@ -18,6 +21,8 @@ public class PlayerArmour : MonoBehaviour
     public KeyCode wearKey = KeyCode.Alpha7;
     [Tooltip("The most damage reduction you can ever have, in percent, so you can't become unkillable.")]
     [Range(0f, 90f)] public float maxDamageReduction = 60f;
+    [Tooltip("Where the Armour and Helmet boxes go, from the top left corner of the inventory grid.")]
+    public Vector2 boxesOffset = new Vector2(-40f, 0f);
 
     [Header("Testing")]
     [Tooltip("Armour put in the inventory when the game starts. Only for testing, leave empty in the real game.")]
@@ -29,7 +34,13 @@ public class PlayerArmour : MonoBehaviour
 
     private Inventory inventory;
     private float classMultiplier = 1f;
-    private readonly Dictionary<Slot, GameObject> wornTags = new Dictionary<Slot, GameObject>();
+
+    // The equipment boxes next to the inventory.
+    private Slot setBox, helmetBox;
+    private TextMeshProUGUI reductionText;
+    private Armour boxSet, boxHelmet;   // what the boxes are showing
+    private bool boxesShown;
+    private JournalToast toast;         // for "no room" messages
 
     // The looks side.
     private PlayerLocomotionAnimation locomotion;
@@ -71,36 +82,66 @@ public class PlayerArmour : MonoBehaviour
         ownModel = locomotion != null ? locomotion.characterAnimator : GetComponentInChildren<Animator>();
 
         inventory = FindFirstObjectByType<Inventory>();
+        toast = FindFirstObjectByType<JournalToast>(FindObjectsInactive.Include);
         yield return null;   // let the inventory set itself up first
-        if (inventory != null && giveOnStart != null)
+        if (inventory == null) yield break;
+
+        MakeBoxes();
+        if (giveOnStart != null)
             foreach (Armour piece in giveOnStart)
                 if (piece != null) inventory.AddItem(piece, 1);
     }
 
     private void Update()
     {
-        if (inventory == null) return;
+        if (inventory == null || !inventory.IsOpen()) return;
 
-        if (inventory.IsOpen() && Input.GetKeyDown(wearKey))
+        if (Input.GetKeyDown(wearKey))
         {
             Slot hovered = HoveredSlot();
-            if (hovered != null && hovered.HasItem() && hovered.GetItem() is Armour piece)
-                Toggle(piece);
+            if (hovered == setBox) TakeOff(ArmourSlot.FullSet);
+            else if (hovered == helmetBox) TakeOff(ArmourSlot.Helmet);
+            else if (hovered != null && hovered.GetItem() is Armour piece) PutOn(hovered, piece);
         }
 
-        // If a worn piece leaves the inventory, it comes off.
-        if (WornSet != null && inventory.CountItem(WornSet) == 0) Wear(ArmourSlot.FullSet, null);
-        if (WornHelmet != null && inventory.CountItem(WornHelmet) == 0) Wear(ArmourSlot.Helmet, null);
-
-        if (inventory.IsOpen()) RefreshWornTags();
+        RefreshBoxes();
     }
 
-    // Puts the piece on, or takes it off if it's already on. A new set replaces the old set.
-    public void Toggle(Armour piece)
+    // Takes the piece out of the grid and wears it. Anything already in that box goes back in
+    // the grid, and if it doesn't fit nothing changes.
+    private void PutOn(Slot from, Armour piece)
     {
+        Armour old = Worn(piece.slot);
+        inventory.RemoveFromSlot(from, 1);
+        if (old != null && !inventory.PutBack(old))
+        {
+            inventory.PutBack(piece);   // always fits, its space was just freed
+            NoRoom(old);
+            return;
+        }
+        Wear(piece.slot, piece);
+    }
+
+    // Puts the piece back in the grid, if there's room for it.
+    private void TakeOff(ArmourSlot slot)
+    {
+        Armour piece = Worn(slot);
         if (piece == null) return;
-        Armour current = piece.slot == ArmourSlot.FullSet ? WornSet : WornHelmet;
-        Wear(piece.slot, current == piece ? null : piece);
+        if (!inventory.PutBack(piece))
+        {
+            NoRoom(piece);
+            return;
+        }
+        Wear(slot, null);
+        if (inventory.infoPanel != null) inventory.infoPanel.Hide();   // it might be showing the piece
+    }
+
+    private Armour Worn(ArmourSlot slot) => slot == ArmourSlot.FullSet ? WornSet : WornHelmet;
+
+    private void NoRoom(Armour piece)
+    {
+        if (toast != null) toast.Show("Inventory full", "No room to take off the " + piece.itemName);
+        else Debug.Log("No room in the inventory to take off the " + piece.itemName);
     }
 
     private void Wear(ArmourSlot slot, Armour piece)
@@ -244,7 +285,7 @@ public class PlayerArmour : MonoBehaviour
 
     public bool IsWorn(Item item) => item != null && (item == WornSet || item == WornHelmet);
 
-    // The inventory slot under the mouse, found the same way the inventory does it.
+    // The inventory slot or armour box under the mouse, found the same way the inventory does it.
     private Slot HoveredSlot()
     {
         if (EventSystem.current == null) return null;
@@ -254,39 +295,135 @@ public class PlayerArmour : MonoBehaviour
         foreach (RaycastResult result in results)
         {
             Slot slot = result.gameObject.GetComponentInParent<Slot>();
-            if (slot != null && inventory.InventorySlots.Contains(slot)) return slot;
+            if (slot != null && (slot == setBox || slot == helmetBox || inventory.InventorySlots.Contains(slot))) return slot;
         }
         return null;
     }
 
-    // Adds a small "WORN" tag to the slots holding worn armour, and removes it from the rest.
-    // Items can be moved around the grid, so this is checked while the inventory is open.
-    private void RefreshWornTags()
+    // Makes the Armour and Helmet boxes to the left of the inventory grid, with the total damage
+    // reduction under them. They go inside the grid object so they open and close with the
+    // inventory, but are left out of its layout.
+    private void MakeBoxes()
     {
-        foreach (Slot slot in inventory.InventorySlots)
+        if (inventory.InventorySlots.Count == 0) return;
+        Slot template = inventory.InventorySlots[0];
+        GridLayoutGroup grid = inventory.inventorySlotParent.GetComponent<GridLayoutGroup>();
+        Vector2 boxSize = grid != null ? grid.cellSize : new Vector2(100f, 100f);
+        TextMeshProUGUI textStyle = template.GetComponentInChildren<TextMeshProUGUI>(true);
+
+        var panel = new GameObject("Armour Boxes", typeof(RectTransform), typeof(LayoutElement));
+        panel.GetComponent<LayoutElement>().ignoreLayout = true;
+        var rect = (RectTransform)panel.transform;
+        rect.SetParent(inventory.inventorySlotParent.transform, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(1f, 1f);
+        rect.anchoredPosition = boxesOffset;
+
+        // Same background as the item info panel, if there is one.
+        Image infoBackground = inventory.infoPanel != null ? inventory.infoPanel.GetComponent<Image>() : null;
+        if (infoBackground != null)
         {
-            bool worn = slot.HasItem() && IsWorn(slot.GetItem());
-            wornTags.TryGetValue(slot, out GameObject tag);
-            if (worn && tag == null) wornTags[slot] = MakeTag(slot.transform);
-            else if (!worn && tag != null) { Destroy(tag); wornTags.Remove(slot); }
+            Image background = panel.AddComponent<Image>();
+            background.sprite = infoBackground.sprite;
+            background.type = infoBackground.type;
+            background.color = infoBackground.color;
+            background.raycastTarget = false;
         }
+
+        float y = 12f;
+        MakeText(rect, textStyle, "Armour", ref y);
+        setBox = MakeBox(rect, template, boxSize, ref y);
+        MakeText(rect, textStyle, "Helmet", ref y);
+        helmetBox = MakeBox(rect, template, boxSize, ref y);
+        reductionText = MakeText(rect, textStyle, "", ref y, 56f);
+        rect.sizeDelta = new Vector2(boxSize.x + 120f, y + 12f);
     }
 
-    private static GameObject MakeTag(Transform slot)
+    // A copy of an inventory slot, without the dragging and the big item frame.
+    private static Slot MakeBox(RectTransform parent, Slot template, Vector2 size, ref float y)
     {
-        var tag = new GameObject("Worn Tag", typeof(RectTransform));
-        var rect = (RectTransform)tag.transform;
-        rect.SetParent(slot, false);
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
-        rect.anchoredPosition = new Vector2(-2f, -2f);
-        rect.sizeDelta = new Vector2(40f, 14f);
-        var text = tag.AddComponent<TextMeshProUGUI>();
-        text.text = "WORN";
-        text.fontSize = 10f;
-        text.fontStyle = FontStyles.Bold;
-        text.alignment = TextAlignmentOptions.TopRight;
-        text.color = new Color(1f, 0.85f, 0.4f);
-        text.raycastTarget = false;
-        return tag;
+        Slot box = Instantiate(template, parent, false);
+        box.name = "Armour Box";
+        SlotFootprint footprint = box.GetComponent<SlotFootprint>();
+        if (footprint != null)
+        {
+            if (footprint.footprint != null) footprint.footprint.gameObject.SetActive(false);
+            Destroy(footprint);
+        }
+        SlotDrag drag = box.GetComponent<SlotDrag>();
+        if (drag != null) Destroy(drag);
+
+        // The copied slot might be covered by a big item, which turns off its clicks.
+        CanvasGroup group = box.GetComponent<CanvasGroup>();
+        if (group != null)
+        {
+            group.alpha = 1f;
+            group.blocksRaycasts = true;
+        }
+
+        var rect = (RectTransform)box.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -y);
+        rect.sizeDelta = size;
+        y += size.y + 8f;
+        return box;
+    }
+
+    private static TextMeshProUGUI MakeText(RectTransform parent, TextMeshProUGUI style, string text, ref float y, float height = 30f)
+    {
+        var label = new GameObject(text + " Label", typeof(RectTransform));
+        var rect = (RectTransform)label.transform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -y);
+        rect.sizeDelta = new Vector2(-12f, height);
+
+        var tmp = label.AddComponent<TextMeshProUGUI>();
+        if (style != null)
+        {
+            tmp.font = style.font;
+            tmp.color = style.color;
+        }
+        tmp.text = text;
+        tmp.fontSize = 22f;
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.raycastTarget = false;
+        y += height;
+        return tmp;
+    }
+
+    // Shows what's worn in the boxes. Only while the inventory is open, since the boxes aren't
+    // set up until they've been shown once.
+    private void RefreshBoxes()
+    {
+        if (setBox == null || (boxesShown && boxSet == WornSet && boxHelmet == WornHelmet)) return;
+        boxesShown = true;
+        boxSet = WornSet;
+        boxHelmet = WornHelmet;
+        ShowInBox(setBox, WornSet);
+        ShowInBox(helmetBox, WornHelmet);
+        reductionText.text = "Damage reduction\n" + DamageReduction.ToString("0") + "%";
+    }
+
+    private static void ShowInBox(Slot box, Armour piece)
+    {
+        if (piece == null)
+        {
+            box.ClearSlot();
+            return;
+        }
+        box.SetItem(piece, 1);
+        // SetItem makes the picture as big as the item is in the grid, so shrink it to fit the box.
+        RectTransform icon = box.iconImage.rectTransform;
+        icon.anchorMin = Vector2.zero;
+        icon.anchorMax = Vector2.one;
+        icon.pivot = new Vector2(0.5f, 0.5f);
+        icon.anchoredPosition = Vector2.zero;
+        icon.sizeDelta = new Vector2(-10f, -10f);
+        box.iconImage.preserveAspect = true;
+        box.iconImage.color = Color.white;
     }
 }
