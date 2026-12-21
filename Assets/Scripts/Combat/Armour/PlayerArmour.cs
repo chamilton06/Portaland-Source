@@ -336,7 +336,7 @@ public class PlayerArmour : MonoBehaviour
         Slot template = inventory.InventorySlots[0];
         GridLayoutGroup grid = inventory.inventorySlotParent.GetComponent<GridLayoutGroup>();
         Vector2 boxSize = grid != null ? grid.cellSize : new Vector2(100f, 100f);
-        TextMeshProUGUI textStyle = template.GetComponentInChildren<TextMeshProUGUI>(true);
+        ItemInfoPanel info = inventory.infoPanel;
 
         var panel = new GameObject("Armour Boxes", typeof(RectTransform), typeof(LayoutElement));
         panel.GetComponent<LayoutElement>().ignoreLayout = true;
@@ -346,29 +346,76 @@ public class PlayerArmour : MonoBehaviour
         rect.pivot = new Vector2(1f, 1f);
         rect.anchoredPosition = boxesOffset;
 
-        // Same background as the item info panel, if there is one.
-        Image infoBackground = inventory.infoPanel != null ? inventory.infoPanel.GetComponent<Image>() : null;
-        if (infoBackground != null)
+        // Everything is copied from Uliana's inventory UI so it matches: the paper background and
+        // gold border from the item info panel, its fonts for the text, and a grid Cell and Slot
+        // for each box. The beige squares in the grid are Cells in its Backdrop, drawn behind the
+        // see-through Slots, so each box gets a Cell behind it too.
+        Transform backdrop = inventory.inventorySlotParent.transform.Find("Backdrop");
+        Transform cell = backdrop != null && backdrop.childCount > 0 ? backdrop.GetChild(0) : null;
+        Transform infoPanel = info != null && info.panelRoot != null ? info.panelRoot.transform : null;
+        Image paper = infoPanel != null ? infoPanel.GetComponent<Image>() : null;
+        Transform border = infoPanel != null ? infoPanel.Find("Border") : null;
+        if (paper != null)
         {
             Image background = panel.AddComponent<Image>();
-            background.sprite = infoBackground.sprite;
-            background.type = infoBackground.type;
-            background.color = infoBackground.color;
+            background.sprite = paper.sprite;
+            background.type = paper.type;
+            background.color = paper.color;
             background.raycastTarget = false;
         }
+        else if (cell != null) MakeCell(rect, cell, Vector2.zero, Vector2.zero, true);
+        if (border != null) Stretch(rect, border);
 
-        float y = 12f;
-        MakeText(rect, textStyle, "Armour", ref y);
-        setBox = MakeBox(rect, template, boxSize, ref y);
-        MakeText(rect, textStyle, "Helmet", ref y);
-        helmetBox = MakeBox(rect, template, boxSize, ref y);
-        reductionText = MakeText(rect, textStyle, "", ref y, 112f);
-        rect.sizeDelta = new Vector2(boxSize.x + 120f, y + 12f);
+        TextMeshProUGUI titleStyle = info != null ? info.nameText : null;
+        TextMeshProUGUI statsStyle = info != null ? info.statsText : null;
+        float y = 20f;
+        MakeText(rect, titleStyle, "Armour", 26f, ref y);
+        setBox = MakeBox(rect, template, cell, boxSize, ref y);
+        MakeText(rect, titleStyle, "Helmet", 26f, ref y);
+        helmetBox = MakeBox(rect, template, cell, boxSize, ref y);
+        reductionText = MakeText(rect, statsStyle, "", 20f, ref y, 104f);
+        rect.sizeDelta = new Vector2(boxSize.x + 110f, y + 20f);
+    }
+
+    // A copy of the info panel's border, stretched over the whole panel.
+    private static void Stretch(RectTransform parent, Transform template)
+    {
+        var rect = (RectTransform)Instantiate(template, parent, false);
+        rect.name = "Border";
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = Vector2.zero;
+        foreach (Graphic graphic in rect.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
+    }
+
+    // A copy of a backdrop Cell. Stretched to fill the parent, or a box-sized one at the given spot.
+    private static void MakeCell(RectTransform parent, Transform template, Vector2 position, Vector2 size, bool stretch)
+    {
+        var rect = (RectTransform)Instantiate(template, parent, false);
+        rect.name = stretch ? "Background" : "Cell";
+        if (stretch)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = Vector2.zero;
+        }
+        else
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+        }
+        foreach (Graphic graphic in rect.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
     }
 
     // A copy of an inventory slot, without the dragging and the big item frame.
-    private static Slot MakeBox(RectTransform parent, Slot template, Vector2 size, ref float y)
+    private static Slot MakeBox(RectTransform parent, Slot template, Transform cell, Vector2 size, ref float y)
     {
+        if (cell != null) MakeCell(parent, cell, new Vector2(0f, -y), size, false);   // behind the box
         Slot box = Instantiate(template, parent, false);
         box.name = "Armour Box";
         SlotFootprint footprint = box.GetComponent<SlotFootprint>();
@@ -396,26 +443,26 @@ public class PlayerArmour : MonoBehaviour
         return box;
     }
 
-    private static TextMeshProUGUI MakeText(RectTransform parent, TextMeshProUGUI style, string text, ref float y, float height = 30f)
+    // A copy of one of the info panel's texts (so same font, colour and look) with new words.
+    private static TextMeshProUGUI MakeText(RectTransform parent, TextMeshProUGUI style, string text, float size, ref float y, float height = 34f)
     {
-        var label = new GameObject(text + " Label", typeof(RectTransform));
-        var rect = (RectTransform)label.transform;
+        TextMeshProUGUI tmp = style != null
+            ? Instantiate(style, parent, false)
+            : new GameObject("Text", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        tmp.name = text + " Label";
+        tmp.gameObject.SetActive(true);
+        var rect = tmp.rectTransform;
         rect.SetParent(parent, false);
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = new Vector2(1f, 1f);
         rect.pivot = new Vector2(0.5f, 1f);
         rect.anchoredPosition = new Vector2(0f, -y);
-        rect.sizeDelta = new Vector2(-12f, height);
+        rect.sizeDelta = new Vector2(-16f, height);
+        rect.localScale = Vector3.one;
 
-        var tmp = label.AddComponent<TextMeshProUGUI>();
-        if (style != null)
-        {
-            tmp.font = style.font;
-            tmp.color = style.color;
-        }
         tmp.text = text;
-        tmp.fontSize = 22f;
-        tmp.fontStyle = FontStyles.Bold;
+        tmp.fontSize = size;
+        tmp.enableAutoSizing = false;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.raycastTarget = false;
         y += height;
