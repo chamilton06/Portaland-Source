@@ -79,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
 
     private PlayerCombat combat;
     private PlayerDefence defence;
+    private PlayerArmour armour;      // heavy armour makes the roll slower and cost more
     private Vector3 rollDirection;
     private float rollStartedAt;
     private float nextRollAt;
@@ -108,6 +109,7 @@ public class PlayerMovement : MonoBehaviour
         standingControllerCenter = controller.center;
         combat = GetComponent<PlayerCombat>();
         defence = GetComponent<PlayerDefence>();
+        armour = GetComponent<PlayerArmour>();
     }
 
     private void Start()
@@ -172,7 +174,7 @@ public class PlayerMovement : MonoBehaviour
             && Mathf.Abs(transform.localScale.y - baseScaleY) < 0.01f
             && (!resizeControllerForCrouch || Mathf.Abs(controller.height - standingControllerHeight) < 0.01f)
             && (combat == null || (!combat.inventoryOpen && !combat.IsAttacking))
-            && (stats == null || stats.TryUseStamina(rollStaminaCost)))
+            && (stats == null || stats.TryUseStamina(rollStaminaCost * (armour != null ? armour.RollStaminaMultiplier : 1f))))
         {
             IsRolling = true;
             rollStartedAt = Time.time;
@@ -197,7 +199,7 @@ public class PlayerMovement : MonoBehaviour
         if (IsRolling)
         {
             IsSprinting = false;
-            horizontal = rollDirection * rollSpeed;
+            horizontal = rollDirection * rollSpeed * (armour != null ? armour.RollSpeedMultiplier : 1f);
             // Do not carry boosted roll speed into normal airborne movement.
             airVelocity = rollDirection * walkSpeed;
             airSpeedCap = walkSpeed;

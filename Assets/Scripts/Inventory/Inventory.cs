@@ -231,6 +231,33 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    // put one item back in a free spot without counting as picking it up (taking armour off),
+    // so quests + journal dont fire again. false if theres no room
+    public bool PutBack(Item item)
+    {
+        foreach (Slot slot in inventorySlots)
+        {
+            if (slot.HasItem() && slot.GetItem() == item && slot.GetAmount() < item.maxStackSize)
+            {
+                slot.AddAmount(1);
+                RetargetHotbar(null, null);
+                return true;
+            }
+        }
+
+        foreach (Slot slot in inventorySlots)
+        {
+            if (!slot.HasItem() && CheckValidSlotForItem(slot, item))
+            {
+                slot.SetItem(item, 1);
+                RefreshBlocked();
+                RetargetHotbar(null, null);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // take some off a slot (crafting, eating, dropping), keeps grid + hotbar + info panel right
     public void RemoveFromSlot(Slot slot, int amount)
     {
