@@ -44001,6 +44001,8 @@ MonoBehaviour:
   damage: 1
   terrainResources: {fileID: 0}
   inventory: {fileID: 1452135253}
+  hitPrefab: {fileID: 3830096386034663747, guid: 0f93f558c7c4a46aca24e9ef01155ab8, type: 3}
+  hitHeight: 1
 --- !u!114 &1913253715
 MonoBehaviour:
   m_ObjectHideFlags: 0
