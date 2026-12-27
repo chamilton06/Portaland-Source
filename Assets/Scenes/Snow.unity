@@ -20354,14 +20354,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   types:
-  - name: Tall Triple Tree
+  - name: Dark Tree
     prototypeIndex: 0
     requiredTool: 1
     drops:
     - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-      min: 10
-      max: 15
-    health: 30
+      min: 2
+      max: 3
+    health: 3
+  - name: Bush
+    prototypeIndex: 1
+    requiredTool: 1
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 1
+      max: 2
+    health: 2
+  - name: Dead Tree 1
+    prototypeIndex: 2
+    requiredTool: 1
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 5
+      max: 8
+    health: 5
+  - name: Dead Tree 2
+    prototypeIndex: 3
+    requiredTool: 1
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 5
+      max: 8
+    health: 5
+  - name: Dead Tree 3
+    prototypeIndex: 4
+    requiredTool: 1
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 5
+      max: 8
+    health: 5
 --- !u!1001 &1375033178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30706,7 +30738,7 @@ MonoBehaviour:
   currentTool: 0
   range: 2.5
   damage: 1
-  terrainResources: {fileID: 1372295438}
+  terrainResources: {fileID: 0}
   inventory: {fileID: 1259736279}
   hitPrefab: {fileID: 3830096386034663747, guid: 0f93f558c7c4a46aca24e9ef01155ab8, type: 3}
   hitHeight: 1
