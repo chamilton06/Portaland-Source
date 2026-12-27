@@ -20258,6 +20258,7 @@ GameObject:
   - component: {fileID: 1372295437}
   - component: {fileID: 1372295436}
   - component: {fileID: 1372295435}
+  - component: {fileID: 1372295438}
   m_Layer: 0
   m_Name: Terrain
   m_TagString: Untagged
@@ -20340,6 +20341,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 98961542}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1372295438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372295434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5b7ed289da1a4dc48f5ba8f9ff0609e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  types:
+  - name: Tall Triple Tree
+    prototypeIndex: 0
+    requiredTool: 1
+    drops:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      min: 10
+      max: 15
+    health: 30
 --- !u!1001 &1375033178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30684,7 +30706,7 @@ MonoBehaviour:
   currentTool: 0
   range: 2.5
   damage: 1
-  terrainResources: {fileID: 0}
+  terrainResources: {fileID: 1372295438}
   inventory: {fileID: 1259736279}
   hitPrefab: {fileID: 3830096386034663747, guid: 0f93f558c7c4a46aca24e9ef01155ab8, type: 3}
   hitHeight: 1
