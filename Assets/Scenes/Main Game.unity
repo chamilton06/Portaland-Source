@@ -1425,7 +1425,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 361668741}
   m_HandleRect: {fileID: 361668740}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -44134,6 +44134,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wearKey: 55
   maxDamageReduction: 60
+  boxesOffset: {x: -40, y: 0}
+  mediumLoadFrom: 8
+  heavyLoadFrom: 15
+  mediumRollSpeed: 0.85
+  heavyRollSpeed: 0.65
+  mediumRollStamina: 1.25
+  heavyRollStamina: 1.6
   giveOnStart: []
 --- !u!1001 &1919695682
 PrefabInstance:
@@ -45280,7 +45287,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 273a48b9615b18248904765b7383a19b, type: 2}
+  - {fileID: 2100000, guid: ffade6f5e11214e6f9485d984f5024d7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
