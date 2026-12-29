@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6fce2978b3544e4f98babc7eb19ef56, type: 3}
+  m_Name: Gold
+  m_EditorClassIdentifier: 
+  itemName: Gold Ore
+  icon: {fileID: -7114265931773656404, guid: 581d3234f0f3d31409b0ff701c2d9093, type: 3}
+  maxStackSize: 25
+  inventorySize: {x: 1, y: 1}
+  shortDescription: A heavy chunk of rock, veined with gold.
+  weight: 0
+  maxDurability: 0
+  journalEntry: {fileID: 0}
+  itemPrefab: {fileID: 0}
+  handItemPrefab: {fileID: 0}

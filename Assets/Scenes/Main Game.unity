@@ -31524,6 +31524,9 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
       min: 1
       max: 2
+    - item: {fileID: 11400000, guid: e8abc2b60824c455bac71cf8648e43e1, type: 2}
+      min: 5
+      max: 8
     health: 7
   - name: Stone & Iron
     prototypeIndex: 7
@@ -31532,12 +31535,18 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
       min: 1
       max: 2
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      min: 3
+      max: 5
     health: 10
   - name: Stone & Gold
     prototypeIndex: 8
     requiredTool: 2
     drops:
     - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      min: 1
+      max: 2
+    - item: {fileID: 11400000, guid: 9a85685ad059d44d1bbb91eb8e0b55a5, type: 2}
       min: 1
       max: 2
     health: 15

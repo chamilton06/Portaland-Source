@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0b573701a5436641904040f647b8250, type: 3}
-  m_Name: Ironstone
+  m_Script: {fileID: 11500000, guid: e6fce2978b3544e4f98babc7eb19ef56, type: 3}
+  m_Name: Copper
   m_EditorClassIdentifier: 
-  itemName: Ironstone
-  icon: {fileID: -6613490888911143467, guid: d206b979a3ea7804f885c3ec89a8d7b3, type: 3}
+  itemName: Copper
+  icon: {fileID: 3097908494653693350, guid: 7f3a5868c2498cc4c88340ee70c1f2c1, type: 3}
   maxStackSize: 25
   inventorySize: {x: 1, y: 1}
-  shortDescription: Heavy grey ore streaked with rust. The backbone of any good blade.
+  shortDescription: Soft enough to bend, tough enough to be useful.
   weight: 0
   maxDurability: 0
   journalEntry: {fileID: 0}
