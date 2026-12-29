@@ -20,6 +20,7 @@ public class ItemAmount
 [Serializable]
 public class TradeOffer
 {
+    public string label;
     [Tooltip("What the player gives. Leave empty for a free item.")]
     public List<ItemAmount> cost = new List<ItemAmount>();
  

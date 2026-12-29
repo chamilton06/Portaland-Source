@@ -15,46 +15,67 @@ MonoBehaviour:
   shopName: Blacksmith
   greeting: I've stumbled across a few designs. Take a look!
   offers:
-  - cost:
-    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-      amount: 5
-    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
-      amount: 2
+  - label: Basic Axe (3)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 3
     reward:
     - item: {fileID: 11400000, guid: 546ec4cb451a8294a899facb99725251, type: 2}
       amount: 1
     stock: -1
-  - cost:
-    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
-      amount: 5
-    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
-      amount: 2
+  - label: Basic Pickaxe (3)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 3
     reward:
     - item: {fileID: 11400000, guid: b4004c7275fbf43b19fdceecc58bd812, type: 2}
       amount: 1
     stock: -1
-  - cost: []
+  - label: Basic Sword (5)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 5
     reward:
-    - item: {fileID: 11400000, guid: 7b41714f748a4e149cf09d56322fc28b, type: 2}
+    - item: {fileID: 11400000, guid: 58a5350011127374587b1082d2c31e48, type: 2}
       amount: 1
-    stock: 1
-  - cost: []
-    reward:
-    - item: {fileID: 11400000, guid: fb504101f0f942708ae868253407807a, type: 2}
-      amount: 1
-    stock: 1
-  - cost: []
-    reward:
-    - item: {fileID: 11400000, guid: cb01978881dc48559ee36b65ffa8d53c, type: 2}
-      amount: 1
-    stock: 1
-  - cost: []
-    reward:
-    - item: {fileID: 11400000, guid: e1ecb13216eb44cf98a4d9432cdb0f2e, type: 2}
-      amount: 1
-    stock: 1
-  - cost: []
+    stock: -1
+  - label: Dwarf Helmet (12)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 12
     reward:
     - item: {fileID: 11400000, guid: 92b356a3a75d4a779a7524df18b7cd7d, type: 2}
       amount: 1
-    stock: 1
+    stock: -1
+  - label: Great Helm (20)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 20
+    reward:
+    - item: {fileID: 11400000, guid: e1ecb13216eb44cf98a4d9432cdb0f2e, type: 2}
+      amount: 1
+    stock: -1
+  - label: Crusader Armour (40)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 40
+    reward:
+    - item: {fileID: 11400000, guid: 7b41714f748a4e149cf09d56322fc28b, type: 2}
+      amount: 1
+    stock: -1
+  - label: Solus Armour (80)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 80
+    reward:
+    - item: {fileID: 11400000, guid: fb504101f0f942708ae868253407807a, type: 2}
+      amount: 1
+    stock: -1
+  - label: Juggernaut Armour (150)
+    cost:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 150
+    reward:
+    - item: {fileID: 11400000, guid: cb01978881dc48559ee36b65ffa8d53c, type: 2}
+      amount: 1
+    stock: -1
