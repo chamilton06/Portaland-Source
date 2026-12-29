@@ -1928,7 +1928,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &190578285
 Transform:
   m_ObjectHideFlags: 0
@@ -1938,7 +1938,7 @@ Transform:
   m_GameObject: {fileID: 190578284}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 207, y: 0, z: 80}
+  m_LocalPosition: {x: 299.5, y: 0, z: 88.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4695,7 +4695,7 @@ Transform:
   m_GameObject: {fileID: 319923807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 155.4, y: 0, z: 98.8}
+  m_LocalPosition: {x: 197, y: 32.8, z: 135.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4717,8 +4717,8 @@ MonoBehaviour:
   - prefab: {fileID: 1602145583189173669, guid: b5060289d189f7743b3decdd09850eb3, type: 3}
     weight: 1
     nightOnly: 1
-  radius: 85
-  maxAlive: 3
+  radius: 25
+  maxAlive: 1
   fillInterval: 5
   respawnDelay: 120
   minPlayerDistance: 35
@@ -26750,7 +26750,7 @@ Transform:
   m_GameObject: {fileID: 1805940497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 169.8, y: 15.2, z: 96.7}
+  m_LocalPosition: {x: 156.3, y: 64.4, z: 69.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26771,7 +26771,7 @@ MonoBehaviour:
   fireflyPrefab: {fileID: 6010372642926797364, guid: 00c966b17b27a6b4180f74d52e0b3c6d, type: 3}
   fireflyItem: {fileID: 11400000, guid: 66f77117273b8d347a372bf6a7eed9c6, type: 2}
   count: 15
-  radius: 75
+  radius: 25
   minHeight: 0.5
   maxHeight: 3
   bob: 0.25
@@ -29026,7 +29026,7 @@ Transform:
   m_GameObject: {fileID: 1964578660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 198.3, y: 20, z: 184.7}
+  m_LocalPosition: {x: 196.9, y: 20, z: 188.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
