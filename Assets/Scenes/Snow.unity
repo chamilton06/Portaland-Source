@@ -4695,7 +4695,7 @@ Transform:
   m_GameObject: {fileID: 319923807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 338, y: 0, z: 220}
+  m_LocalPosition: {x: 155.4, y: 0, z: 98.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4717,7 +4717,7 @@ MonoBehaviour:
   - prefab: {fileID: 1602145583189173669, guid: b5060289d189f7743b3decdd09850eb3, type: 3}
     weight: 1
     nightOnly: 1
-  radius: 100
+  radius: 85
   maxAlive: 3
   fillInterval: 5
   respawnDelay: 120
@@ -8208,7 +8208,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &531373747
 Transform:
   m_ObjectHideFlags: 0
@@ -8501,7 +8501,7 @@ Transform:
   m_GameObject: {fileID: 568667957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 236, y: -10, z: 243}
+  m_LocalPosition: {x: 58.4, y: -10, z: 73.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8529,7 +8529,7 @@ MonoBehaviour:
   - prefab: {fileID: 4190772963398530052, guid: a4f9aa7a2a167c943bba4ad7de81da0d, type: 3}
     weight: 4
     nightOnly: 0
-  radius: 200
+  radius: 50
   maxAlive: 30
   fillInterval: 5
   respawnDelay: 120
@@ -26750,7 +26750,7 @@ Transform:
   m_GameObject: {fileID: 1805940497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 306.3, y: 2, z: 244.1}
+  m_LocalPosition: {x: 169.8, y: 15.2, z: 96.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26771,7 +26771,7 @@ MonoBehaviour:
   fireflyPrefab: {fileID: 6010372642926797364, guid: 00c966b17b27a6b4180f74d52e0b3c6d, type: 3}
   fireflyItem: {fileID: 11400000, guid: 66f77117273b8d347a372bf6a7eed9c6, type: 2}
   count: 15
-  radius: 100
+  radius: 75
   minHeight: 0.5
   maxHeight: 3
   bob: 0.25
@@ -29026,7 +29026,7 @@ Transform:
   m_GameObject: {fileID: 1964578660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 352, y: 20, z: 115}
+  m_LocalPosition: {x: 198.3, y: 20, z: 184.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29048,7 +29048,7 @@ MonoBehaviour:
   - prefab: {fileID: 8442762898095694337, guid: 4f15c75cec9ce0340b3afafcca0d470a, type: 3}
     weight: 1
     nightOnly: 0
-  radius: 100
+  radius: 30
   maxAlive: 3
   fillInterval: 3
   respawnDelay: 200
