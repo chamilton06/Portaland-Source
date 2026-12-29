@@ -20,6 +20,7 @@ public class TradeMenu : MonoBehaviour
     public TMP_Text titleText;
     public TMP_Text greetingText;
     public Transform rowContainer;   // has a Vertical Layout Group
+    public ScrollRect scrollRect;
     public TradeRow rowPrefab;
     public Button closeButton;
 
@@ -56,6 +57,13 @@ public class TradeMenu : MonoBehaviour
         greetingText.text = trader.shop.greeting;
         BuildRows();
         panel.SetActive(true);
+        
+        if (scrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            scrollRect.verticalNormalizedPosition = 1f;
+        }
+
         SetPlayerControl(false);
     }
 
@@ -132,12 +140,19 @@ public class TradeMenu : MonoBehaviour
 
         sb.Append("  →  ");
 
-        for (int i = 0; i < offer.reward.Count; i++)
+        if (!string.IsNullOrWhiteSpace(offer.label))
         {
-            var r = offer.reward[i];
-            if (r.item == null) continue;
-            if (i > 0) sb.Append(" + ");
-            sb.Append(r.amount > 1 ? $"{r.amount}× {r.item.name}" : r.item.name);
+            sb.Append(offer.label);
+        }
+        else
+        {
+            for (int i = 0; i < offer.reward.Count; i++)
+            {
+                var r = offer.reward[i];
+                if (r.item == null) continue;
+                if (i > 0) sb.Append(" + ");
+                sb.Append(r.amount > 1 ? $"{r.amount}× {r.item.name}" : r.item.name);
+            }
         }
 
         if (stock == 0) sb.Append("  (sold out)");
