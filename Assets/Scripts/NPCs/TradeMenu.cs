@@ -148,25 +148,12 @@ public class TradeMenu : MonoBehaviour
             if (i > 0) sb.Append(" + ");
             int have = Trader.inventory.CountItem(c.item);
             string col = ColorUtility.ToHtmlStringRGB(have >= c.amount ? haveColor : missingColor);
-            sb.Append($"<color=#{col}>{c.item.name} {have}/{c.amount}</color>");
+            sb.Append($"<color=#{col}>{c.item.itemName} {have}/{c.amount}</color>");
         }
 
         sb.Append("  →  ");
 
-        if (!string.IsNullOrWhiteSpace(offer.label))
-        {
-            sb.Append(offer.label);
-        }
-        else
-        {
-            for (int i = 0; i < offer.reward.Count; i++)
-            {
-                var r = offer.reward[i];
-                if (r.item == null) continue;
-                if (i > 0) sb.Append(" + ");
-                sb.Append(r.amount > 1 ? $"{r.amount}× {r.item.name}" : r.item.name);
-            }
-        }
+        sb.Append(offer.reward[0].item.itemName);
 
         if (stock == 0) sb.Append("  (sold out)");
         else if (stock > 0) sb.Append($"  ({stock} left)");
