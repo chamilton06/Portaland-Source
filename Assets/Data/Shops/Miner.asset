@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4217451ef20284d378781da177fa991d, type: 3}
+  m_Name: Miner
+  m_EditorClassIdentifier: 
+  shopName: Mining
+  greeting: Sell your resources here.
+  offers:
+  - label: Wood
+    cost:
+    - item: {fileID: 11400000, guid: e69638ed43f4f41b0a1cf808fed094f1, type: 2}
+      amount: 25
+    reward:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 1
+    stock: -1
+  - label: Stone
+    cost:
+    - item: {fileID: 11400000, guid: 22a0f8170b1584d7aacbe95dde1498f3, type: 2}
+      amount: 20
+    reward:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 1
+    stock: -1
+  - label: Copper
+    cost:
+    - item: {fileID: 11400000, guid: e8abc2b60824c455bac71cf8648e43e1, type: 2}
+      amount: 10
+    reward:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 1
+    stock: -1
+  - label: Iron
+    cost:
+    - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
+      amount: 5
+    reward:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 1
+    stock: -1
+  - label: Gold
+    cost:
+    - item: {fileID: 11400000, guid: 9a85685ad059d44d1bbb91eb8e0b55a5, type: 2}
+      amount: 1
+    reward:
+    - item: {fileID: 11400000, guid: ac06f3d0c1ea647478294bfac9268414, type: 2}
+      amount: 1
+    stock: -1
