@@ -84,9 +84,22 @@ public class TradeMenu : MonoBehaviour
             var row = Instantiate(rowPrefab, rowContainer);
             int index = i;   // captured copy for the lambda
             row.button.onClick.AddListener(() => Trade(index));
+
+            var offer = Trader.shop.offers[i];
+            SetIcon(row.costIcon, offer.cost);
+            SetIcon(row.rewardIcon, offer.reward);
+
             rows.Add(row);
         }
         Refresh();
+    }
+
+    void SetIcon(Image image, List<ItemAmount> items)
+    {
+        if (image == null) return;
+        Sprite sprite = items.Count > 0 && items[0].item != null ? items[0].item.icon : null;
+        image.sprite = sprite;
+        image.gameObject.SetActive(sprite != null);
     }
 
     void Refresh()

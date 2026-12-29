@@ -13,4 +13,7 @@ public class TradeRow : MonoBehaviour
 {
     public TMP_Text label;
     public Button button;
+
+    public Image costIcon;
+    public Image rewardIcon;
 }
