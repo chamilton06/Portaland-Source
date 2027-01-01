@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1425,7 +1425,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 361668741}
   m_HandleRect: {fileID: 361668740}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -28560,6 +28560,8 @@ GameObject:
   - component: {fileID: 1313025760}
   - component: {fileID: 1313025768}
   - component: {fileID: 1313025767}
+  - component: {fileID: 1313025769}
+  - component: {fileID: 1313025770}
   m_Layer: 5
   m_Name: UIManager
   m_TagString: Untagged
@@ -28688,11 +28690,8 @@ MonoBehaviour:
   journalRoot: {fileID: 113110341}
   pauseGameWhileOpen: 1
   inventory: {fileID: 1452135253}
-  entries:
-  - {fileID: 11400000, guid: 6d620c664d27fdb4ca27420ee127b4eb, type: 2}
-  - {fileID: 11400000, guid: bc1c02f7f4572544fb731d9c2bb7bae5, type: 2}
-  - {fileID: 11400000, guid: a684df0a7d4b90541a7c35d4567127e2, type: 2}
-  - {fileID: 11400000, guid: 34f1a481d5919e14a8919290f22b3a0d, type: 2}
+  database: {fileID: 11400000, guid: 833799e185e44ef419d3a30304cc1e83, type: 2}
+  entries: []
   tabButtons:
   - {fileID: 1818992046}
   - {fileID: 1870522784}
@@ -28757,6 +28756,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93d1faa19ed714370a16b6860018ac33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1313025769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313025758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa83ff8d3a0f8b4e885b39269d533ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  journal: {fileID: 1313025765}
+  inventory: {fileID: 1452135253}
+  card: {fileID: 1313025770}
+--- !u!114 &1313025770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313025758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f446ee9b8bc1242479ecf0a1a0897117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  journal: {fileID: 1313025765}
+  cardSize: {x: 600, y: 338}
+  cardPosition: {x: 0, y: 120}
+  showTime: 3.5
+  fadeTime: 0.3
+  inkColor: {r: 0.2, g: 0.15, b: 0.1, a: 1}
+  titleColor: {r: 0.39, g: 0.09, b: 0.09, a: 1}
+  slotColor: {r: 0.2, g: 0.15, b: 0.1, a: 0.15}
 --- !u!1 &1317328507
 GameObject:
   m_ObjectHideFlags: 0

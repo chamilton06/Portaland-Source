@@ -10,6 +10,8 @@ public class JournalUI : MonoBehaviour
     public bool pauseGameWhileOpen = true;
     public Inventory inventory;
 
+    public JournalDatabase database;            // shared list, same in every scene
+
     public List<JournalEntry> entries = new List<JournalEntry>();
 
     public Button[] tabButtons;                 // same order as JournalTab enum
@@ -31,7 +33,7 @@ public class JournalUI : MonoBehaviour
 
     private readonly HashSet<JournalEntry> unlocked = new HashSet<JournalEntry>();
     private readonly HashSet<JournalEntry> unread = new HashSet<JournalEntry>();
-    private readonly Dictionary<Item, JournalEntry> autoEntries = new Dictionary<Item, JournalEntry>();
+    private static readonly Dictionary<Item, JournalEntry> autoEntries = new Dictionary<Item, JournalEntry>();
     private readonly Dictionary<JournalEntry, TextMeshProUGUI> entryLabels = new Dictionary<JournalEntry, TextMeshProUGUI>();
     private string[] tabNames;
     private JournalTab currentTab = JournalTab.Notes;
@@ -40,12 +42,15 @@ public class JournalUI : MonoBehaviour
 
     void Awake()
     {
-        // grab every entry + quest in Resources/Journal, no hand filling the list
-        foreach (JournalEntry entry in Resources.LoadAll<JournalEntry>("Journal"))
+        // grab everything from the shared list
+        if (database != null)
         {
-            if (!entries.Contains(entry))
+            foreach (JournalEntry entry in database.entries)
             {
-                entries.Add(entry);
+                if (entry != null && !entries.Contains(entry))
+                {
+                    entries.Add(entry);
+                }
             }
         }
 
@@ -55,6 +60,12 @@ public class JournalUI : MonoBehaviour
             {
                 unlocked.Add(entry);
             }
+        }
+
+        // bring back pages found before the scene reloaded
+        foreach (JournalEntry page in RunState.foundPages)
+        {
+            Unlock(page);
         }
 
         tabNames = new string[tabButtons.Length];
@@ -169,7 +180,7 @@ public class JournalUI : MonoBehaviour
     }
 
     // any entry or quest, adds it as NEW! with the popup
-    public void DiscoverEntry(JournalEntry entry)
+    public void DiscoverEntry(JournalEntry entry, bool showToast = true)
     {
         if (entry == null || unlocked.Contains(entry))
         {
@@ -179,11 +190,20 @@ public class JournalUI : MonoBehaviour
         Unlock(entry);
         unread.Add(entry);
 
-        if (toast != null)
+        // quests reset with the scene so dont keep those
+        if (!(entry is Quest)) RunState.foundPages.Add(entry);
+
+        if (showToast && toast != null)
         {
             // separate message for Quests
             toast.Show((entry is Quest ? "New quest: " : "Journal updated: "), entry.title);
         }
+    }
+
+    // just the NEW! tag
+    public void MarkNew(JournalEntry entry)
+    {
+        if (entry != null) unread.Add(entry);
     }
 
     public void Unlock(JournalEntry entry)
@@ -212,7 +232,8 @@ public class JournalUI : MonoBehaviour
         JournalEntry first = null;
         foreach (JournalEntry entry in entries)
         {
-            if (entry == null || entry.tab != tab || !unlocked.Contains(entry))
+            // locked recipes show as ??? once we found an ingredient
+            if (entry == null || entry.tab != tab || (!unlocked.Contains(entry) && !RecipeUnlocker.HasClue(entry)))
             {
                 continue;
             }
@@ -266,6 +287,8 @@ public class JournalUI : MonoBehaviour
         //entryText.text = entry.loreText;
         entryText.text = entry.GetPageText();
         entryPicture.sprite = entry.picture;
+        bool locked = entry is Recipe recipe && !RecipeUnlocker.IsUnlocked(recipe);
+        entryPicture.color = locked ? Color.black : Color.white;   // silhouette
         entryPicture.gameObject.SetActive(entry.picture != null);
         RefreshLabels();
     }

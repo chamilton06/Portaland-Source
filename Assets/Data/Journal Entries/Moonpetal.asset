@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Moonpetal
   m_EditorClassIdentifier: 
   title: Moonpetal
-  tab: 0
+  tab: 2
   picture: {fileID: -8626398517072026418, guid: 8ec048f4c4455354fa44d6353040ac55, type: 3}
   loreText: "Moonpetals open only under moonlight and close the moment dawn touches
     them. In the dark they give off a soft silver glow, and lost travellers have

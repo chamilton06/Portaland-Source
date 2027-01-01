@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5973,6 +5973,8 @@ GameObject:
   - component: {fileID: 378588399}
   - component: {fileID: 378588398}
   - component: {fileID: 378588397}
+  - component: {fileID: 378588404}
+  - component: {fileID: 378588405}
   m_Layer: 5
   m_Name: UIManager
   m_TagString: Untagged
@@ -6129,11 +6131,8 @@ MonoBehaviour:
   journalRoot: {fileID: 247155071}
   pauseGameWhileOpen: 1
   inventory: {fileID: 622467655}
-  entries:
-  - {fileID: 11400000, guid: 6d620c664d27fdb4ca27420ee127b4eb, type: 2}
-  - {fileID: 11400000, guid: bc1c02f7f4572544fb731d9c2bb7bae5, type: 2}
-  - {fileID: 11400000, guid: a684df0a7d4b90541a7c35d4567127e2, type: 2}
-  - {fileID: 11400000, guid: 34f1a481d5919e14a8919290f22b3a0d, type: 2}
+  database: {fileID: 11400000, guid: 833799e185e44ef419d3a30304cc1e83, type: 2}
+  entries: []
   tabButtons:
   - {fileID: 638946621}
   - {fileID: 682045394}
@@ -6170,6 +6169,41 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &378588404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378588395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa83ff8d3a0f8b4e885b39269d533ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  journal: {fileID: 378588402}
+  inventory: {fileID: 622467655}
+  card: {fileID: 378588405}
+--- !u!114 &378588405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378588395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f446ee9b8bc1242479ecf0a1a0897117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  journal: {fileID: 378588402}
+  cardSize: {x: 600, y: 338}
+  cardPosition: {x: 0, y: 120}
+  showTime: 3.5
+  fadeTime: 0.3
+  inkColor: {r: 0.2, g: 0.15, b: 0.1, a: 1}
+  titleColor: {r: 0.39, g: 0.09, b: 0.09, a: 1}
+  slotColor: {r: 0.2, g: 0.15, b: 0.1, a: 0.15}
 --- !u!1001 &379508661
 PrefabInstance:
   m_ObjectHideFlags: 0

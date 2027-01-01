@@ -20,7 +20,7 @@ MonoBehaviour:
     and watch the water warm without fire. Pour it into clean glass and seal it quickly,
     before the warmth escapes.\u201D\n\nSimple enough for any traveller to brew by
     a campfire, and worth more than gold when the road turns dangerous."
-  startsUnlocked: 1
+  startsUnlocked: 0
   result: {fileID: 11400000, guid: 74f429f27220ac441a99e97a5ffe761e, type: 2}
   resultAmount: 1
   ingredients:
@@ -30,3 +30,4 @@ MonoBehaviour:
     amount: 1
   - item: {fileID: 11400000, guid: 6d3f966569f8ba942875ba2ef119eadb, type: 2}
     amount: 2
+  hint: Two plants and something to pour them in.
