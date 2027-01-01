@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // pick up every ingredient once = recipe unlocks
@@ -23,6 +24,7 @@ public class RecipeUnlocker : MonoBehaviour
         if (item == null || !RunState.foundItems.Add(item)) return;
         if (journal == null || journal.database == null) return;
 
+        List<Recipe> stillLocked = new List<Recipe>();
         foreach (JournalEntry entry in journal.database.entries)
         {
             Recipe recipe = entry as Recipe;
@@ -32,11 +34,14 @@ public class RecipeUnlocker : MonoBehaviour
             {
                 Unlock(recipe);
             }
-            else if (card != null)
+            else
             {
-                card.ShowFound(recipe);
+                stillLocked.Add(recipe);
             }
         }
+
+        // one card, no matter how many recipes use it
+        if (card != null && stillLocked.Count > 0) card.ShowFound(item, stillLocked);
     }
 
     public void Unlock(Recipe recipe)

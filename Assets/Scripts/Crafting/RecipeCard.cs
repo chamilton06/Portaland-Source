@@ -16,25 +16,26 @@ public class RecipeCard : MonoBehaviour
     public Color titleColor = new Color(0.39f, 0.09f, 0.09f);
     public Color slotColor = new Color(0.2f, 0.15f, 0.1f, 0.15f);
 
-    private readonly Queue<(Recipe recipe, bool unlocked)> waiting = new Queue<(Recipe, bool)>();
+    // item = ingredient we just found, null = recipe unlocked
+    private readonly Queue<(Item item, List<Recipe> recipes)> waiting = new Queue<(Item, List<Recipe>)>();
     private RectTransform card;
     private RectTransform content;   // wiped for every card
     private CanvasGroup group;
     private bool running;
 
-    public void ShowFound(Recipe recipe)
+    public void ShowFound(Item item, List<Recipe> recipes)
     {
-        Add(recipe, false);
+        Add(item, recipes);
     }
 
     public void ShowUnlocked(Recipe recipe)
     {
-        Add(recipe, true);
+        Add(null, new List<Recipe> { recipe });
     }
 
-    void Add(Recipe recipe, bool unlocked)
+    void Add(Item item, List<Recipe> recipes)
     {
-        waiting.Enqueue((recipe, unlocked));
+        waiting.Enqueue((item, recipes));
         if (!running) StartCoroutine(Play());
     }
 
@@ -47,13 +48,18 @@ public class RecipeCard : MonoBehaviour
 
         while (waiting.Count > 0)
         {
-            (Recipe recipe, bool unlocked) next = waiting.Dequeue();
+            (Item item, List<Recipe> recipes) next = waiting.Dequeue();
+            bool unlocked = next.item == null;
 
-            // unlocked while this one was waiting, skip to the unlock card
-            if (!next.unlocked && RecipeUnlocker.IsUnlocked(next.recipe)) continue;
+            // drop any that unlocked while this card was waiting
+            if (!unlocked)
+            {
+                next.recipes.RemoveAll(RecipeUnlocker.IsUnlocked);
+                if (next.recipes.Count == 0) continue;
+            }
 
-            Fill(next.recipe, next.unlocked);
-            if (next.unlocked) CombatAudio.Play(CombatSound.Victory, Vector3.zero);   // same as boss kill
+            Fill(next.item, next.recipes);
+            if (unlocked) CombatAudio.Play(CombatSound.Victory, Vector3.zero);   // same as boss kill
 
             yield return Fade(0f, 1f);
             yield return new WaitForSecondsRealtime(showTime);
@@ -93,18 +99,26 @@ public class RecipeCard : MonoBehaviour
         group.interactable = false;
     }
 
-    void Fill(Recipe recipe, bool unlocked)
+    void Fill(Item item, List<Recipe> recipes)
     {
         if (content != null) Destroy(content.gameObject);
         content = MakeRect("Content", card, Vector2.zero, cardSize);
         float textWidth = cardSize.x - 90f;
+        Recipe recipe = recipes[0];
 
-        if (unlocked)
+        if (item == null)
         {
             MakeText("Recipe unlocked!", new Vector2(0f, 122f), new Vector2(textWidth, 44f), 32f, titleColor);
             MakeIcon(content, recipe.result != null ? recipe.result.icon : recipe.picture, new Vector2(0f, 46f), 92f);
             MakeText(recipe.GetDisplayTitle(), new Vector2(0f, -24f), new Vector2(textWidth, 36f), 26f, inkColor);
             MakeRow(recipe, true, -92f, 64f);
+        }
+        else if (recipes.Count > 1)
+        {
+            MakeText("New ingredient found", new Vector2(0f, 112f), new Vector2(textWidth, 44f), 30f, titleColor);
+            MakeIcon(content, item.icon, new Vector2(0f, 36f), 92f);
+            MakeText(item.itemName, new Vector2(0f, -34f), new Vector2(textWidth, 36f), 26f, inkColor);
+            MakeText("<i>Used in " + recipes.Count + " recipes. Check your journal.</i>", new Vector2(0f, -92f), new Vector2(textWidth, 50f), 22f, inkColor);
         }
         else
         {
