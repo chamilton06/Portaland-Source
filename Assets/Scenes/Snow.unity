@@ -2349,13 +2349,8 @@ MonoBehaviour:
   journalRoot: {fileID: 1504839732}
   pauseGameWhileOpen: 1
   inventory: {fileID: 1259736279}
-  entries:
-  - {fileID: 11400000, guid: 6d620c664d27fdb4ca27420ee127b4eb, type: 2}
-  - {fileID: 11400000, guid: bc1c02f7f4572544fb731d9c2bb7bae5, type: 2}
-  - {fileID: 11400000, guid: a684df0a7d4b90541a7c35d4567127e2, type: 2}
-  - {fileID: 11400000, guid: 34f1a481d5919e14a8919290f22b3a0d, type: 2}
-  - {fileID: 11400000, guid: 6101ab08387e379459fa8822aede3882, type: 2}
-  - {fileID: 11400000, guid: 2d328d3478ffa47529d2acf25e7b9ab2, type: 2}
+  database: {fileID: 11400000, guid: 833799e185e44ef419d3a30304cc1e83, type: 2}
+  entries: []
   tabButtons:
   - {fileID: 672896869}
   - {fileID: 1095108202}

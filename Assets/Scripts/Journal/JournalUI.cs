@@ -10,6 +10,8 @@ public class JournalUI : MonoBehaviour
     public bool pauseGameWhileOpen = true;
     public Inventory inventory;
 
+    public JournalDatabase database;            // shared list, same in every scene
+
     public List<JournalEntry> entries = new List<JournalEntry>();
 
     public Button[] tabButtons;                 // same order as JournalTab enum
@@ -40,12 +42,15 @@ public class JournalUI : MonoBehaviour
 
     void Awake()
     {
-        // grab every entry + quest in Resources/Journal, no hand filling the list
-        foreach (JournalEntry entry in Resources.LoadAll<JournalEntry>("Journal"))
+        // grab everything from the shared list
+        if (database != null)
         {
-            if (!entries.Contains(entry))
+            foreach (JournalEntry entry in database.entries)
             {
-                entries.Add(entry);
+                if (entry != null && !entries.Contains(entry))
+                {
+                    entries.Add(entry);
+                }
             }
         }
 

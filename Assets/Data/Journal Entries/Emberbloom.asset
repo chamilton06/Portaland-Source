@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Emberbloom
   m_EditorClassIdentifier: 
   title: Emberbloom
-  tab: 0
+  tab: 2
   picture: {fileID: 1230072411722605195, guid: 13b5fced25b9bd34799621076e75ef35, type: 3}
   loreText: "Emberbloom grows where the old monuments once drew their power, as if
     the ground still remembers the fire that passed through it. Travellers say the
