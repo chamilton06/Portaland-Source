@@ -33,7 +33,7 @@ public class JournalUI : MonoBehaviour
 
     private readonly HashSet<JournalEntry> unlocked = new HashSet<JournalEntry>();
     private readonly HashSet<JournalEntry> unread = new HashSet<JournalEntry>();
-    private readonly Dictionary<Item, JournalEntry> autoEntries = new Dictionary<Item, JournalEntry>();
+    private static readonly Dictionary<Item, JournalEntry> autoEntries = new Dictionary<Item, JournalEntry>();
     private readonly Dictionary<JournalEntry, TextMeshProUGUI> entryLabels = new Dictionary<JournalEntry, TextMeshProUGUI>();
     private string[] tabNames;
     private JournalTab currentTab = JournalTab.Notes;
@@ -60,6 +60,12 @@ public class JournalUI : MonoBehaviour
             {
                 unlocked.Add(entry);
             }
+        }
+
+        // bring back pages found before the scene reloaded
+        foreach (JournalEntry page in RunState.foundPages)
+        {
+            Unlock(page);
         }
 
         tabNames = new string[tabButtons.Length];
@@ -183,6 +189,9 @@ public class JournalUI : MonoBehaviour
 
         Unlock(entry);
         unread.Add(entry);
+
+        // quests reset with the scene so dont keep those
+        if (!(entry is Quest)) RunState.foundPages.Add(entry);
 
         if (toast != null)
         {

@@ -29,6 +29,7 @@ public class MainMenu : MonoBehaviour
 
     public void NewGame()
     {
+        RunState.Clear();
         SceneManager.LoadScene(gameScene);
     }
 
