@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Wheel
   m_EditorClassIdentifier: 
   title: Wheel
-  tab: 0
-  picture: {fileID: 0}
+  tab: 3
+  picture: {fileID: 21300000, guid: f14003e40665043aeb05504dd421e51a, type: 3}
   loreText: A sturdy, circular wheel.
-  startsUnlocked: 1
+  startsUnlocked: 0
   result: {fileID: 11400000, guid: 0c24483886faa42098bab75e5d68ada2, type: 2}
   resultAmount: 1
   ingredients:
@@ -24,3 +24,4 @@ MonoBehaviour:
     amount: 5
   - item: {fileID: 11400000, guid: 7d2ae8468c1169a46a6ea1b51ef5027f, type: 2}
     amount: 2
+  hint: Strong timber, and something heavy from the rocks.

@@ -14,6 +14,8 @@ public class Recipe : JournalEntry
     public Item result;
     public int resultAmount = 1;
     public List<Ingredient> ingredients = new List<Ingredient>();
+    [TextArea(2, 4)]
+    public string hint;   // shows while its locked
 
     // recipes always live in the crafting tab
     void OnEnable()

@@ -19,6 +19,6 @@ MonoBehaviour:
   shortDescription: A pale flower that turns towards the moon instead of the sun.
   weight: 0
   maxDurability: 0
-  journalEntry: {fileID: 0}
+  journalEntry: {fileID: 11400000, guid: e7fdb56f65bd28648a0afa2082283fe3, type: 2}
   itemPrefab: {fileID: 0}
   handItemPrefab: {fileID: 0}

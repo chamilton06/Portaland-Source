@@ -180,7 +180,7 @@ public class JournalUI : MonoBehaviour
     }
 
     // any entry or quest, adds it as NEW! with the popup
-    public void DiscoverEntry(JournalEntry entry)
+    public void DiscoverEntry(JournalEntry entry, bool showToast = true)
     {
         if (entry == null || unlocked.Contains(entry))
         {
@@ -193,7 +193,7 @@ public class JournalUI : MonoBehaviour
         // quests reset with the scene so dont keep those
         if (!(entry is Quest)) RunState.foundPages.Add(entry);
 
-        if (toast != null)
+        if (showToast && toast != null)
         {
             // separate message for Quests
             toast.Show((entry is Quest ? "New quest: " : "Journal updated: "), entry.title);
