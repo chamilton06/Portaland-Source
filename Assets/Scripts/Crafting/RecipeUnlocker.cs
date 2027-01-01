@@ -37,6 +37,7 @@ public class RecipeUnlocker : MonoBehaviour
             else
             {
                 stillLocked.Add(recipe);
+                journal.MarkNew(recipe);   // new clue on its page
             }
         }
 
@@ -55,6 +56,19 @@ public class RecipeUnlocker : MonoBehaviour
     public static bool IsUnlocked(Recipe recipe)
     {
         return recipe.startsUnlocked || RunState.unlockedRecipes.Contains(recipe);
+    }
+
+    // found at least one ingredient
+    public static bool HasClue(JournalEntry entry)
+    {
+        Recipe recipe = entry as Recipe;
+        if (recipe == null) return false;
+
+        foreach (Recipe.Ingredient ingredient in recipe.ingredients)
+        {
+            if (RunState.foundItems.Contains(ingredient.item)) return true;
+        }
+        return false;
     }
 
     static bool Uses(Recipe recipe, Item item)

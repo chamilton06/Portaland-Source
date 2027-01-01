@@ -200,6 +200,12 @@ public class JournalUI : MonoBehaviour
         }
     }
 
+    // just the NEW! tag
+    public void MarkNew(JournalEntry entry)
+    {
+        if (entry != null) unread.Add(entry);
+    }
+
     public void Unlock(JournalEntry entry)
     {
         if (entry == null)
@@ -226,7 +232,8 @@ public class JournalUI : MonoBehaviour
         JournalEntry first = null;
         foreach (JournalEntry entry in entries)
         {
-            if (entry == null || entry.tab != tab || !unlocked.Contains(entry))
+            // locked recipes show as ??? once we found an ingredient
+            if (entry == null || entry.tab != tab || (!unlocked.Contains(entry) && !RecipeUnlocker.HasClue(entry)))
             {
                 continue;
             }
@@ -280,6 +287,8 @@ public class JournalUI : MonoBehaviour
         //entryText.text = entry.loreText;
         entryText.text = entry.GetPageText();
         entryPicture.sprite = entry.picture;
+        bool locked = entry is Recipe recipe && !RecipeUnlocker.IsUnlocked(recipe);
+        entryPicture.color = locked ? Color.black : Color.white;   // silhouette
         entryPicture.gameObject.SetActive(entry.picture != null);
         RefreshLabels();
     }

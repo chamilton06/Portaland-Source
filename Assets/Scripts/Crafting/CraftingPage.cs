@@ -64,7 +64,7 @@ public class CraftingPage : MonoBehaviour
     {
         recipe = entry as Recipe;   // null for normal entries
         page.SetActive(false);
-        openButton.gameObject.SetActive(recipe != null);
+        openButton.gameObject.SetActive(recipe != null && RecipeUnlocker.IsUnlocked(recipe));
     }
 
     void OpenPage()
